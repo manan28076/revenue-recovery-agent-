@@ -32,8 +32,10 @@ function cloudUrl(env:Env,key:string){
 export function validateRenderRedisUrl(env:Env=process.env){
   if(!isRenderDemo(env))return cloudFail("SIMULATION_RUNTIME");
   const u=cloudUrl(env,"SIMULATION_REDIS_URL");
+  // Preserve the managed broker's supplied ACL username (or password-only AUTH).
+  // Always require a password and tightly restrict the host, port and DB index.
   if(u.protocol!=="redis:"||!renderInternal(u.hostname,"red")||(u.port&&u.port!=="6379")||
-    u.username!=="default"||!u.password||u.hash||u.search||!["","/","/0"].includes(u.pathname))
+    !u.password||u.hash||u.search||!["","/","/0"].includes(u.pathname))
     cloudFail("SIMULATION_REDIS_URL (authenticated internal Key Value URL required)");
   if(env.SIMULATION_QUEUE_NAME!=="recovery-cloud-demo-v1")cloudFail("SIMULATION_QUEUE_NAME");
 }

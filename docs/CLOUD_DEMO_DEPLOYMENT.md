@@ -51,7 +51,8 @@ Do not reveal the internal URL or credentials in chat.
 Create a new free Key Value instance, e.g. revenue-recovery-demo-redis, same
 region, maxmemory policy noeviction. Leave external access disabled, enable
 internal authentication on this new instance, then use its authenticated
-internal URL (redis://default:<password>@red-...:6379). Do not change any
+internal URL exactly as supplied by Render. Both named ACL users and password-only
+URLs are accepted; a password and an internal red- hostname are required. Do not change any
 existing Key Value service.
 
 ## 3. New Vercel project and stable URL

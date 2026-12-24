@@ -21,6 +21,17 @@ describe("Render synthetic demo boundary",()=>{
     assert.equal(rateConfig(env).mutations,30);
     assert.throws(()=>validateLocalRuntime(env));
   });
+  it("accepts managed Redis ACL usernames and password-only auth without changing supplied credentials",()=>{
+    for(const redisUrl of [
+      "redis://managed-generated-user:fixture-pass@red-example123:6379",
+      "redis://:fixture-pass@red-example123:6379",
+      "redis://default:fixture-pass@red-example123:6379",
+    ]){
+      const config={...env,SIMULATION_REDIS_URL:redisUrl};
+      assert.doesNotThrow(()=>validateRenderRuntime(config));
+      assert.equal(queueConfig(config).redisUrl,redisUrl);
+    }
+  });
   const cases=[
     {SIMULATION_CLOUD_CONFIRM:""},{SIMULATION_RUNTIME:"local"},
     {DATABASE_URL:"postgresql://recovery_demo_user:fixture@127.0.0.1:5432/recovery_demo"},
@@ -28,6 +39,8 @@ describe("Render synthetic demo boundary",()=>{
     {DATABASE_URL:"postgresql://recovery_demo_user:fixture@dpg-example123-a.example.com/recovery_demo"},
     {DATABASE_URL:"postgresql://recovery_demo_user:fixture@dpg-example123-a/recovery_demo?schema=private"},
     {SIMULATION_REDIS_URL:"redis://red-example123:6379"},{SIMULATION_REDIS_URL:"redis://default:fixture@outside.invalid:6379"},
+    {SIMULATION_REDIS_URL:"redis://managed-user@red-example123:6379"},{SIMULATION_REDIS_URL:"redis://managed-user:fixture@red-example123:6380"},
+    {SIMULATION_REDIS_URL:"redis://managed-user:fixture@red-example123:6379/1"},{SIMULATION_REDIS_URL:"redis://:fixture@outside.invalid:6379"},
     {SIMULATION_QUEUE_NAME:"old-queue"},{ML_SERVICE_URL:"https://other.invalid"},
     {SIMULATION_WORKER_CONCURRENCY:"4"},{SIMULATION_LEGACY_FIXTURE_MODE:"true"},
     {RAZORPAY_KEY_SECRET:"fixture"},{GEMINI_API_KEY:"fixture"},

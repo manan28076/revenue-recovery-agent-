@@ -1,5 +1,5 @@
 """Native disposable PostgreSQL + Redis + ML + CLI API/worker security acceptance."""
-import argparse, json, os, secrets, subprocess, sys, tempfile, time, urllib.request, urllib.error, uuid
+import argparse, json, os, secrets, subprocess, sys, tempfile, time, urllib.request, urllib.error, uuid, threading
 from pathlib import Path
 try:
     from .phase2_stage2_verify import free_port, wait_redis
@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--postgres-bin-dir",required=True,type=Path)
     parser.add_argument("--redis-binary",required=True,type=Path)
     parser.add_argument("--dashboard-e2e",action="store_true",help="Run actual HTTP-backed dashboard DOM acceptance")
+    parser.add_argument("--combined",action="store_true",help="Exercise the combined API/worker process on isolated loopback resources and measure RSS")
     args=parser.parse_args()
     REPORTS.mkdir(parents=True,exist_ok=True)
     checks=[]
@@ -61,6 +62,7 @@ def main():
                 except OSError:pass
                 time.sleep(.12)
             raise RuntimeError("API startup timeout")
+        memory_stop=threading.Event();memory_thread=None;rss_samples=[]
         try:
             pgcmd("createdb","-h","127.0.0.1","-p",pgport,"-U","recovery_test","recovery_stage6_test")
             with (REPORTS/"migrations.log").open("w") as log:
@@ -78,8 +80,20 @@ def main():
             for name,change in [("weak_operator",{"ADMIN_API_SECRET":"weak"}),("duplicate_roles",{"VIEWER_API_SECRET":operator}),("remote_ml",{"ML_SERVICE_URL":"http://external.invalid:8001"}),("remote_db",{"DATABASE_URL":"postgresql://user:pass@external.invalid:5432/recovery_demo"}),("legacy_fixture",{"SIMULATION_LEGACY_FIXTURE_MODE":"true"}),("external_credential",{"RAZORPAY_KEY_ID":"not-a-real-key"})]:
                 result=subprocess.run(cli,cwd=REPO,env={**env,**change},capture_output=True,timeout=20)
                 check("startup rejects "+name,result.returncode!=0 and b"Invalid local simulation configuration" in result.stderr and operator.encode() not in result.stderr)
-            api=start(cli,"api_runtime");wait_api(apiport,api)
-            worker=start(["node","--import","tsx","backend/queue/reliableWorker.ts"],"worker_runtime")
+            api=start(["node","--import","tsx","backend/combinedServer.ts"] if args.combined else cli,"api_runtime");wait_api(apiport,api)
+            worker=api if args.combined else start(["node","--import","tsx","backend/queue/reliableWorker.ts"],"worker_runtime")
+            if args.combined:
+                check("combined readiness",request("/healthz")[0]==200)
+                def monitor():
+                    while not memory_stop.wait(.15):
+                        try:
+                            total=0
+                            for pid in (api.pid,ml.pid):
+                                status_text=Path(f"/proc/{pid}/status").read_text()
+                                total+=int(next(line for line in status_text.splitlines() if line.startswith("VmRSS:")).split()[1])
+                            rss_samples.append(total)
+                        except (OSError,StopIteration):pass
+                memory_thread=threading.Thread(target=monitor,daemon=True);memory_thread.start()
             for path in ["/api/session","/api/report","/api/audit-log","/api/operations","/api/eval-metrics","/api/baseline-report","/api/simulation-jobs/failed","/api/override-history/sim_00000000-0000-4000-8000-000000000000"]:
                 status("anonymous denied "+path,401,path)
             role=status("viewer session",200,"/api/session",viewer);check("viewer role",json.loads(role[2])["role"]=="viewer")
@@ -116,7 +130,10 @@ def main():
                 if body["status"]=="failed":raise AssertionError(body)
                 time.sleep(.2)
             else:raise RuntimeError("workflow did not complete")
-            check("separate native worker completed synthetic workflow",body["status"]=="completed")
+            check(("combined" if args.combined else "separate native")+" worker completed synthetic workflow",body["status"]=="completed")
+            if args.combined:
+                explanation=status("combined model explanation",200,"/api/model-explanation/"+job,viewer)
+                check("combined explanation uses locked model",json.loads(explanation[2])["model_version"]=="recovery-probability-v1.0.0")
             action={"transactionId":job,"overrideAction":"mark_recovered","reason":"Synthetic verification only"}
             outcome={"transactionId":job,"eventType":"payment_link.expired"}
             status("viewer cannot change outcome",403,"/api/simulate-webhook-event",viewer,"POST",outcome)
@@ -157,9 +174,18 @@ def main():
                 with (REPORTS/"dashboard_native_ui.log").open("w") as out:
                     subprocess.run(["node","node_modules/vitest/vitest.mjs","run","--config","vite.native.config.ts"],cwd=REPO/"dashboard",
                         env={**env,"RECOVERY_E2E_URL":f"http://127.0.0.1:{apiport}","RECOVERY_E2E_OPERATOR":operator,"RECOVERY_E2E_VIEWER":viewer},stdout=out,stderr=out,timeout=90,check=True)
+            if args.combined:
+                memory_stop.set()
+                if memory_thread:memory_thread.join(timeout=2)
+                if rss_samples:
+                    peak=max(rss_samples)/1024
+                    (REPORTS/"combined_memory.json").write_text(json.dumps({"sample_count":len(rss_samples),"peak_combined_rss_mib":peak,"scope":"Node API+worker and ML process RSS on local Linux, not cgroup or Render guarantee"},indent=2)+"\n")
+                    print(f"Combined peak sampled RSS: {peak:.1f} MiB",flush=True)
             (REPORTS/"security_metrics.json").write_text(json.dumps({"passed":len(checks),"checks":checks,"runtime":"native disposable PostgreSQL, Redis, FastAPI, CLI API and CLI worker","production_audit":False},indent=2)+"\n")
             print(f"Stage 6: {len(checks)} acceptance checks passed",flush=True)
         finally:
+            memory_stop.set()
+            if memory_thread:memory_thread.join(timeout=2)
             for p in reversed(procs):
                 if p.poll() is None:p.terminate()
                 try:p.wait(timeout=12)

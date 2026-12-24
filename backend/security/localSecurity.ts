@@ -23,7 +23,27 @@ function integer(env:Env,key:string,def:number,min:number,max:number){
   if(!Number.isSafeInteger(value)||value<min||value>max)return fail(key);
   return value;
 }
+export function isRenderDemo(env:Env=process.env){return env.SIMULATION_RUNTIME==="render_demo";}
+const cloudFail=(field:string):never=>{throw new Error("Invalid Render synthetic demo configuration: "+field);};
+const renderInternal=(host:string,prefix:string)=>new RegExp("^"+prefix+"-[a-z0-9-]{8,100}$").test(host);
+function cloudUrl(env:Env,key:string){
+  try{return new URL(env[key]||"");}catch{return cloudFail(key);}
+}
+export function validateRenderRedisUrl(env:Env=process.env){
+  if(!isRenderDemo(env))return cloudFail("SIMULATION_RUNTIME");
+  const u=cloudUrl(env,"SIMULATION_REDIS_URL");
+  if(u.protocol!=="redis:"||!renderInternal(u.hostname,"red")||(u.port&&u.port!=="6379")||
+    u.username!=="default"||!u.password||u.hash||u.search||!["","/","/0"].includes(u.pathname))
+    cloudFail("SIMULATION_REDIS_URL (authenticated internal Key Value URL required)");
+  if(env.SIMULATION_QUEUE_NAME!=="recovery-cloud-demo-v1")cloudFail("SIMULATION_QUEUE_NAME");
+}
 export function origins(env:Env=process.env):Set<string>{
+  if(isRenderDemo(env)){
+    const u=cloudUrl(env,"CORS_ORIGIN");
+    if(u.protocol!=="https:"||u.port||!/^([a-z0-9-]+)\.vercel\.app$/.test(u.hostname)||u.origin!==env.CORS_ORIGIN)
+      cloudFail("CORS_ORIGIN (exact HTTPS Vercel origin required)");
+    return new Set([u.origin]);
+  }
   const result=new Set<string>();
   const raw=env.CORS_ORIGIN??"http://localhost:5173,http://127.0.0.1:5173";
   for(const value of raw.split(",").map(x=>x.trim()).filter(Boolean)){
@@ -35,13 +55,15 @@ export function origins(env:Env=process.env):Set<string>{
   return result;
 }
 export function rateConfig(env:Env=process.env){
-  return {windowMs:integer(env,"SIMULATION_RATE_WINDOW_MS",60000,1000,300000),
-    requests:integer(env,"SIMULATION_RATE_REQUESTS",12000,1,100000),
-    mutations:integer(env,"SIMULATION_RATE_MUTATIONS",600,1,100000),
-    rejected:integer(env,"SIMULATION_RATE_REJECTED",30,1,10000)};
+  const cloud=isRenderDemo(env);
+  return {windowMs:integer(env,"SIMULATION_RATE_WINDOW_MS",60000,cloud?60000:1000,300000),
+    requests:integer(env,"SIMULATION_RATE_REQUESTS",cloud?600:12000,1,cloud?1200:100000),
+    mutations:integer(env,"SIMULATION_RATE_MUTATIONS",cloud?30:600,1,cloud?60:100000),
+    rejected:integer(env,"SIMULATION_RATE_REJECTED",30,1,cloud?60:10000)};
 }
 function strong(token:string|undefined){return !!token&&/^[A-Za-z0-9._~-]{24,256}$/.test(token)&&!/(replace|placeholder|changeme|example|your_secure)/i.test(token);}
 export function validateLocalRuntime(env:Env=process.env,api=true){
+  if(env.SIMULATION_RUNTIME && env.SIMULATION_RUNTIME!=="local")fail("SIMULATION_RUNTIME");
   localUrl(env,"DATABASE_URL",["postgresql:","postgres:"],"postgres");
   localUrl(env,"SIMULATION_REDIS_URL",["redis:"],"redis");
   localUrl(env,"ML_SERVICE_URL",["http:"],"http");
@@ -56,6 +78,29 @@ export function validateLocalRuntime(env:Env=process.env,api=true){
   for(const key of ["RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET","GEMINI_API_KEY"]){
     if(env[key]&&!(env.PHASE2_DISPOSABLE_POSTGRES==="yes"&&env[key]==="fixture-only"))fail(key);
   }
+}
+/** Strict opt-in to a separately provisioned, synthetic-only Render demo. */
+export function validateRenderRuntime(env:Env=process.env){
+  if(!isRenderDemo(env)||env.SIMULATION_CLOUD_CONFIRM!=="isolated_synthetic")cloudFail("SIMULATION_RUNTIME / SIMULATION_CLOUD_CONFIRM");
+  const db=cloudUrl(env,"DATABASE_URL");
+  if(!["postgres:","postgresql:"].includes(db.protocol)||!renderInternal(db.hostname,"dpg")||
+    (db.port&&db.port!=="5432")||db.pathname!=="/recovery_demo"||db.username!=="recovery_demo_user"||
+    !db.password||db.hash||Array.from(db.searchParams.keys()).some(k=>k!=="schema")||
+    (db.searchParams.has("schema")&&db.searchParams.get("schema")!=="public"))
+    cloudFail("DATABASE_URL (dedicated internal recovery_demo database required)");
+  validateRenderRedisUrl(env);
+  if(env.ML_SERVICE_URL!=="http://127.0.0.1:8001")cloudFail("ML_SERVICE_URL");
+  if(env.SIMULATION_QUEUE_ENABLED!=="true"||env.SIMULATION_SERVE_DASHBOARD!=="false"||
+    env.SIMULATION_WORKER_CONCURRENCY!=="1")cloudFail("demo flags / worker concurrency");
+  for(const k of ["SIMULATION_LEGACY_FIXTURE_MODE","SIMULATION_LEGACY_QUEUE_FIXTURE_MODE","PHASE2_DISPOSABLE_POSTGRES","PHASE2_DISPOSABLE_REDIS"]){
+    if(env[k]&&env[k]!=="false")cloudFail(k);
+  }
+  for(const k of ["RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET","GEMINI_API_KEY"]){
+    if(env[k])cloudFail(k);
+  }
+  if(!strong(env.ADMIN_API_SECRET)||!strong(env.VIEWER_API_SECRET)||env.ADMIN_API_SECRET===env.VIEWER_API_SECRET)
+    cloudFail("separate access tokens");
+  origins(env);rateConfig(env);integer(env,"PORT",10000,1024,65535);
 }
 function equal(a:string,b:string){
   return timingSafeEqual(createHash("sha256").update(a).digest(),createHash("sha256").update(b).digest());
@@ -84,7 +129,7 @@ export function localCors(env:Env=process.env):RequestHandler{
   return (req,res,next)=>{
     const origin=req.get("Origin");
     // The built dashboard sends its own origin on POST; exact loopback host/port only.
-    const sameOrigin=origin===("http://127.0.0.1:"+req.socket.localPort)||origin===("http://localhost:"+req.socket.localPort);
+    const sameOrigin=!isRenderDemo(env)&&(origin===("http://127.0.0.1:"+req.socket.localPort)||origin===("http://localhost:"+req.socket.localPort));
     if(origin&&!allowed.has(origin)&&!sameOrigin)return res.status(403).json({error:"Origin not allowed."});
     middleware(req,res,next);
   };

@@ -1,6 +1,6 @@
 # Revenue Recovery Model
 
-**Local, synthetic ML decision system for payment-failure recovery.** It does not charge, contact customers, create payment links, or recover real funds.
+**Synthetic ML decision system for payment-failure recovery.** It does not charge, contact customers, create payment links, or recover real funds.
 
 The project combines a frozen XGBoost + Platt probability estimator, expected-net-value action selection, a PostgreSQL durable workflow, Redis/BullMQ worker coordination, and a React dashboard. Phase 1 trained and evaluated the model; Phase 2 hardened persistence, concurrency, fault tolerance, monitoring, authorization and final verification.
 
@@ -51,6 +51,10 @@ flowchart LR
 ```
 
 Read [architecture and API](docs/ARCHITECTURE.md) for details, including idempotency and failure semantics.
+
+## Optional hosted demo
+
+An isolated, opt-in Render/Vercel deployment configuration is provided in [hosted demo guidance](docs/CLOUD_DEMO_DEPLOYMENT.md). The local setup remains the default; cloud verification is pending. No production payment processing is supported.
 
 ## Fresh local setup
 
@@ -143,7 +147,7 @@ Native verifier starts only a disposable fresh local cluster, Redis, FastAPI, AP
 - `docs/`: architecture, model card and resume/interview guide.
 
 ## Limitations
-Local prototype only. No real merchant data or payments; no cloud deployment, production multi-tenant auth/TLS, distributed limiter, browser visual audit, or external validation. Ordinary commands use synthetic local runtime; original buildathon sources and historical reports are preserved but legacy live-integration commands are not supported. See the [final report](PHASE_2_FINAL_REPORT.md) for measured tests and what remains unverified.
+Synthetic prototype only. No real merchant data or payments; hosted configuration supplied but not yet live-verified, production multi-tenant auth/TLS, distributed limiter, browser visual audit, or external validation. Ordinary commands use synthetic local runtime; original buildathon sources and historical reports are preserved but legacy live-integration commands are not supported. See the [final report](PHASE_2_FINAL_REPORT.md) for measured tests and what remains unverified.
 
 ## History and interview
 [Phase 1 final report](PHASE_1_FINAL_REPORT.md) · [Phase 2 final report](PHASE_2_FINAL_REPORT.md) · [Stage 6 historical README](docs/STAGE6_README_HISTORY.md) · [Resume and interview guide](docs/RESUME_AND_INTERVIEW.md)

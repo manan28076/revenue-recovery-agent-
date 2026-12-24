@@ -1,5 +1,6 @@
 import { Queue, Worker, Job } from "bullmq";
 import IORedis from "ioredis";
+import {isRenderDemo,validateRenderRedisUrl} from "../security/localSecurity";
 import { PaymentEvent } from "../types";
 import { isSimulationJobId, SimulationResult, validateSimulationEvent } from "../services/simulationPipeline";
 
@@ -15,8 +16,9 @@ export interface QueueConfig { redisUrl:string; queueName:string; requestTimeout
 export function queueConfig(env:NodeJS.ProcessEnv=process.env):QueueConfig{
   const redisUrl=env.SIMULATION_REDIS_URL??"redis://127.0.0.1:6379/0";
   const url=new URL(redisUrl);
-  // This checkpoint is deliberately restricted to a local simulation broker.
-  if(url.protocol!=="redis:" || !["127.0.0.1","localhost","[::1]"].includes(url.hostname) ||
+  // Cloud mode is explicit and restricted to a dedicated authenticated internal Render broker.
+  if(isRenderDemo(env))validateRenderRedisUrl(env);
+  else if(url.protocol!=="redis:" || !["127.0.0.1","localhost","[::1]"].includes(url.hostname) ||
     url.search || url.hash || !/^\/(?:[0-9]|1[0-5])?$/.test(url.pathname||"/"))
     throw new Error("Simulation Redis must be a local loopback redis:// URL.");
   const queueName=env.SIMULATION_QUEUE_NAME??"recovery-simulation-v2";

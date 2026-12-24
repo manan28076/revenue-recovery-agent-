@@ -13,7 +13,7 @@ export function createPrismaClient(databaseUrl = process.env.DATABASE_URL): Pris
     value !== null && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0 ? Number(value) : fallback;
   const adapter = new PrismaPg({
     connectionString,
-    max: positiveInteger(limit, 10),
+    max: process.env.SIMULATION_RUNTIME==="render_demo" ? 4 : positiveInteger(limit, 10),
     connectionTimeoutMillis: positiveInteger(timeout, 10) * 1000,
     idleTimeoutMillis: 300000,
   }, { schema: "public" });

@@ -2,3 +2,7 @@
 ml-service/data/** -text
 ml-service/reports/** -text
 ml-service/artifacts/** -text
+
+# Container scripts must be LF even on Windows.
+deploy/*.sh text eol=lf
+Dockerfile text eol=lf

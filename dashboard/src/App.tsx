@@ -8,7 +8,7 @@ import { ActionBreakdown } from "./components/ActionBreakdown";
 import { DecisionLog } from "./components/DecisionLog";
 import { OperationsPanel } from "./components/OperationsPanel";
 import type { ReportData, AuditLogRow } from "./types";
-import {apiFetch,getSecret,setSecret} from "./api";
+import {API_BASE,apiFetch,getSecret,setSecret} from "./api";
 
 const TABS = [
   { id: "overview", label: "Overview", symbol: "◫", description: "Recovery performance and decision activity" },
@@ -80,10 +80,10 @@ export default function App() {
   const tab=TABS.find(t=>t.id===activeTab)!;
 
   if(!role)return <div className="login-shell">
-    <div className="login-brand"><Brand/><div className="login-intro"><h1>Revenue recovery workspace</h1><p>A local workspace for monitoring ML-powered recovery decisions, auditing outcomes, and testing synthetic payment failures.</p><div className="login-feature"><strong>Operators</strong> · Run simulations and review decisions</div><div className="login-feature"><strong>Viewers</strong> · Inspect reports, evidence and health</div></div><p className="login-footer">Simulation environment · no real payments</p></div>
-    <main className="login-main"><div className="login-card"><div className="environment"><span/> LOCAL WORKSPACE</div><h2>Connect to recovery</h2><p>Enter your local operator or viewer access token.</p>
+    <div className="login-brand"><Brand/><div className="login-intro"><h1>Revenue recovery workspace</h1><p>A workspace for monitoring ML-powered recovery decisions, auditing outcomes, and testing synthetic payment failures.</p><div className="login-feature"><strong>Operators</strong> · Run simulations and review decisions</div><div className="login-feature"><strong>Viewers</strong> · Inspect reports, evidence and health</div></div><p className="login-footer">Simulation environment · no real payments</p></div>
+    <main className="login-main"><div className="login-card"><div className="environment"><span/> {API_BASE?"CLOUD DEMO":"LOCAL WORKSPACE"}</div><h2>Connect to recovery</h2><p>Enter your {API_BASE?"demo":"local"} operator or viewer access token.</p>
       <form onSubmit={e=>{e.preventDefault();const token=draft.trim();if(token===adminSecret){setSecret(token);void fetchData();}else{setSecret(token);setAdminSecret(token);}setDraft("");}}>
-        <label htmlFor="access-token">Local access token</label><input id="access-token" type="password" placeholder="Operator or viewer token" autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)}/>
+        <label htmlFor="access-token">{API_BASE?"Demo access token":"Local access token"}</label><input id="access-token" type="password" placeholder="Operator or viewer token" autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)}/>
         <button type="submit" className="primary" disabled={!draft.trim()||loading}>{loading?"Connecting…":"Connect"}</button>
         {adminSecret&&<button type="button" onClick={signOut}>Disconnect</button>}
       </form>{error&&<p role="alert" className="notice error">{error}</p>}<p className="login-note">Tokens stay in this browser session. Viewer access is read-only.</p>

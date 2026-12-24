@@ -19,7 +19,7 @@ export function ModelEvidence(){
   },[]);
   return <section className="baseline-eval" aria-label="Locked ML evaluation">
     <h3>Locked ML evaluation</h3>
-    <p className="baseline-eval-note">Offline synthetic evidence, separate from live local simulation results. No actual recovered funds or production performance claim.</p>
+    <p className="baseline-eval-note">Offline synthetic evidence, separate from interactive simulation results. No actual recovered funds or production performance claim.</p>
     {error?<p role="alert">Frozen model evidence unavailable.</p>:!data?<p>Loading evidence…</p>:<>
       <p className="dim">{data.selected_candidate.replaceAll("__"," + ")} · {data.model_version}</p>
       <div className="summary-grid evidence-grid">

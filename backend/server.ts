@@ -32,6 +32,7 @@ app.disable("x-powered-by");
 app.set("trust proxy",false);
 app.use(securityHeaders());
 app.use(localCors());
+app.get("/healthz",(_req,res)=>res.status(app.locals.combinedReady===true?200:503).json({status:app.locals.combinedReady===true?"ready":"starting"}));
 app.use("/api",apiGuard());
 app.use(requestTelemetry);
 app.use("/api",express.json({limit:"16kb",strict:true}));

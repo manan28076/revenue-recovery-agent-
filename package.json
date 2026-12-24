@@ -18,7 +18,9 @@
     "verify:types": "tsc --noEmit",
     "demo": "node -e \"console.error('Use the local synthetic setup in README.md'); process.exitCode=1\"",
     "verify:queue": "node --import tsx backend/scripts/verifyBullMqUpgrade.ts",
-    "verify:db": "npm run local:check && prisma migrate status && node --import tsx backend/scripts/verifyPrismaUpgrade.ts"
+    "verify:db": "npm run local:check && prisma migrate status && node --import tsx backend/scripts/verifyPrismaUpgrade.ts",
+    "api:combined": "node --import tsx backend/combinedServer.ts",
+    "render:check": "node --import tsx backend/scripts/renderCheck.ts"
   },
   "dependencies": {
     "@google/genai": "^2.18.0",

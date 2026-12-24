@@ -1,4 +1,4 @@
-import { AuditLogEntry as DbAuditRow, PaymentEvent as DbEvent, Prisma, PrismaClient } from "@prisma/client";
+import { AuditLogEntry as DbAuditRow, PaymentEvent as DbEvent, Prisma, PrismaClient } from "./generated/client";
 import { prisma } from "./prismaClient";
 import { auditCreateFields } from "./auditSnapshot";
 import { PaymentEvent, AuditLogEntry } from "../types";

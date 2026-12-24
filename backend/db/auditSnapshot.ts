@@ -1,4 +1,4 @@
-import { AuditLogEntry as DbAuditRow, Prisma } from "@prisma/client";
+import { AuditLogEntry as DbAuditRow, Prisma } from "./generated/client";
 import { AuditLogEntry, ProbabilityEvidence } from "../types";
 
 // Only creation/import of a new entry may write decision-time model fields.

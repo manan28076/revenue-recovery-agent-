@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../../db/generated/client";
 import express from "express";
 import { randomUUID } from "node:crypto";
 import { RequestPort, requestHash, IdempotencyConflict, InvalidIdempotencyKey, validIdempotencyKey } from "../../db/simulationRequestStore";

@@ -1,6 +1,6 @@
 import {randomUUID} from "node:crypto";
 import { performance } from "node:perf_hooks";
-import {Prisma} from "@prisma/client";
+import {Prisma} from "../db/generated/client";
 import {prisma} from "../db/prismaClient";
 import type {Request,Response,NextFunction} from "express";
 

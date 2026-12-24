@@ -1,4 +1,4 @@
-import { Prisma, SimulationWorkflow } from "@prisma/client";
+import { Prisma, SimulationWorkflow } from "./generated/client";
 import { randomUUID } from "node:crypto";
 import { prisma } from "./prismaClient";
 import { FailureCode, ReliabilityConfig, retryDelay } from "../queue/reliabilityConfig";

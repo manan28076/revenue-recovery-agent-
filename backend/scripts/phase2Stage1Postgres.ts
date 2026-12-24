@@ -2,9 +2,8 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { randomUUID } from "node:crypto";
-import { PrismaClient } from "@prisma/client";
 import { app } from "../server";
-import { prisma } from "../db/prismaClient";
+import { prisma, createPrismaClient } from "../db/prismaClient";
 import { persistSimulationDecision, applySimulationOverride } from "../db/simulationPersistence";
 import { MODEL_SHA256, MODEL_VERSION } from "../services/mlProbabilityClient";
 import { AuditLogEntry, PaymentEvent } from "../types";
@@ -52,7 +51,7 @@ async function main(){
     const id=await newCase();
     const before=await prisma.auditLogEntry.findUniqueOrThrow({where:{transactionId:id},include:{paymentEvent:true}});
     assert.equal(before.revision,0);assert.equal(before.paymentEvent.isRealRazorpayObject,false);
-    const separate=new PrismaClient({datasourceUrl:process.env.DATABASE_URL});
+    const separate=createPrismaClient();
     try{
       const reread=await separate.auditLogEntry.findUniqueOrThrow({where:{transactionId:id}});
       assert.deepEqual(reread.probabilityEvidence,before.probabilityEvidence);

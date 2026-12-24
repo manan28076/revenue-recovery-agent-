@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../db/generated/client";
 import { AuditLogEntry, FailureCode, PaymentEvent } from "../types";
 import { prisma } from "../db/prismaClient";
 import { fromStoredAudit } from "../db/auditSnapshot";

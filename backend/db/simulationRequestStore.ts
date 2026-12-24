@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Prisma, PrismaClient, SimulationRequest } from "@prisma/client";
+import { Prisma, PrismaClient, SimulationRequest } from "./generated/client";
 import { prisma } from "./prismaClient";
 import { PaymentEvent } from "../types";
 import { buildSimulationEvent, normalizeSimulationInput, readExisting, validateSimulationEvent } from "../services/simulationPipeline";

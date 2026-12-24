@@ -1,7 +1,7 @@
 /** Actual local Express + actual FastAPI over HTTP; DB delegates replaced with in-memory fixtures. */
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../db/generated/client";
 import { once } from "node:events";
 import { app } from "../server";
 import { prisma } from "../db/prismaClient";

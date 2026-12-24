@@ -1,6 +1,6 @@
 import {observe} from "../observability/telemetry";
 import {randomUUID} from "node:crypto";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "./generated/client";
 import { prisma } from "./prismaClient";
 import { dbNow } from "./simulationWorkflow";
 import { JobFailure, ReliabilityConfig } from "../queue/reliabilityConfig";

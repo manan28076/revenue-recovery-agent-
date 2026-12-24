@@ -1,6 +1,6 @@
 import {performance} from "node:perf_hooks";
 import {observe} from "../observability/telemetry";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../db/generated/client";
 import { prisma } from "../db/prismaClient";
 import { claimAttempt,failAttempt } from "../db/simulationWorkflow";
 import { acquireMlPermit,settleMlPermit } from "../db/simulationCircuit";

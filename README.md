@@ -54,7 +54,7 @@ Read [architecture and API](docs/ARCHITECTURE.md) for details, including idempot
 
 ## Fresh local setup
 
-Requirements: Node.js 22+ with npm, Python 3.12, local PostgreSQL 16 and Redis 7.2 (the provided Compose file is an optional way to start those two services). Use a **fresh disposable local simulation database**, never an existing production or financial database.
+Requirements: Node.js 22.12+ (22.x) or 24+ with npm, Python 3.12, local PostgreSQL 16 and Redis 7.2 (the provided Compose file is an optional way to start those two services). Use a **fresh disposable local simulation database**, never an existing production or financial database.
 
 From the repository root:
 
@@ -65,6 +65,7 @@ npm run local:setup
 npm run local:check
 docker compose up -d postgres redis
 npm run db:migrate
+npm run verify:db
 npm --prefix dashboard run build
 ```
 

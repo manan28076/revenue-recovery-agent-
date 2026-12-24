@@ -16,26 +16,41 @@
     "api": "node --import tsx backend/server.ts",
     "db:migrate": "npm run local:check && prisma migrate deploy",
     "verify:types": "tsc --noEmit",
-    "demo": "node -e \"console.error('Use the local synthetic setup in README.md'); process.exitCode=1\""
+    "demo": "node -e \"console.error('Use the local synthetic setup in README.md'); process.exitCode=1\"",
+    "verify:queue": "node --import tsx backend/scripts/verifyBullMqUpgrade.ts",
+    "verify:db": "npm run local:check && prisma migrate status && node --import tsx backend/scripts/verifyPrismaUpgrade.ts"
   },
   "dependencies": {
     "@google/genai": "^2.18.0",
-    "@prisma/client": "6.19.3",
-    "bullmq": "5.81.6",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bullmq": "6.9.1",
     "cors": "2.8.6",
     "dotenv": "17.4.2",
     "express": "5.2.1",
     "ioredis": "5.11.1",
-    "prisma": "6.19.3",
+    "pg": "8.23.1",
+    "prisma": "7.10.1",
     "razorpay": "^2.9.8"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^20.14.0",
-    "concurrently": "10.0.5",
+    "concurrently": "10.1.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.12",
     "typescript": "^5.5.0"
+  },
+  "overrides": {
+    "@prisma/config@7.10.1": {
+      "effect": "3.22.6"
+    },
+    "prisma@7.10.1": {
+      "mysql2": "3.25.0"
+    }
+  },
+  "engines": {
+    "node": "^20.19 || ^22.12 || >=24.0"
   }
 }

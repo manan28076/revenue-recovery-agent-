@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "./generated/client";
 import { AuditLogEntry, PaymentEvent } from "../types";
 import { prisma } from "./prismaClient";
 import { auditCreateFields, fromStoredAudit } from "./auditSnapshot";

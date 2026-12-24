@@ -72,10 +72,15 @@ def main():
                 migration_db="recovery_stage4_migration_test"
                 pgcmd("createdb","-h","127.0.0.1","-p","55432","-U","recovery_test",migration_db)
                 settings={**env,"DATABASE_URL":f"postgresql://recovery_test:disposable_local_only@127.0.0.1:55432/{migration_db}?schema=public"}
-                prior=Path(temp)/"prior_prisma"
-                shutil.copytree(REPO/"prisma",prior,ignore=shutil.ignore_patterns("202612240002_phase2_reliability","202612240003_phase2_observability"))
-                with (REPORTS/"populated_migration.log").open("w") as log:
-                    subprocess.run(["node","node_modules/prisma/build/index.js","migrate","deploy","--schema",str(prior/"schema.prisma")],cwd=REPO,env=settings,stdout=log,stderr=log,check=True,timeout=90)
+                # Prisma 7 reads the explicit migrations path from its config.
+                # Keep the historical subset and its config together in a disposable
+                # directory under REPO so Node can resolve the local Prisma package.
+                with tempfile.TemporaryDirectory(prefix=".prisma-stage4-",dir=REPO) as prior_dir, (REPORTS/"populated_migration.log").open("w") as log:
+                    prior=Path(prior_dir)/"prisma"
+                    shutil.copytree(REPO/"prisma",prior,ignore=shutil.ignore_patterns("202612240002_phase2_reliability","202612240003_phase2_observability"))
+                    config=Path(prior_dir)/"prisma.config.ts"
+                    config.write_text('import { defineConfig } from "prisma/config";\nexport default defineConfig({schema:"prisma/schema.prisma",migrations:{path:"prisma/migrations"},datasource:{url:process.env.DATABASE_URL}});\n')
+                    subprocess.run(["node","node_modules/prisma/build/index.js","migrate","deploy","--config",str(config)],cwd=REPO,env=settings,stdout=log,stderr=log,check=True,timeout=90)
                     subprocess.run(["node","--import","tsx","backend/scripts/phase2Stage4Migration.ts","seed"],cwd=REPO,env=settings,stdout=log,stderr=log,check=True,timeout=60)
                     subprocess.run(["node","node_modules/prisma/build/index.js","migrate","deploy"],cwd=REPO,env=settings,stdout=log,stderr=log,check=True,timeout=90)
                     subprocess.run(["node","--import","tsx","backend/scripts/phase2Stage4Migration.ts","check"],cwd=REPO,env=settings,stdout=log,stderr=log,check=True,timeout=60)

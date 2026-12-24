@@ -1,5 +1,5 @@
 import { PaymentEvent, ClassificationResult, RootCause, ActionType } from "../types";
-import { decideBatch } from "../agents/strategyAgent";
+import { decideBatch, legacyOfflineProbabilityProvider } from "../agents/strategyAgent";
 import { estimateInterventionCost } from "../agents/classifierAgent";
 
 const MAX_RETRIES = 3;
@@ -121,7 +121,7 @@ async function runAgentPolicy(
   classifications: ClassificationResult[]
 ): Promise<PolicyResult> {
   const total_amount_at_risk = events.reduce((s, e) => s + e.amount, 0);
-  const decisions = await decideBatch(events, classifications);
+  const decisions = await decideBatch(events, classifications, legacyOfflineProbabilityProvider);
   const decisionByTxn = new Map(decisions.map((d: any) => [d.transaction_id, d]));
   const classByTxn = new Map(classifications.map((c) => [c.transaction_id, c]));
 

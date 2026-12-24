@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import { PaymentEvent, ClassificationResult, RootCause, ActionType, OutcomeStatus } from "../types";
 
 const MODEL_NAME = "gemini-2.5-flash";
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const getAI = () => new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
 const VALID_ROOT_CAUSES: RootCause[] = [
   "card_decline",
@@ -98,7 +98,7 @@ export function estimateInterventionCost(action: ActionType): number {
   return INTERVENTION_COST_PAISE[action] ?? 0;
 }
 
-function fallbackHeuristic(event: PaymentEvent): ClassificationResult {
+export function fallbackHeuristic(event: PaymentEvent): ClassificationResult {
 
   let root_cause: RootCause = "transient_error";
 
@@ -129,6 +129,10 @@ function fallbackHeuristic(event: PaymentEvent): ClassificationResult {
     alternative_explanation: "N/A - Fallback heuristic applied",
     source: "deterministic_fallback",
   };
+}
+
+export function classifySimulationEvent(event:PaymentEvent):ClassificationResult {
+  return {...fallbackHeuristic(event),reasoning:`Offline deterministic diagnosis for simulation using ${event.failure_code}; no LLM request.`};
 }
 
 function sleep(ms: number): Promise<void> {
@@ -171,7 +175,7 @@ export async function classifyEvent(
     }
 
     const startTime = performance.now();
-    const result = await ai.models.generateContent({
+    const result = await getAI().models.generateContent({
       model: MODEL_NAME,
       contents: `${buildSystemPrompt(event.failure_code)}\n\n${buildEventPrompt(event)}`,
     });

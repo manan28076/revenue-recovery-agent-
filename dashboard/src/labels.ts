@@ -9,25 +9,26 @@ const ROOT_CAUSE_LABELS: Record<string, string> = {
 };
 
 const ACTION_LABELS: Record<string, string> = {
-  retry_payment: "Retried payment",
-  send_nudge: "Sent payment link",
-  reschedule_mandate: "Rescheduled retry",
+  retry_payment: "Proposed retry",
+  send_nudge: "Proposed reminder",
+  reschedule_mandate: "Proposed reschedule",
   escalate_human: "Escalated to human",
+  nudge_with_discount: "Proposed discounted reminder",
   no_action: "No action taken",
 };
 
 const OUTCOME_LABELS: Record<string, string> = {
   pending: "Pending confirmation",
-  recovered: "Recovered",
+  recovered: "Simulated recovered",
   failed: "Failed",
   escalated: "Escalated",
   skipped: "Skipped",
 };
 
 const RECOVERY_SOURCE_LABELS: Record<string, string> = {
-  webhook_confirmed: "Confirmed via real webhook",
-  demo_confirmed: "Confirmed via demo webhook",
-  human_override: "Confirmed by merchant",
+  webhook_confirmed: "Historical synthetic source",
+  demo_confirmed: "Simulated outcome event",
+  human_override: "Synthetic operator override",
 };
 
 export function humanizeRootCause(value: string): string {

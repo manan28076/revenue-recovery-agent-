@@ -1,0 +1,5 @@
+PASS standard_test: 7440 predictions recomputed, maximum absolute difference 1.11e-16
+PASS lower_recovery: 10000 predictions recomputed, maximum absolute difference 1.11e-16
+PASS higher_failure_mix: 10000 predictions recomputed, maximum absolute difference 1.11e-16
+PASS changed_behavior: 10000 predictions recomputed, maximum absolute difference 1.11e-16
+PASS reduced_discount: 10000 predictions recomputed, maximum absolute difference 1.11e-16

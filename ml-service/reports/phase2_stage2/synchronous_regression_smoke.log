@@ -1,0 +1,13 @@
+Actual FastAPI ready on loopback.
+Actual Python/Node HTTP scores: [{"action":"retry_payment","probability":0.30870058800551275},{"action":"send_nudge","probability":0.2228740801343592},{"action":"nudge_with_discount","probability":0.26258794067004515}]
+ADMIN_API_SECRET is not set; mutating demo routes are disabled.
+Auth missing/unauthorized and invalid context correctly rejected before persistence.
+8 concurrent local inference calls returned identical predictions.
+Actual Express → FastAPI → ENV → simulated audit: {"action":"retry_payment","probability":0.19247568556852238,"ENV_paise":18448,"outcome":"pending"}
+Simulated outcome changes, decision-time probability and evidence unchanged.
+Webhook signature mismatch - rejecting, this request did not come from Razorpay
+Webhook fixture-webhook-1 already claimed by a concurrent/earlier delivery - skipping (idempotent)
+Actual signed webhook, bad signature, mocked duplicate delivery, conflicting transitions and failure snapshot verified.
+Simulation override route and revision/history write verified against in-memory fixture.
+Fraud, disabled external link route, unavailable ML service: all safely deferred.
+STAGE 7 EXTENDED INTEGRATION SMOKE PASSED (actual HTTP, in-memory DB only).

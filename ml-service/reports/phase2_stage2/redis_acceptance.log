@@ -1,0 +1,11 @@
+Redis server v=7.2.11 sha=00000000:0 malloc=libc bits=64 build=784b5bb698dd2a1e
+Actual Redis version: 7.2.11
+PASS: actual Redis persisted queued jobs; HTTP 202 returned while no worker was running (no ML/DB work). First HTTP submission: 12 ms.
+PASS: actual BullMQ waiting → active → completed, ML API and safe fraud deferral; single worker concurrency 1.
+PASS: duplicate same BullMQ job ID and worker replay preserve committed fixture evidence.
+PASS: job remains queued across worker restart, failed persistence fixture produces failed job, subsequent job completes.
+PASS: invalid Redis payload rejected by real worker without writes.
+PASS: unavailable Redis returned bounded HTTP 503 in 904 ms; no synchronous fallback.
+ACTUAL REDIS/BULLMQ/EXPRESS/FASTAPI ACCEPTANCE PASSED (Prisma fixture only).
+Queued synthetic job before broker shutdown: sim_fb172c93-30d8-463e-ac93-d4ce2559f5f9
+PASS: same BullMQ job remains queued after graceful Redis AOF restart.

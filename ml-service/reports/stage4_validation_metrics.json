@@ -1,0 +1,920 @@
+{
+  "scope": "Locked standard validation only; frozen uncalibrated pipelines fit/tuned on train",
+  "validation_rows": 7524,
+  "validation_customers": 899,
+  "validation_positive_rate": 0.26275917065390747,
+  "validation_models": {
+    "dummy": {
+      "n": 7524,
+      "positive_count": 1977,
+      "positive_rate": 0.26275917065390747,
+      "accuracy": 0.7372408293460925,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.26275917065390747,
+      "pr_auc_trapezoidal": 0.6313795853269537,
+      "log_loss": 0.5760761782928752,
+      "brier_score": 0.19377531353232014,
+      "mean_predicted_probability": 0.2551090307112683,
+      "min_probability": 0.2551090307112684,
+      "max_probability": 0.2551090307112684,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5547,
+          0
+        ],
+        [
+          1977,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "n": 7524,
+      "positive_count": 1977,
+      "positive_rate": 0.26275917065390747,
+      "accuracy": 0.7384370015948963,
+      "balanced_accuracy": 0.5185531393611716,
+      "precision": 0.5215311004784688,
+      "recall": 0.05513404147698533,
+      "f1": 0.09972552607502287,
+      "roc_auc": 0.6658964972977961,
+      "average_precision": 0.3988073251950727,
+      "pr_auc_trapezoidal": 0.39825346273952267,
+      "log_loss": 0.5432625772912841,
+      "brier_score": 0.1812747341288924,
+      "mean_predicted_probability": 0.25398969969823343,
+      "min_probability": 0.03789215040870626,
+      "max_probability": 0.7071139899368165,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5447,
+          100
+        ],
+        [
+          1868,
+          109
+        ]
+      ]
+    },
+    "xgboost": {
+      "n": 7524,
+      "positive_count": 1977,
+      "positive_rate": 0.26275917065390747,
+      "accuracy": 0.7478734715576821,
+      "balanced_accuracy": 0.5474152045439811,
+      "precision": 0.5966183574879227,
+      "recall": 0.12493677288821446,
+      "f1": 0.20660811375993307,
+      "roc_auc": 0.7052909887904155,
+      "average_precision": 0.45044593554893203,
+      "pr_auc_trapezoidal": 0.4500592016445755,
+      "log_loss": 0.5234772500636682,
+      "brier_score": 0.17396325965710435,
+      "mean_predicted_probability": 0.25299016882740716,
+      "min_probability": 0.013603017665445805,
+      "max_probability": 0.8305988907814026,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          5380,
+          167
+        ],
+        [
+          1730,
+          247
+        ]
+      ]
+    }
+  },
+  "train_oof_models": {
+    "dummy": {
+      "n": 35036,
+      "positive_count": 8938,
+      "positive_rate": 0.2551090307112684,
+      "accuracy": 0.7448909692887316,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.49982337388785425,
+      "average_precision": 0.255026448459697,
+      "pr_auc_trapezoidal": 0.34807529571974083,
+      "log_loss": 0.56787872521678,
+      "brier_score": 0.1900284246188718,
+      "mean_predicted_probability": 0.2551090163476058,
+      "min_probability": 0.2550616532196681,
+      "max_probability": 0.25516611485329377,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          26098,
+          0
+        ],
+        [
+          8938,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "n": 35036,
+      "positive_count": 8938,
+      "positive_rate": 0.2551090307112684,
+      "accuracy": 0.7472599611827834,
+      "balanced_accuracy": 0.5213055105769377,
+      "precision": 0.5419615773508595,
+      "recall": 0.05996867308122623,
+      "f1": 0.10798831469729021,
+      "roc_auc": 0.6558827330710598,
+      "average_precision": 0.38463980473711257,
+      "pr_auc_trapezoidal": 0.3845253397432995,
+      "log_loss": 0.5382926106684975,
+      "brier_score": 0.17907000526016503,
+      "mean_predicted_probability": 0.2549857199724272,
+      "min_probability": 0.03650247753046881,
+      "max_probability": 0.7414262368480024,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          25645,
+          453
+        ],
+        [
+          8402,
+          536
+        ]
+      ]
+    },
+    "xgboost": {
+      "n": 35036,
+      "positive_count": 8938,
+      "positive_rate": 0.2551090307112684,
+      "accuracy": 0.7542527685808882,
+      "balanced_accuracy": 0.5471492196967415,
+      "precision": 0.5865892291446674,
+      "recall": 0.12430073842022824,
+      "f1": 0.20513293943870015,
+      "roc_auc": 0.701955933400143,
+      "average_precision": 0.4401014711898633,
+      "pr_auc_trapezoidal": 0.4400150834305567,
+      "log_loss": 0.5170891102441161,
+      "brier_score": 0.1712370512226179,
+      "mean_predicted_probability": 0.25442190528019515,
+      "min_probability": 0.011160747148096561,
+      "max_probability": 0.8349189162254333,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          25315,
+          783
+        ],
+        [
+          7827,
+          1111
+        ]
+      ]
+    }
+  },
+  "subgroups": {
+    "dummy": {
+      "recovery_action": [
+        {
+          "value": "nudge_with_discount",
+          "n": 2390,
+          "positive_count": 700,
+          "positive_rate": 0.2928870292887029,
+          "mean_predicted_probability": 0.2551090307112684,
+          "roc_auc": 0.5,
+          "average_precision": 0.2928870292887029,
+          "brier_score": 0.208531394539658,
+          "log_loss": 0.6083595897838655,
+          "small_sample_warning": false
+        },
+        {
+          "value": "reschedule_mandate",
+          "n": 249,
+          "positive_count": 128,
+          "positive_rate": 0.5140562248995983,
+          "mean_predicted_probability": 0.2551090307112684,
+          "roc_auc": 0.5,
+          "average_precision": 0.5140562248995983,
+          "brier_score": 0.3168560719195805,
+          "log_loss": 0.8453527407936622,
+          "small_sample_warning": false
+        },
+        {
+          "value": "retry_payment",
+          "n": 2515,
+          "positive_count": 525,
+          "positive_rate": 0.20874751491053678,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.20874751491053678,
+          "brier_score": 0.16732138007655348,
+          "log_loss": 0.5182001596614306,
+          "small_sample_warning": false
+        },
+        {
+          "value": "send_nudge",
+          "n": 2370,
+          "positive_count": 624,
+          "positive_rate": 0.26329113924050634,
+          "mean_predicted_probability": 0.2551090307112684,
+          "roc_auc": 0.5,
+          "average_precision": 0.26329113924050634,
+          "brier_score": 0.19403586213792684,
+          "log_loss": 0.57664620754685,
+          "small_sample_warning": false
+        }
+      ],
+      "failure_code": [
+        {
+          "value": "card_declined",
+          "n": 1561,
+          "positive_count": 364,
+          "positive_rate": 0.23318385650224216,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.23318385650224216,
+          "brier_score": 0.17928985883308002,
+          "log_loss": 0.5443848440926141,
+          "small_sample_warning": false
+        },
+        {
+          "value": "checkout_abandoned",
+          "n": 1322,
+          "positive_count": 384,
+          "positive_rate": 0.29046898638426627,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.29046898638426627,
+          "brier_score": 0.20734708079835956,
+          "log_loss": 0.6057685435686977,
+          "small_sample_warning": false
+        },
+        {
+          "value": "insufficient_funds",
+          "n": 1884,
+          "positive_count": 434,
+          "positive_rate": 0.23036093418259024,
+          "mean_predicted_probability": 0.2551090307112683,
+          "roc_auc": 0.5,
+          "average_precision": 0.23036093418259024,
+          "brier_score": 0.17790724246690728,
+          "log_loss": 0.5413599506225162,
+          "small_sample_warning": false
+        },
+        {
+          "value": "invoice_overdue",
+          "n": 417,
+          "positive_count": 83,
+          "positive_rate": 0.19904076738609114,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.19904076738609114,
+          "brier_score": 0.16256719045674847,
+          "log_loss": 0.5077989250974541,
+          "small_sample_warning": false
+        },
+        {
+          "value": "mandate_failed",
+          "n": 1015,
+          "positive_count": 285,
+          "positive_rate": 0.28078817733990147,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.28078817733990147,
+          "brier_score": 0.2026055953776123,
+          "log_loss": 0.5953951033008924,
+          "small_sample_warning": false
+        },
+        {
+          "value": "network_error",
+          "n": 1325,
+          "positive_count": 427,
+          "positive_rate": 0.3222641509433962,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.3222641509433962,
+          "brier_score": 0.22291977813351968,
+          "log_loss": 0.6398385514417653,
+          "small_sample_warning": false
+        }
+      ],
+      "payment_method": [
+        {
+          "value": "card",
+          "n": 2771,
+          "positive_count": 747,
+          "positive_rate": 0.26957776975821,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.26957776975821,
+          "brier_score": 0.197114940220008,
+          "log_loss": 0.5833826265653742,
+          "small_sample_warning": false
+        },
+        {
+          "value": "emandate",
+          "n": 1059,
+          "positive_count": 295,
+          "positive_rate": 0.2785646836638338,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.2785646836638338,
+          "brier_score": 0.20151656833453319,
+          "log_loss": 0.5930125256951544,
+          "small_sample_warning": false
+        },
+        {
+          "value": "netbanking",
+          "n": 676,
+          "positive_count": 190,
+          "positive_rate": 0.28106508875739644,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.28106508875739644,
+          "brier_score": 0.2027412215884872,
+          "log_loss": 0.5956918268532003,
+          "small_sample_warning": false
+        },
+        {
+          "value": "upi",
+          "n": 2592,
+          "positive_count": 654,
+          "positive_rate": 0.2523148148148148,
+          "mean_predicted_probability": 0.2551090307112684,
+          "roc_auc": 0.5,
+          "average_precision": 0.2523148148148148,
+          "brier_score": 0.1886598566822565,
+          "log_loss": 0.5648845618756918,
+          "small_sample_warning": false
+        },
+        {
+          "value": "wallet",
+          "n": 426,
+          "positive_count": 91,
+          "positive_rate": 0.2136150234741784,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.2136150234741784,
+          "brier_score": 0.16970539785689623,
+          "log_loss": 0.5234159230451075,
+          "small_sample_warning": false
+        }
+      ],
+      "amount_band": [
+        {
+          "value": "INR 10,000+",
+          "n": 823,
+          "positive_count": 179,
+          "positive_rate": 0.2174969623329283,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.2174969623329283,
+          "brier_score": 0.17160670139657397,
+          "log_loss": 0.5275756023332714,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 10\u2013499.99",
+          "n": 529,
+          "positive_count": 138,
+          "positive_rate": 0.2608695652173913,
+          "mean_predicted_probability": 0.2551090307112684,
+          "roc_auc": 0.5,
+          "average_precision": 0.2608695652173913,
+          "brier_score": 0.19284981891847672,
+          "log_loss": 0.5740513775726471,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 2,000\u20139,999.99",
+          "n": 3627,
+          "positive_count": 933,
+          "positive_rate": 0.2572373862696443,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.2572373862696443,
+          "brier_score": 0.19107084327218896,
+          "log_loss": 0.570159327726011,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 500\u20131,999.99",
+          "n": 2545,
+          "positive_count": 727,
+          "positive_rate": 0.2856581532416503,
+          "mean_predicted_probability": 0.25510903071126834,
+          "roc_auc": 0.5,
+          "average_precision": 0.2856581532416503,
+          "brier_score": 0.2049908216155964,
+          "log_loss": 0.600613510552903,
+          "small_sample_warning": false
+        }
+      ]
+    },
+    "logistic_regression": {
+      "recovery_action": [
+        {
+          "value": "nudge_with_discount",
+          "n": 2390,
+          "positive_count": 700,
+          "positive_rate": 0.2928870292887029,
+          "mean_predicted_probability": 0.2926052155000495,
+          "roc_auc": 0.6228495350803044,
+          "average_precision": 0.39089794228834707,
+          "brier_score": 0.19960071305579885,
+          "log_loss": 0.5865143607073533,
+          "small_sample_warning": false
+        },
+        {
+          "value": "reschedule_mandate",
+          "n": 249,
+          "positive_count": 128,
+          "positive_rate": 0.5140562248995983,
+          "mean_predicted_probability": 0.45676973961708706,
+          "roc_auc": 0.5815470041322314,
+          "average_precision": 0.567560876892919,
+          "brier_score": 0.24928358266539752,
+          "log_loss": 0.6919183033087881,
+          "small_sample_warning": false
+        },
+        {
+          "value": "retry_payment",
+          "n": 2515,
+          "positive_count": 525,
+          "positive_rate": 0.20874751491053678,
+          "mean_predicted_probability": 0.20107083675025364,
+          "roc_auc": 0.6916362766212012,
+          "average_precision": 0.3831242014168998,
+          "brier_score": 0.15287231306204693,
+          "log_loss": 0.47619131645433443,
+          "small_sample_warning": false
+        },
+        {
+          "value": "send_nudge",
+          "n": 2370,
+          "positive_count": 624,
+          "positive_rate": 0.26329113924050634,
+          "mean_predicted_probability": 0.2499000910940284,
+          "roc_auc": 0.6375102799071871,
+          "average_precision": 0.36851214903244184,
+          "brier_score": 0.1857889940707574,
+          "log_loss": 0.5552023168955729,
+          "small_sample_warning": false
+        }
+      ],
+      "failure_code": [
+        {
+          "value": "card_declined",
+          "n": 1561,
+          "positive_count": 364,
+          "positive_rate": 0.23318385650224216,
+          "mean_predicted_probability": 0.21694671295523296,
+          "roc_auc": 0.6248634406529143,
+          "average_precision": 0.32773676458088086,
+          "brier_score": 0.17298484703287811,
+          "log_loss": 0.5272337641632051,
+          "small_sample_warning": false
+        },
+        {
+          "value": "checkout_abandoned",
+          "n": 1322,
+          "positive_count": 384,
+          "positive_rate": 0.29046898638426627,
+          "mean_predicted_probability": 0.2829056152252563,
+          "roc_auc": 0.6949154895167022,
+          "average_precision": 0.46874050603561646,
+          "brier_score": 0.18820672004879743,
+          "log_loss": 0.5583600289674641,
+          "small_sample_warning": false
+        },
+        {
+          "value": "insufficient_funds",
+          "n": 1884,
+          "positive_count": 434,
+          "positive_rate": 0.23036093418259024,
+          "mean_predicted_probability": 0.23079248841828112,
+          "roc_auc": 0.7005593516605754,
+          "average_precision": 0.3869037745536807,
+          "brier_score": 0.16367545122517274,
+          "log_loss": 0.5010469460536584,
+          "small_sample_warning": false
+        },
+        {
+          "value": "invoice_overdue",
+          "n": 417,
+          "positive_count": 83,
+          "positive_rate": 0.19904076738609114,
+          "mean_predicted_probability": 0.16713143230337973,
+          "roc_auc": 0.6853762354808456,
+          "average_precision": 0.34147564830262406,
+          "brier_score": 0.1509661638452694,
+          "log_loss": 0.4705329836507289,
+          "small_sample_warning": false
+        },
+        {
+          "value": "mandate_failed",
+          "n": 1015,
+          "positive_count": 285,
+          "positive_rate": 0.28078817733990147,
+          "mean_predicted_probability": 0.27164886369368746,
+          "roc_auc": 0.7041432347993272,
+          "average_precision": 0.473891202383541,
+          "brier_score": 0.18038177323595775,
+          "log_loss": 0.5403647895970961,
+          "small_sample_warning": false
+        },
+        {
+          "value": "network_error",
+          "n": 1325,
+          "positive_count": 427,
+          "positive_rate": 0.3222641509433962,
+          "mean_predicted_probability": 0.31557208013506177,
+          "roc_auc": 0.5656650480119756,
+          "average_precision": 0.3749054792797804,
+          "brier_score": 0.21937172014849315,
+          "log_loss": 0.6322179663376393,
+          "small_sample_warning": false
+        }
+      ],
+      "payment_method": [
+        {
+          "value": "card",
+          "n": 2771,
+          "positive_count": 747,
+          "positive_rate": 0.26957776975821,
+          "mean_predicted_probability": 0.24934743641600168,
+          "roc_auc": 0.6702481864215757,
+          "average_precision": 0.40930797681771375,
+          "brier_score": 0.18415357075695826,
+          "log_loss": 0.5499575143857411,
+          "small_sample_warning": false
+        },
+        {
+          "value": "emandate",
+          "n": 1059,
+          "positive_count": 295,
+          "positive_rate": 0.2785646836638338,
+          "mean_predicted_probability": 0.2708771197751387,
+          "roc_auc": 0.6993921377229567,
+          "average_precision": 0.46792903406682146,
+          "brier_score": 0.18037267141793803,
+          "log_loss": 0.5405483840330001,
+          "small_sample_warning": false
+        },
+        {
+          "value": "netbanking",
+          "n": 676,
+          "positive_count": 190,
+          "positive_rate": 0.28106508875739644,
+          "mean_predicted_probability": 0.2490943036319684,
+          "roc_auc": 0.6596599523500108,
+          "average_precision": 0.3957803459107132,
+          "brier_score": 0.19202832631498382,
+          "log_loss": 0.5669873010676743,
+          "small_sample_warning": false
+        },
+        {
+          "value": "upi",
+          "n": 2592,
+          "positive_count": 654,
+          "positive_rate": 0.2523148148148148,
+          "mean_predicted_probability": 0.25552999318980707,
+          "roc_auc": 0.6503552008281182,
+          "average_precision": 0.3662295919277958,
+          "brier_score": 0.17900338438653843,
+          "log_loss": 0.5384400360419322,
+          "small_sample_warning": false
+        },
+        {
+          "value": "wallet",
+          "n": 426,
+          "positive_count": 91,
+          "positive_rate": 0.2136150234741784,
+          "mean_predicted_probability": 0.2406018609758335,
+          "roc_auc": 0.6497293751025095,
+          "average_precision": 0.3278196932147708,
+          "brier_score": 0.16154688983056784,
+          "log_loss": 0.4981564120735911,
+          "small_sample_warning": false
+        }
+      ],
+      "amount_band": [
+        {
+          "value": "INR 10,000+",
+          "n": 823,
+          "positive_count": 179,
+          "positive_rate": 0.2174969623329283,
+          "mean_predicted_probability": 0.2402719144976128,
+          "roc_auc": 0.6719612061487212,
+          "average_precision": 0.34890205473841873,
+          "brier_score": 0.1602210091563285,
+          "log_loss": 0.4935065264899668,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 10\u2013499.99",
+          "n": 529,
+          "positive_count": 138,
+          "positive_rate": 0.2608695652173913,
+          "mean_predicted_probability": 0.26624484813146637,
+          "roc_auc": 0.6323066088439157,
+          "average_precision": 0.3674113472667169,
+          "brier_score": 0.18626188749606024,
+          "log_loss": 0.5555411286558415,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 2,000\u20139,999.99",
+          "n": 3627,
+          "positive_count": 933,
+          "positive_rate": 0.2572373862696443,
+          "mean_predicted_probability": 0.251508864332211,
+          "roc_auc": 0.6647490234740215,
+          "average_precision": 0.39143819998190627,
+          "brier_score": 0.17902861625199676,
+          "log_loss": 0.5385033248245304,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 500\u20131,999.99",
+          "n": 2545,
+          "positive_count": 727,
+          "positive_rate": 0.2856581532416503,
+          "mean_predicted_probability": 0.25941396436286757,
+          "roc_auc": 0.6696809983611841,
+          "average_precision": 0.4359696720665868,
+          "brier_score": 0.1902474968246443,
+          "log_loss": 0.5635830821378652,
+          "small_sample_warning": false
+        }
+      ]
+    },
+    "xgboost": {
+      "recovery_action": [
+        {
+          "value": "nudge_with_discount",
+          "n": 2390,
+          "positive_count": 700,
+          "positive_rate": 0.2928870292887029,
+          "mean_predicted_probability": 0.29085121396773156,
+          "roc_auc": 0.6563558748943366,
+          "average_precision": 0.43675004020566294,
+          "brier_score": 0.19373562887934595,
+          "log_loss": 0.5716497986944732,
+          "small_sample_warning": false
+        },
+        {
+          "value": "reschedule_mandate",
+          "n": 249,
+          "positive_count": 128,
+          "positive_rate": 0.5140562248995983,
+          "mean_predicted_probability": 0.4481762486947588,
+          "roc_auc": 0.5962680785123967,
+          "average_precision": 0.5914329583196217,
+          "brier_score": 0.25174796428897483,
+          "log_loss": 0.6978317946962884,
+          "small_sample_warning": false
+        },
+        {
+          "value": "retry_payment",
+          "n": 2515,
+          "positive_count": 525,
+          "positive_rate": 0.20874751491053678,
+          "mean_predicted_probability": 0.2006241236818921,
+          "roc_auc": 0.7727705192629817,
+          "average_precision": 0.4841943445653415,
+          "brier_score": 0.13716096009037182,
+          "log_loss": 0.4313116421531504,
+          "small_sample_warning": false
+        },
+        {
+          "value": "send_nudge",
+          "n": 2370,
+          "positive_count": 624,
+          "positive_rate": 0.26329113924050634,
+          "mean_predicted_probability": 0.24987260417281826,
+          "roc_auc": 0.6405832378770523,
+          "average_precision": 0.38428749152247554,
+          "brier_score": 0.1849056349802432,
+          "log_loss": 0.5543843517741349,
+          "small_sample_warning": false
+        }
+      ],
+      "failure_code": [
+        {
+          "value": "card_declined",
+          "n": 1561,
+          "positive_count": 364,
+          "positive_rate": 0.23318385650224216,
+          "mean_predicted_probability": 0.21713844544393254,
+          "roc_auc": 0.6774307563781248,
+          "average_precision": 0.3858642431425159,
+          "brier_score": 0.16664923328927925,
+          "log_loss": 0.5102962888080784,
+          "small_sample_warning": false
+        },
+        {
+          "value": "checkout_abandoned",
+          "n": 1322,
+          "positive_count": 384,
+          "positive_rate": 0.29046898638426627,
+          "mean_predicted_probability": 0.27762264587441615,
+          "roc_auc": 0.7149298152096659,
+          "average_precision": 0.48416469424931474,
+          "brier_score": 0.1824324803310748,
+          "log_loss": 0.5411653509056694,
+          "small_sample_warning": false
+        },
+        {
+          "value": "insufficient_funds",
+          "n": 1884,
+          "positive_count": 434,
+          "positive_rate": 0.23036093418259024,
+          "mean_predicted_probability": 0.23040200474290395,
+          "roc_auc": 0.7182758620689655,
+          "average_precision": 0.41447490285593386,
+          "brier_score": 0.15878033022026192,
+          "log_loss": 0.4855854161669862,
+          "small_sample_warning": false
+        },
+        {
+          "value": "invoice_overdue",
+          "n": 417,
+          "positive_count": 83,
+          "positive_rate": 0.19904076738609114,
+          "mean_predicted_probability": 0.16822065006745018,
+          "roc_auc": 0.7100858523916023,
+          "average_precision": 0.3352425389789014,
+          "brier_score": 0.14818469079647317,
+          "log_loss": 0.4568636861358256,
+          "small_sample_warning": false
+        },
+        {
+          "value": "mandate_failed",
+          "n": 1015,
+          "positive_count": 285,
+          "positive_rate": 0.28078817733990147,
+          "mean_predicted_probability": 0.2677656554089391,
+          "roc_auc": 0.7015284787310743,
+          "average_precision": 0.47663594930087994,
+          "brier_score": 0.1808420214421849,
+          "log_loss": 0.5414313279770143,
+          "small_sample_warning": false
+        },
+        {
+          "value": "network_error",
+          "n": 1325,
+          "positive_count": 427,
+          "positive_rate": 0.3222641509433962,
+          "mean_predicted_probability": 0.3181284911846215,
+          "roc_auc": 0.6760091381837339,
+          "average_precision": 0.507506650148226,
+          "brier_score": 0.19856193474482028,
+          "log_loss": 0.5824466790025836,
+          "small_sample_warning": false
+        }
+      ],
+      "payment_method": [
+        {
+          "value": "card",
+          "n": 2771,
+          "positive_count": 747,
+          "positive_rate": 0.26957776975821,
+          "mean_predicted_probability": 0.24945377492796575,
+          "roc_auc": 0.7221957659359439,
+          "average_precision": 0.48138676181444306,
+          "brier_score": 0.17374497663216937,
+          "log_loss": 0.5229281675381637,
+          "small_sample_warning": false
+        },
+        {
+          "value": "emandate",
+          "n": 1059,
+          "positive_count": 295,
+          "positive_rate": 0.2785646836638338,
+          "mean_predicted_probability": 0.2663285896934857,
+          "roc_auc": 0.6985846126541841,
+          "average_precision": 0.4688817577793211,
+          "brier_score": 0.18083191405399343,
+          "log_loss": 0.5412841219028823,
+          "small_sample_warning": false
+        },
+        {
+          "value": "netbanking",
+          "n": 676,
+          "positive_count": 190,
+          "positive_rate": 0.28106508875739644,
+          "mean_predicted_probability": 0.2538637436386308,
+          "roc_auc": 0.7034221355858783,
+          "average_precision": 0.46614967163348514,
+          "brier_score": 0.18278410245809845,
+          "log_loss": 0.5422798635499035,
+          "small_sample_warning": false
+        },
+        {
+          "value": "upi",
+          "n": 2592,
+          "positive_count": 654,
+          "positive_rate": 0.2523148148148148,
+          "mean_predicted_probability": 0.25300374461652675,
+          "roc_auc": 0.6928664754168206,
+          "average_precision": 0.41906198462741323,
+          "brier_score": 0.1721184844207268,
+          "log_loss": 0.5190296103403124,
+          "small_sample_warning": false
+        },
+        {
+          "value": "wallet",
+          "n": 426,
+          "positive_count": 91,
+          "positive_rate": 0.2136150234741784,
+          "mean_predicted_probability": 0.24136630680954232,
+          "roc_auc": 0.67367557815319,
+          "average_precision": 0.39966879978781056,
+          "brier_score": 0.15553538391768623,
+          "log_loss": 0.4800071698915748,
+          "small_sample_warning": false
+        }
+      ],
+      "amount_band": [
+        {
+          "value": "INR 10,000+",
+          "n": 823,
+          "positive_count": 179,
+          "positive_rate": 0.2174969623329283,
+          "mean_predicted_probability": 0.19327726948752835,
+          "roc_auc": 0.6976560602380375,
+          "average_precision": 0.370649596120707,
+          "brier_score": 0.15738161737084352,
+          "log_loss": 0.48521306585509394,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 10\u2013499.99",
+          "n": 529,
+          "positive_count": 138,
+          "positive_rate": 0.2608695652173913,
+          "mean_predicted_probability": 0.21949864677479228,
+          "roc_auc": 0.6487082545683679,
+          "average_precision": 0.35310927529941594,
+          "brier_score": 0.18710011693961975,
+          "log_loss": 0.5557541261035648,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 2,000\u20139,999.99",
+          "n": 3627,
+          "positive_count": 933,
+          "positive_rate": 0.2572373862696443,
+          "mean_predicted_probability": 0.26732274441873777,
+          "roc_auc": 0.7091488290043134,
+          "average_precision": 0.45089074141621444,
+          "brier_score": 0.1708734802692993,
+          "log_loss": 0.5163475625214519,
+          "small_sample_warning": false
+        },
+        {
+          "value": "INR 500\u20131,999.99",
+          "n": 2545,
+          "positive_count": 727,
+          "positive_rate": 0.2856581532416503,
+          "mean_predicted_probability": 0.2588355439365613,
+          "roc_auc": 0.7164621551563684,
+          "average_precision": 0.491890227620139,
+          "brier_score": 0.18099820030099859,
+          "log_loss": 0.5393029211419275,
+          "small_sample_warning": false
+        }
+      ]
+    }
+  },
+  "threshold_note": "0.5 illustrates classification, not used for ENV. Average precision is primary PR summary; trapezoidal PR-AUC separately reported.",
+  "lowest_validation_log_loss": "xgboost",
+  "selection_status": "provisional uncalibrated comparison; final model/calibrator selected in Stage 5",
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "artifact_sha256": {
+    "dummy": "6770f29365e4d701fce3e812e0cce829ef17114051bac9e6ffdecd8749c0e7ee",
+    "logistic_regression": "79fe3236351d9655f0897788f283c5209e6bbcf2857bb45640e3de94d9e289ad",
+    "xgboost": "db3dcb7e7b076b9a7c402c01dbf0379b73aa1ac7773d94b69d5345beb798fa74"
+  },
+  "validation_predictions_file": "stage4_validation_predictions.csv",
+  "validation_predictions_sha256": "eae3188c9d6c486695dff47e1627e6d68f1dfe4fdbc53628feebe464c83c6efc",
+  "test_used": false,
+  "robustness_used": false,
+  "figures": [
+    "stage4_01_probability_metrics.png",
+    "stage4_02_roc_pr.png",
+    "stage4_03_confusion_matrices.png",
+    "stage4_04_action_subgroup_brier.png"
+  ],
+  "limitation": "Synthetic validation only, not real merchant accuracy, profit, or treatment effect. Subgroups are descriptive and eligibility differs."
+}

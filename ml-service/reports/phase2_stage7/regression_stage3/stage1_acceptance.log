@@ -1,0 +1,8 @@
+Actual database: PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+PASS: actual HTTP ML decision persisted, independently reread from PostgreSQL.
+PASS: actual SQL constraint rejection rolled back both inserts.
+PASS: eight concurrent duplicate inserts produce one event/audit pair; orphan history rejected.
+PASS: PostgreSQL rejects probability/context tampering and invalid simulated receipt.
+PASS: competing terminal updates cannot overwrite one another; repeat is a no-op.
+PASS: override history and outcome commit together; forced SQL history failure rolls back both.
+ACTUAL POSTGRESQL ACCEPTANCE PASSED

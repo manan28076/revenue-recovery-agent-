@@ -1,23 +1,12 @@
-import React, { useEffect, useState } from "react";
+import {DecisionExplanation} from "./DecisionExplanation";
+import React, { useEffect, useMemo, useState } from "react";
 import type { AuditLogRow } from "../types";
 import { humanizeRootCause, humanizeAction, humanizeOutcome, humanizeRecoverySource } from "../labels";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
-
-function getSecret() {
-  return localStorage.getItem("ADMIN_API_SECRET") || import.meta.env.VITE_ADMIN_API_SECRET || "demo_secret_123";
-}
-
-const outcomeColor: Record<string, string> = {
-  recovered: "#2f8f5b",
-  pending: "#c68a35",
-  escalated: "#a3762b",
-  failed: "#b3492a",
-  skipped: "#a89a83",
-};
+import {apiFetch,API_BASE,getSecret} from "../api";
 
 function formatInr(paise: number): string {
-  return `₹${(paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+  return `₹${(paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 }
 
 interface OverrideAuditEntry {
@@ -29,24 +18,28 @@ interface OverrideAuditEntry {
   createdAt: string;
 }
 
-function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => void }) {
+function DetailRow({ row, onRefresh, canMutate }: { row: AuditLogRow; onRefresh?: () => void; canMutate:boolean }) {
   const [actionStatus, setActionStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [overrideReason, setOverrideReason] = useState("");
   const [history, setHistory] = useState<OverrideAuditEntry[]>([]);
+  const [historyError,setHistoryError]=useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/override-history/${row.transactionId}`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : []))
-      .then(setHistory)
-      .catch(() => setHistory([]));
+    const ctrl=new AbortController();
+    setHistoryError(false);
+    apiFetch(`${API_BASE}/api/override-history/${row.transactionId}`, { signal:ctrl.signal })
+      .then(res=>{if(!res.ok)throw Error("History unavailable");return res.json();})
+      .then(data=>{if(!ctrl.signal.aborted){if(!Array.isArray(data))throw Error("History unavailable");setHistory(data);}})
+      .catch(()=>{if(!ctrl.signal.aborted)setHistoryError(true);});
+    return ()=>ctrl.abort();
   }, [row.transactionId, actionStatus]);
 
   async function handleWebhookSimulate(eventType: string, label: string) {
-    if (loading) return;
+    if (!canMutate||loading) return;
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/simulate-webhook-event`, {
+      const res = await apiFetch(`${API_BASE}/api/simulate-webhook-event`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -69,14 +62,14 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
   }
 
   async function handleOverride(overrideAction: string, label: string) {
-    if (loading) return;
+    if (!canMutate||loading) return;
     if (overrideReason.trim().length < 5) {
       setActionStatus("Enter a reason (at least 5 characters) before taking an override action");
       return;
     }
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/override`, {
+      const res = await apiFetch(`${API_BASE}/api/override`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -103,14 +96,15 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
 
   return (
     <tr className="detail-row">
-      <td colSpan={11}>
+      <td colSpan={8}>
         <div className="detail-content">
           <div className="detail-block">
             <span className="detail-label">Why this diagnosis</span>
             <p>{row.classifierReasoning}</p>
             <p style={{ fontSize: "0.78rem", color: "var(--paper-muted)" }}>
-              Diagnosis confidence: {(row.diagnosisConfidence * 100).toFixed(0)}% · Recovery probability: {(row.recoveryProbability * 100).toFixed(0)}%
+              Diagnosis confidence: {(row.diagnosisConfidence * 100).toFixed(0)}% · Recovery probability: {row.recoveryProbability == null ? "No selected-action probability" : row.probabilitySource === "ml_synthetic" ? `${(row.recoveryProbability * 100).toFixed(0)}% (ML · synthetic)` : `${(row.recoveryProbability * 100).toFixed(0)}% (legacy)`}
             </p>
+            {row.modelVersion && <p style={{ fontSize: "0.78rem", color: "var(--paper-muted)" }}>Model: {row.modelVersion}{row.predictionAt ? ` · ${row.predictionAt}` : ""}</p>}
             {row.aiSource && (
               <p style={{ fontSize: "0.78rem", color: row.aiSource === 'gemini' ? "var(--ledger-green)" : "var(--ledger-amber)", marginTop: "4px" }}>
                 Source: {row.aiSource === 'gemini' ? 'Gemini AI' : 'Deterministic Fallback'}
@@ -129,11 +123,13 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
           <div className="detail-block">
             <span className="detail-label">Original amount</span>
             <p>{formatInr(row.paymentEvent.amount)}</p>
+            <p className="dim">Mode: {row.executionMode??"Legacy"} · External link disabled</p>
+            {row.outcome==="recovered"&&<p>Simulated recovered amount: {formatInr(row.amountRecovered)}</p>}
           </div>
           {row.outcome === "pending" && (
             <div className="detail-block">
               <span className="detail-label">Predicted recovery (unconfirmed)</span>
-              <p>{formatInr(row.predictedRecoveryAmount)} - not real money until a webhook confirms it</p>
+              <p>{formatInr(row.predictedRecoveryAmount)} - synthetic estimate; never actual recovered funds</p>
             </div>
           )}
           <div className="detail-block">
@@ -141,29 +137,30 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
             <p>{humanizeRecoverySource(row.recoverySource)}</p>
           </div>
 
+          <DecisionExplanation row={row}/>
           <div className="detail-block" style={{ width: "100%", marginTop: "12px", borderTop: "1px dashed var(--ink-border)", paddingTop: "12px" }}>
-            <span className="detail-label" style={{ color: "var(--ledger-amber)" }}>Interactive Webhook & Override Controls</span>
+            <span className="detail-label" style={{ color: "var(--ledger-amber)" }}>Synthetic Outcome & Override Controls</span>
             <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap", alignItems: "center" }}>
               <button
                 style={{ ...btnStyle, background: "rgba(47, 143, 91, 0.2)", borderColor: "var(--ledger-green)" }}
-                disabled={loading}
-                onClick={() => handleWebhookSimulate("payment_link.paid", "Fired payment_link.paid webhook")}
+                disabled={!canMutate||loading}
+                onClick={() => handleWebhookSimulate("payment_link.paid", "Recorded synthetic paid outcome")}
               >
-                ⚡ Fire Paid Webhook
+                Simulate paid outcome
               </button>
               <button
                 style={{ ...btnStyle, background: "rgba(179, 73, 42, 0.2)", borderColor: "var(--ledger-red)" }}
-                disabled={loading}
+                disabled={!canMutate||loading}
                 onClick={() => handleWebhookSimulate("payment_link.expired", "Fired payment_link.expired webhook")}
               >
-                ⚡ Fire Expired Webhook
+                Simulate expired outcome
               </button>
               <button
                 style={{ ...btnStyle, background: "rgba(179, 73, 42, 0.2)", borderColor: "var(--ledger-red)" }}
-                disabled={loading}
+                disabled={!canMutate||loading}
                 onClick={() => handleWebhookSimulate("payment.failed", "Fired payment.failed webhook")}
               >
-                ⚡ Fire Payment Failed Webhook
+                Simulate failed outcome
               </button>
             </div>
 
@@ -173,9 +170,11 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
               </span>
               <input
                 type="text"
+                aria-label="Override reason"
+                disabled={!canMutate||loading}
                 value={overrideReason}
                 onChange={(e) => setOverrideReason(e.target.value)}
-                placeholder="e.g. customer paid via bank transfer, confirmed by phone"
+                placeholder="e.g. synthetic recovery outcome reviewed"
                 style={{
                   width: "100%",
                   maxWidth: "480px",
@@ -194,48 +193,43 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
             <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap", alignItems: "center" }}>
               <button
                 style={btnStyle}
-                disabled={loading || reasonTooShort}
+                disabled={!canMutate||loading || reasonTooShort}
                 onClick={() => handleOverride("manual_reminder", "Logged manual reminder")}
               >
-                📨 Log Reminder
+                Log Reminder
               </button>
               <button
                 style={btnStyle}
-                disabled={loading || reasonTooShort}
+                disabled={!canMutate||loading || reasonTooShort}
                 onClick={() => handleOverride("mark_uncollectible", "Marked uncollectible (skipped)")}
               >
-                🚫 Mark Uncollectible
+                Mark Uncollectible
               </button>
               <button
                 style={btnStyle}
-                disabled={loading || reasonTooShort}
+                disabled={!canMutate||loading || reasonTooShort}
                 onClick={() => handleOverride("mark_still_failed", "Marked as failed")}
               >
-                ✖ Mark Failed
+                Mark Failed
               </button>
               <button
                 style={{ ...btnStyle, background: reasonTooShort ? "var(--ink-surface-raised)" : "rgba(47, 143, 91, 0.2)", borderColor: reasonTooShort ? "var(--ink-border)" : "var(--ledger-green)" }}
-                disabled={loading || reasonTooShort}
-                onClick={() => handleOverride("mark_recovered", "Marked as recovered (human confirmed)")}
+                disabled={!canMutate||loading || reasonTooShort}
+                onClick={() => handleOverride("mark_recovered", "Marked as recovered (synthetic override)")}
               >
-                ✔️ Mark Recovered
+                Mark Recovered
               </button>
-              <button
-                style={{ ...btnStyle, background: reasonTooShort ? "var(--ink-surface-raised)" : "var(--ledger-green)" }}
-                disabled={loading || reasonTooShort}
-                onClick={() => handleOverride("discount_link", "Issued 10% discount recovery link")}
-              >
-                🏷️ Issue Discount Link
-              </button>
+              {row.executionMode === "simulation" && <span style={{ fontSize: "0.8rem", color: "var(--paper-muted)" }}>Simulation only · no external payment links</span>}
 
               {actionStatus && (
-                <span style={{ fontSize: "0.8rem", color: "var(--ledger-amber)", fontFamily: "var(--font-mono)", marginLeft: "8px" }}>
+                <span role="status" className="detail-status">
                   {actionStatus}
                 </span>
               )}
             </div>
           </div>
 
+          {historyError&&<p role="alert" className="notice error">Override history unavailable. Try reopening this decision.</p>}
           {history.length > 0 && (
             <div className="detail-block" style={{ width: "100%", marginTop: "12px", borderTop: "1px dashed var(--ink-border)", paddingTop: "12px" }}>
               <span className="detail-label" style={{ color: "var(--ledger-amber)" }}>
@@ -258,120 +252,38 @@ function DetailRow({ row, onRefresh }: { row: AuditLogRow; onRefresh?: () => voi
   );
 }
 
-const btnStyle: React.CSSProperties = {
-  background: "var(--ink-surface-raised)",
-  border: "1px solid var(--ink-border)",
-  color: "var(--paper)",
-  padding: "6px 12px",
-  fontSize: "0.78rem",
-  fontFamily: "var(--font-body)",
-  cursor: "pointer",
-};
-
-export function AuditLogTable({ rows, onRefresh }: { rows: AuditLogRow[]; onRefresh?: () => void }) {
-  const [expanded, setExpanded] = useState<string | null>(null);
-
-  return (
-    <div className="audit-table-wrap">
-      <p className="table-legend">
-        Click any row to inspect decision reasoning. <strong>Diagnosis Confidence</strong> measures AI certainty in the failure root cause. <strong>Recovery Probability</strong> is a separate estimate of how likely the chosen action is to actually get the money back. A transaction only becomes <strong>Recovered</strong> once a real webhook or merchant override confirms it - it can never resolve to "Recovered" on its own.
-      </p>
-      <table className="audit-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th title="A unique ID for this failed or overdue payment">Transaction</th>
-            <th title="Whether this created a genuine object on Razorpay's real test-mode servers, or is placeholder test data">Real?</th>
-            <th title="What the AI diagnosed as the reason this payment failed">Root cause</th>
-            <th title="AI certainty in the failure diagnosis - not a recovery-odds figure" className="num-cell">Diagnosis Confidence</th>
-            <th title="Estimated likelihood the chosen action recovers the money" className="num-cell">Recovery Probability</th>
-            <th title="What the agent decided to do about it">Action</th>
-            <th title="What actually happened as a result">Outcome</th>
-            <th title="Confirmed recovered money, or the predicted value of a still-pending case" className="num-cell">Recovered / Predicted</th>
-            <th title="Whether a recovered amount is a real, verified confirmation or a local demo trigger">Source</th>
-            <th title="Opens the real Razorpay payment page, if one was created">Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => {
-            const isOpen = expanded === r.transactionId;
-            return (
-              <React.Fragment key={r.transactionId}>
-                <tr
-                  className="audit-row"
-                  onClick={() => setExpanded(isOpen ? null : r.transactionId)}
-                >
-                  <td className="expand-arrow">{isOpen ? "▾" : "▸"}</td>
-                  <td className="mono">{r.transactionId}</td>
-                  <td>
-                    {r.paymentEvent.isRealRazorpayObject ? (
-                      <span className="stamp">Real</span>
-                    ) : (
-                      <span className="stamp stamp-muted">Test</span>
-                    )}
-                  </td>
-                  <td>{humanizeRootCause(r.rootCause)}</td>
-                  <td className="num-cell mono">{(r.diagnosisConfidence * 100).toFixed(0)}%</td>
-                  <td className="num-cell mono">{(r.recoveryProbability * 100).toFixed(0)}%</td>
-                  <td>{humanizeAction(r.actionTaken)}</td>
-                  <td>
-                    <span className="outcome-pill" style={{ color: outcomeColor[r.outcome] ?? "inherit" }}>
-                      <span
-                        className="outcome-dot"
-                        style={{ background: outcomeColor[r.outcome] ?? "inherit" }}
-                      />
-                      {humanizeOutcome(r.outcome)}
-                    </span>
-                  </td>
-                  <td className="num-cell mono">
-                    {r.outcome === "recovered"
-                      ? formatInr(r.amountRecovered)
-                      : r.outcome === "pending"
-                      ? `~${formatInr(r.predictedRecoveryAmount)}`
-                      : "-"}
-                  </td>
-                  <td>
-                    {r.outcome === "recovered" ? (
-                      <span
-                        className={r.recoverySource === "demo_confirmed" ? "stamp stamp-muted" : "stamp"}
-                        title={
-                          r.recoverySource === "demo_confirmed"
-                            ? "Confirmed via the dashboard's demo webhook button - not a cryptographically verified Razorpay webhook"
-                            : r.recoverySource === "webhook_confirmed"
-                            ? "Confirmed by a real, signature-verified Razorpay webhook"
-                            : "Confirmed by explicit merchant override"
-                        }
-                      >
-                        {humanizeRecoverySource(r.recoverySource)}
-                      </span>
-                    ) : r.outcome === "pending" ? (
-                      <span className="stamp stamp-muted" title="Not confirmed yet - awaiting a webhook or override">Unconfirmed</span>
-                    ) : (
-                      <span className="cell-dash">-</span>
-                    )}
-                  </td>
-                  <td>
-                    {r.recoveryLinkUrl ? (
-                      <a
-                        href={r.recoveryLinkUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link-pill"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        View →
-                      </a>
-                    ) : (
-                      <span className="cell-dash">-</span>
-                    )}
-                  </td>
-                </tr>
-                {isOpen && <DetailRow key={`${r.transactionId}-detail`} row={r} onRefresh={onRefresh} />}
-              </React.Fragment>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+const btnStyle: React.CSSProperties = {fontSize:"0.8rem"};
+const PAGE_SIZE=10;
+export function AuditLogTable({ rows, onRefresh,canMutate=false }: { rows: AuditLogRow[]; onRefresh?: () => void;canMutate?:boolean }) {
+  const [expanded,setExpanded]=useState<string|null>(null);
+  const [query,setQuery]=useState("");
+  const [outcome,setOutcome]=useState("all");
+  const [page,setPage]=useState(0);
+  const filtered=useMemo(()=>rows.filter(r=>{
+    const needle=query.trim().toLowerCase();
+    return (outcome==="all"||r.outcome===outcome)&&(!needle||[r.transactionId,r.rootCause,humanizeRootCause(r.rootCause),r.actionTaken,humanizeAction(r.actionTaken),humanizeOutcome(r.outcome)].some(v=>v.toLowerCase().includes(needle)));
+  }),[rows,query,outcome]);
+  const pageCount=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  const currentPage=Math.min(page,pageCount-1);
+  const visible=filtered.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE);
+  useEffect(()=>{if(page>=pageCount)setPage(pageCount-1);},[page,pageCount]);
+  const reset=()=>{setPage(0);setExpanded(null);};
+  return <section className="audit-table-wrap panel">
+    <div className="section-heading"><div><h2>Decision records</h2><p>Selected-action probabilities are ML estimates, not actual recovery rates.</p></div><span className="record-count">{rows.length.toLocaleString("en-IN")} records</span></div>
+    <div className="table-tools"><label>Search decisions<input type="search" placeholder="Transaction ID, reason or action" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label>Outcome<select value={outcome} onChange={e=>{setOutcome(e.target.value);reset();}}><option value="all">All outcomes</option>{["pending","recovered","failed","escalated","skipped"].map(v=><option key={v} value={v}>{humanizeOutcome(v)}</option>)}</select></label>{(query||outcome!=="all")&&<button onClick={()=>{setQuery("");setOutcome("all");reset();}}>Clear filters</button>}</div>
+    <div className="table-container"><table className="audit-table"><thead><tr><th aria-label="Expand"></th><th>Transaction</th><th>Root cause</th><th>Selected action</th><th className="num-cell">Recovery probability</th><th className="num-cell">Expected net value</th><th className="num-cell">Recovered / predicted</th><th>Outcome</th></tr></thead>
+      <tbody>{visible.map(r=>{
+        const isOpen=expanded===r.transactionId;
+        return <React.Fragment key={r.transactionId}><tr className={"audit-row"+(isOpen?" expanded":"")} onClick={()=>setExpanded(isOpen?null:r.transactionId)}>
+          <td className="expand-arrow"><button type="button" aria-label={isOpen?"Collapse decision details":"Expand decision details"} aria-expanded={isOpen} onClick={e=>{e.stopPropagation();setExpanded(isOpen?null:r.transactionId);}}>{isOpen?"−":"+"}</button></td>
+          <td className="txn-cell"><span className="mono">{r.transactionId}</span><small>{r.executionMode==="simulation"?"Simulation":r.executionMode??"Legacy"} · {formatInr(r.paymentEvent.amount)}</small></td>
+          <td>{humanizeRootCause(r.rootCause)}</td><td>{humanizeAction(r.actionTaken)}</td>
+          <td className="num-cell">{r.recoveryProbability==null?"—":(r.recoveryProbability*100).toFixed(0)+"%"+(r.probabilitySource==="ml_synthetic"?"":" (legacy)")}</td>
+          <td className="num-cell">{r.expectedNetValue==null?"—":formatInr(r.expectedNetValue)}</td>
+          <td className="num-cell">{r.outcome==="recovered"?formatInr(r.amountRecovered):r.outcome==="pending"?"~"+formatInr(r.predictedRecoveryAmount):"—"}</td>
+          <td><span className={"outcome-pill "+r.outcome}><i/>{humanizeOutcome(r.outcome)}</span></td>
+        </tr>{isOpen&&<DetailRow row={r} onRefresh={onRefresh} canMutate={canMutate}/>}</React.Fragment>;
+      })}{visible.length===0&&<tr><td colSpan={8} className="empty-state">{rows.length?"No decisions match these filters.":"No synthetic decisions yet."}</td></tr>}</tbody></table></div>
+    <div className="table-footer"><span>{filtered.length?currentPage*PAGE_SIZE+1:0}–{Math.min((currentPage+1)*PAGE_SIZE,filtered.length)} of {filtered.length} decisions</span><div><button disabled={currentPage===0} onClick={()=>{setExpanded(null);setPage(currentPage-1);}}>Previous</button><span>Page {currentPage+1} of {pageCount}</span><button disabled={currentPage+1>=pageCount} onClick={()=>{setExpanded(null);setPage(currentPage+1);}}>Next</button></div></div>
+  </section>;
 }

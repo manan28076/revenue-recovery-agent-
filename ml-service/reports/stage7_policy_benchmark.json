@@ -1,0 +1,3437 @@
+{
+  "scope": "fresh synthetic one-step policy comparison, no real payments or model selection",
+  "selection_lock_sha256": "44bdc990e6d70a883139b23b69c6657249b4becef2591d96d5e816c9ad2782d9",
+  "artifact_sha256": "67e5d59165f1e1c6658dc1f4a5e833ddd8f6426cf1880fdafbe2149b9cee529e",
+  "seed_base": 931000,
+  "worlds_per_scenario": 5,
+  "incoming_per_world": 2000,
+  "customers_per_world": 450,
+  "outcome_draws_per_world": 100,
+  "incoming_total": 50000,
+  "budget_paise_per_virtual_day": 100000,
+  "method": "Common event uniforms across policies and actions, latent simulator success independent of ML/legacy scores; exact conditional expected net plus paired Monte Carlo. Fixed randomized reference history, no longitudinal policy feedback. Same eligibility/amount/cost and chronological cap for all. Guarded retry always acts when eligible/budget permits; zero realized recovery and zero automated cost for skips/escalations (human effort/outcomes not modeled). Capped primary, uncapped diagnostic.",
+  "limits": "Same synthetic family as training; fresh contexts and outcome random seeds, not external validation, no causal real merchant revenue evidence. Monte Carlo percentile intervals conditional on generated worlds, not confidence intervals or model uncertainty. No policy tuned on these results.",
+  "scenarios": {
+    "standard": {
+      "events": 10000,
+      "eligible": 7621,
+      "blocked": 2379,
+      "at_risk_paise": 4806822623,
+      "regimes": {
+        "capped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 138652968.65591237,
+              "mc_mean_net_paise": 139551545.92,
+              "mc_net_95pct_simulation_interval_paise": [
+                121307721.475,
+                157638818.52499998
+              ],
+              "spend_paise": 1500000,
+              "acted": 1875,
+              "mc_mean_recoveries": 373.2700000000001,
+              "actions": {
+                "escalate_human": 8125,
+                "retry_payment": 1875
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 164147042.8781736,
+              "mc_mean_net_paise": 163701437.55,
+              "mc_net_95pct_simulation_interval_paise": [
+                148138344.7,
+                179392768.15
+              ],
+              "spend_paise": 1494400,
+              "acted": 1187,
+              "mc_mean_recoveries": 435.28999999999996,
+              "actions": {
+                "escalate_human": 8813,
+                "nudge_with_discount": 744,
+                "reschedule_mandate": 120,
+                "retry_payment": 323
+              }
+            },
+            "ml": {
+              "expected_net_paise": 186104948.84280735,
+              "mc_mean_net_paise": 185638242.77,
+              "mc_net_95pct_simulation_interval_paise": [
+                164895326.9,
+                205714295.4
+              ],
+              "spend_paise": 1495400,
+              "acted": 1300,
+              "mc_mean_recoveries": 475.56999999999994,
+              "actions": {
+                "escalate_human": 8699,
+                "nudge_with_discount": 296,
+                "reschedule_mandate": 156,
+                "send_nudge": 310,
+                "retry_payment": 538,
+                "no_action": 1
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 47451980.18689498,
+              "expected_relative_lift": 0.342235587502306,
+              "mc_mean_difference_paise": 46086696.85,
+              "paired_mc_95pct_simulation_interval_paise": [
+                25098874.15,
+                65434284.324999996
+              ],
+              "independent_world_expected_difference_range_paise": [
+                7981213.634498239,
+                11940440.267204814
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 21957905.964633763,
+              "expected_relative_lift": 0.1337697321841518,
+              "mc_mean_difference_paise": 21936805.22,
+              "paired_mc_95pct_simulation_interval_paise": [
+                14153161.35,
+                30534420.875
+              ],
+              "independent_world_expected_difference_range_paise": [
+                3195519.8902571797,
+                5450526.966731295
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        },
+        "uncapped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 625028724.8270373,
+              "mc_mean_net_paise": 623962644.86,
+              "mc_net_95pct_simulation_interval_paise": [
+                578116003.4,
+                663098146.55
+              ],
+              "spend_paise": 6096800,
+              "acted": 7621,
+              "mc_mean_recoveries": 1654.45,
+              "actions": {
+                "escalate_human": 2379,
+                "retry_payment": 7621
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 1087790422.333604,
+              "mc_mean_net_paise": 1087416877.0,
+              "mc_net_95pct_simulation_interval_paise": [
+                1032212261.625,
+                1150791280.075
+              ],
+              "spend_paise": 9621500,
+              "acted": 7621,
+              "mc_mean_recoveries": 2877.26,
+              "actions": {
+                "escalate_human": 2379,
+                "nudge_with_discount": 4805,
+                "reschedule_mandate": 806,
+                "retry_payment": 2010
+              }
+            },
+            "ml": {
+              "expected_net_paise": 1143805109.743772,
+              "mc_mean_net_paise": 1142974823.14,
+              "mc_net_95pct_simulation_interval_paise": [
+                1089746761.725,
+                1209220532.725
+              ],
+              "spend_paise": 8875600,
+              "acted": 7620,
+              "mc_mean_recoveries": 2925.9999999999995,
+              "actions": {
+                "escalate_human": 2379,
+                "nudge_with_discount": 1862,
+                "reschedule_mandate": 983,
+                "send_nudge": 1828,
+                "retry_payment": 2947,
+                "no_action": 1
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 518776384.9167347,
+              "expected_relative_lift": 0.8300040691094548,
+              "mc_mean_difference_paise": 519012178.28,
+              "paired_mc_95pct_simulation_interval_paise": [
+                478541482.55,
+                555961166.325
+              ],
+              "independent_world_expected_difference_range_paise": [
+                97547735.36387193,
+                112521658.70484352
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 56014687.41016793,
+              "expected_relative_lift": 0.05149400680509882,
+              "mc_mean_difference_paise": 55557946.14,
+              "paired_mc_95pct_simulation_interval_paise": [
+                39108297.125,
+                71229575.27499999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                9794224.785980552,
+                13400393.647997737
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        }
+      }
+    },
+    "lower_recovery": {
+      "events": 10000,
+      "eligible": 7618,
+      "blocked": 2382,
+      "at_risk_paise": 5030435685,
+      "regimes": {
+        "capped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 84276954.66971521,
+              "mc_mean_net_paise": 84174374.08,
+              "mc_net_95pct_simulation_interval_paise": [
+                69372782.325,
+                99929039.67499998
+              ],
+              "spend_paise": 1500000,
+              "acted": 1875,
+              "mc_mean_recoveries": 227.67999999999998,
+              "actions": {
+                "retry_payment": 1875,
+                "escalate_human": 8125
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 107670906.14796284,
+              "mc_mean_net_paise": 107843608.89,
+              "mc_net_95pct_simulation_interval_paise": [
+                92265087.8,
+                132030446.72499998
+              ],
+              "spend_paise": 1495000,
+              "acted": 1191,
+              "mc_mean_recoveries": 287.33,
+              "actions": {
+                "reschedule_mandate": 135,
+                "retry_payment": 320,
+                "nudge_with_discount": 736,
+                "escalate_human": 8809
+              }
+            },
+            "ml": {
+              "expected_net_paise": 118606821.93527636,
+              "mc_mean_net_paise": 118943890.9,
+              "mc_net_95pct_simulation_interval_paise": [
+                99948967.975,
+                140793929.775
+              ],
+              "spend_paise": 1494800,
+              "acted": 1285,
+              "mc_mean_recoveries": 307.01,
+              "actions": {
+                "reschedule_mandate": 164,
+                "retry_payment": 501,
+                "send_nudge": 341,
+                "escalate_human": 8712,
+                "nudge_with_discount": 279,
+                "no_action": 3
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 34329867.26556115,
+              "expected_relative_lift": 0.4073458444256948,
+              "mc_mean_difference_paise": 34769516.82,
+              "paired_mc_95pct_simulation_interval_paise": [
+                17083217.075,
+                58647880.12499999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                5878942.02679351,
+                8694635.144053405
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 10935915.78731352,
+              "expected_relative_lift": 0.10156797391753382,
+              "mc_mean_difference_paise": 11100282.01,
+              "paired_mc_95pct_simulation_interval_paise": [
+                1142912.2000000002,
+                20397914.39999999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                1145886.8070568144,
+                2653279.251821108
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        },
+        "uncapped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 391893662.43100744,
+              "mc_mean_net_paise": 394322937.93,
+              "mc_net_95pct_simulation_interval_paise": [
+                359254797.25,
+                426065920.85
+              ],
+              "spend_paise": 6094400,
+              "acted": 7618,
+              "mc_mean_recoveries": 1063.87,
+              "actions": {
+                "retry_payment": 7618,
+                "escalate_human": 2382
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 702727545.9920123,
+              "mc_mean_net_paise": 700498609.17,
+              "mc_net_95pct_simulation_interval_paise": [
+                654167158.375,
+                738729271.475
+              ],
+              "spend_paise": 9583600,
+              "acted": 7618,
+              "mc_mean_recoveries": 1897.33,
+              "actions": {
+                "reschedule_mandate": 842,
+                "retry_payment": 2032,
+                "nudge_with_discount": 4744,
+                "escalate_human": 2382
+              }
+            },
+            "ml": {
+              "expected_net_paise": 742721566.5283301,
+              "mc_mean_net_paise": 740863257.65,
+              "mc_net_95pct_simulation_interval_paise": [
+                684827878.0,
+                781104785.65
+              ],
+              "spend_paise": 8866100,
+              "acted": 7615,
+              "mc_mean_recoveries": 1934.0700000000002,
+              "actions": {
+                "reschedule_mandate": 1015,
+                "retry_payment": 2927,
+                "send_nudge": 1858,
+                "escalate_human": 2382,
+                "nudge_with_discount": 1815,
+                "no_action": 3
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 350827904.09732264,
+              "expected_relative_lift": 0.8952119866421305,
+              "mc_mean_difference_paise": 346540319.72,
+              "paired_mc_95pct_simulation_interval_paise": [
+                311336820.375,
+                383717521.7
+              ],
+              "independent_world_expected_difference_range_paise": [
+                67200381.97429228,
+                72334794.33536173
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 39994020.536317825,
+              "expected_relative_lift": 0.05691255560483242,
+              "mc_mean_difference_paise": 40364648.48,
+              "paired_mc_95pct_simulation_interval_paise": [
+                27139499.275,
+                55269465.19999999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                6614633.339547515,
+                9049117.838725299
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        }
+      }
+    },
+    "higher_failure_mix": {
+      "events": 10000,
+      "eligible": 7343,
+      "blocked": 2657,
+      "at_risk_paise": 4937756130,
+      "regimes": {
+        "capped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 101729332.27754463,
+              "mc_mean_net_paise": 102009471.49,
+              "mc_net_95pct_simulation_interval_paise": [
+                85528073.15,
+                115830429.14999998
+              ],
+              "spend_paise": 1500000,
+              "acted": 1875,
+              "mc_mean_recoveries": 273.15,
+              "actions": {
+                "retry_payment": 1875,
+                "escalate_human": 8125
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 142396936.90189913,
+              "mc_mean_net_paise": 142627319.32,
+              "mc_net_95pct_simulation_interval_paise": [
+                127196698.5,
+                163933024.52499998
+              ],
+              "spend_paise": 1495600,
+              "acted": 1124,
+              "mc_mean_recoveries": 400.68999999999994,
+              "actions": {
+                "nudge_with_discount": 820,
+                "escalate_human": 8875,
+                "retry_payment": 192,
+                "reschedule_mandate": 112,
+                "no_action": 1
+              }
+            },
+            "ml": {
+              "expected_net_paise": 158536949.35071313,
+              "mc_mean_net_paise": 159055239.25,
+              "mc_net_95pct_simulation_interval_paise": [
+                143067817.775,
+                175518800.325
+              ],
+              "spend_paise": 1494800,
+              "acted": 1189,
+              "mc_mean_recoveries": 416.19000000000005,
+              "actions": {
+                "retry_payment": 311,
+                "nudge_with_discount": 359,
+                "escalate_human": 8808,
+                "send_nudge": 377,
+                "reschedule_mandate": 142,
+                "no_action": 3
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 56807617.0731685,
+              "expected_relative_lift": 0.558419246458654,
+              "mc_mean_difference_paise": 57045767.76,
+              "paired_mc_95pct_simulation_interval_paise": [
+                34302627.15,
+                78965537.375
+              ],
+              "independent_world_expected_difference_range_paise": [
+                8801596.82124827,
+                13390851.565604657
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 16140012.448814005,
+              "expected_relative_lift": 0.11334522216537052,
+              "mc_mean_difference_paise": 16427919.93,
+              "paired_mc_95pct_simulation_interval_paise": [
+                6857319.525,
+                27091647.099999998
+              ],
+              "independent_world_expected_difference_range_paise": [
+                1788742.1626081727,
+                4560166.660044663
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        },
+        "uncapped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 463884591.7017677,
+              "mc_mean_net_paise": 464050764.42,
+              "mc_net_95pct_simulation_interval_paise": [
+                436063825.35,
+                497993247.42499995
+              ],
+              "spend_paise": 5874400,
+              "acted": 7343,
+              "mc_mean_recoveries": 1216.95,
+              "actions": {
+                "retry_payment": 7343,
+                "escalate_human": 2657
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 1005706683.7806875,
+              "mc_mean_net_paise": 1006809431.96,
+              "mc_net_95pct_simulation_interval_paise": [
+                945599634.625,
+                1047816656.45
+              ],
+              "spend_paise": 9739700,
+              "acted": 7342,
+              "mc_mean_recoveries": 2666.81,
+              "actions": {
+                "nudge_with_discount": 5293,
+                "escalate_human": 2657,
+                "retry_payment": 1244,
+                "reschedule_mandate": 805,
+                "no_action": 1
+              }
+            },
+            "ml": {
+              "expected_net_paise": 1057093087.0106683,
+              "mc_mean_net_paise": 1057757191.39,
+              "mc_net_95pct_simulation_interval_paise": [
+                991255418.3,
+                1108164412.475
+              ],
+              "spend_paise": 9251100,
+              "acted": 7340,
+              "mc_mean_recoveries": 2682.6400000000003,
+              "actions": {
+                "retry_payment": 1812,
+                "nudge_with_discount": 2381,
+                "escalate_human": 2657,
+                "send_nudge": 2166,
+                "reschedule_mandate": 981,
+                "no_action": 3
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 593208495.3089006,
+              "expected_relative_lift": 1.2787846501490947,
+              "mc_mean_difference_paise": 593706426.97,
+              "paired_mc_95pct_simulation_interval_paise": [
+                546478960.825,
+                642261225.6999999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                108498109.87025717,
+                133749743.05859917
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 51386403.22998083,
+              "expected_relative_lift": 0.051094821242320156,
+              "mc_mean_difference_paise": 50947759.43,
+              "paired_mc_95pct_simulation_interval_paise": [
+                33949680.7,
+                73715714.74999994
+              ],
+              "independent_world_expected_difference_range_paise": [
+                9064710.455526114,
+                13285437.237617105
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        }
+      }
+    },
+    "changed_behavior": {
+      "events": 10000,
+      "eligible": 7649,
+      "blocked": 2351,
+      "at_risk_paise": 4995414493,
+      "regimes": {
+        "capped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 107240550.19152147,
+              "mc_mean_net_paise": 108493291.36,
+              "mc_net_95pct_simulation_interval_paise": [
+                92714051.15,
+                122014747.925
+              ],
+              "spend_paise": 1500000,
+              "acted": 1875,
+              "mc_mean_recoveries": 310.4,
+              "actions": {
+                "retry_payment": 1875,
+                "escalate_human": 8125
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 160535544.14563084,
+              "mc_mean_net_paise": 159888705.71,
+              "mc_net_95pct_simulation_interval_paise": [
+                139037073.25,
+                182086002.65
+              ],
+              "spend_paise": 1496100,
+              "acted": 1188,
+              "mc_mean_recoveries": 428.28000000000003,
+              "actions": {
+                "reschedule_mandate": 135,
+                "escalate_human": 8812,
+                "retry_payment": 312,
+                "nudge_with_discount": 741
+              }
+            },
+            "ml": {
+              "expected_net_paise": 186162341.93434492,
+              "mc_mean_net_paise": 184906966.16,
+              "mc_net_95pct_simulation_interval_paise": [
+                166685832.375,
+                206656304.67499998
+              ],
+              "spend_paise": 1496300,
+              "acted": 1287,
+              "mc_mean_recoveries": 483.13,
+              "actions": {
+                "reschedule_mandate": 174,
+                "escalate_human": 8710,
+                "retry_payment": 496,
+                "nudge_with_discount": 333,
+                "send_nudge": 284,
+                "no_action": 3
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 78921791.74282345,
+              "expected_relative_lift": 0.7359323651536346,
+              "mc_mean_difference_paise": 76413674.8,
+              "paired_mc_95pct_simulation_interval_paise": [
+                57777391.075,
+                98618245.99999997
+              ],
+              "independent_world_expected_difference_range_paise": [
+                12765811.110214971,
+                19263266.260447137
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 25626797.78871408,
+              "expected_relative_lift": 0.1596331698696369,
+              "mc_mean_difference_paise": 25018260.45,
+              "paired_mc_95pct_simulation_interval_paise": [
+                17684638.025,
+                31617072.124999996
+              ],
+              "independent_world_expected_difference_range_paise": [
+                3513159.3798151463,
+                6066716.476950437
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        },
+        "uncapped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 535508777.9022842,
+              "mc_mean_net_paise": 534345602.86,
+              "mc_net_95pct_simulation_interval_paise": [
+                498462625.95,
+                569899618.75
+              ],
+              "spend_paise": 6119200,
+              "acted": 7649,
+              "mc_mean_recoveries": 1422.44,
+              "actions": {
+                "retry_payment": 7649,
+                "escalate_human": 2351
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 1068494741.9311104,
+              "mc_mean_net_paise": 1065031762.16,
+              "mc_net_95pct_simulation_interval_paise": [
+                1014100040.325,
+                1127270939.425
+              ],
+              "spend_paise": 9665700,
+              "acted": 7649,
+              "mc_mean_recoveries": 2834.63,
+              "actions": {
+                "reschedule_mandate": 845,
+                "escalate_human": 2351,
+                "retry_payment": 1979,
+                "nudge_with_discount": 4825
+              }
+            },
+            "ml": {
+              "expected_net_paise": 1146155145.350897,
+              "mc_mean_net_paise": 1142794397.56,
+              "mc_net_95pct_simulation_interval_paise": [
+                1093246611.925,
+                1198935170.1
+              ],
+              "spend_paise": 8926300,
+              "acted": 7645,
+              "mc_mean_recoveries": 2976.18,
+              "actions": {
+                "reschedule_mandate": 1007,
+                "escalate_human": 2351,
+                "retry_payment": 2911,
+                "nudge_with_discount": 2059,
+                "send_nudge": 1668,
+                "no_action": 4
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 610646367.4486129,
+              "expected_relative_lift": 1.1403106590346859,
+              "mc_mean_difference_paise": 608448794.7,
+              "paired_mc_95pct_simulation_interval_paise": [
+                571116035.025,
+                650198542.925
+              ],
+              "independent_world_expected_difference_range_paise": [
+                113649482.34090689,
+                133624289.31156254
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 77660403.41978669,
+              "expected_relative_lift": 0.0726820641900676,
+              "mc_mean_difference_paise": 77762635.4,
+              "paired_mc_95pct_simulation_interval_paise": [
+                62608282.175,
+                94355634.95
+              ],
+              "independent_world_expected_difference_range_paise": [
+                13269062.914819509,
+                17780236.964032143
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        }
+      }
+    },
+    "reduced_discount": {
+      "events": 10000,
+      "eligible": 7598,
+      "blocked": 2402,
+      "at_risk_paise": 4765402572,
+      "regimes": {
+        "capped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 130712810.4023356,
+              "mc_mean_net_paise": 129264390.85,
+              "mc_net_95pct_simulation_interval_paise": [
+                111121718.5,
+                144611649.92499998
+              ],
+              "spend_paise": 1500000,
+              "acted": 1875,
+              "mc_mean_recoveries": 350.52,
+              "actions": {
+                "retry_payment": 1875,
+                "escalate_human": 8125
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 111666242.84143515,
+              "mc_mean_net_paise": 112067492.42,
+              "mc_net_95pct_simulation_interval_paise": [
+                95064586.85,
+                129433932.79999998
+              ],
+              "spend_paise": 1494900,
+              "acted": 1174,
+              "mc_mean_recoveries": 316.63,
+              "actions": {
+                "nudge_with_discount": 755,
+                "escalate_human": 8826,
+                "retry_payment": 283,
+                "reschedule_mandate": 136
+              }
+            },
+            "ml": {
+              "expected_net_paise": 143010442.58947945,
+              "mc_mean_net_paise": 142853225.27,
+              "mc_net_95pct_simulation_interval_paise": [
+                125211769.475,
+                160895409.74999997
+              ],
+              "spend_paise": 1494700,
+              "acted": 1258,
+              "mc_mean_recoveries": 413.45,
+              "actions": {
+                "retry_payment": 434,
+                "escalate_human": 8740,
+                "send_nudge": 358,
+                "reschedule_mandate": 177,
+                "nudge_with_discount": 289,
+                "no_action": 2
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 12297632.187143847,
+              "expected_relative_lift": 0.0940813080928456,
+              "mc_mean_difference_paise": 13588834.42,
+              "paired_mc_95pct_simulation_interval_paise": [
+                -2677783.125,
+                30193732.27499999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                -1043338.03773278,
+                4916762.877267703
+              ],
+              "worlds_ml_expected_better": 4
+            },
+            "legacy": {
+              "expected_difference_paise": 31344199.748044297,
+              "expected_relative_lift": 0.2806953914671663,
+              "mc_mean_difference_paise": 30785732.85,
+              "paired_mc_95pct_simulation_interval_paise": [
+                24975710.325,
+                38432573.07499999
+              ],
+              "independent_world_expected_difference_range_paise": [
+                5204900.913095418,
+                7232543.917642508
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        },
+        "uncapped": {
+          "policies": {
+            "retry": {
+              "expected_net_paise": 601365989.1599245,
+              "mc_mean_net_paise": 598664476.98,
+              "mc_net_95pct_simulation_interval_paise": [
+                558962745.7,
+                626700366.975
+              ],
+              "spend_paise": 6078400,
+              "acted": 7598,
+              "mc_mean_recoveries": 1621.6899999999998,
+              "actions": {
+                "retry_payment": 7598,
+                "escalate_human": 2402
+              }
+            },
+            "legacy": {
+              "expected_net_paise": 779342881.4687124,
+              "mc_mean_net_paise": 776734944.18,
+              "mc_net_95pct_simulation_interval_paise": [
+                731865420.05,
+                822298969.8
+              ],
+              "spend_paise": 9530200,
+              "acted": 7598,
+              "mc_mean_recoveries": 2165.8500000000004,
+              "actions": {
+                "nudge_with_discount": 4682,
+                "escalate_human": 2402,
+                "retry_payment": 2044,
+                "reschedule_mandate": 872
+              }
+            },
+            "ml": {
+              "expected_net_paise": 953791773.9314637,
+              "mc_mean_net_paise": 951517908.91,
+              "mc_net_95pct_simulation_interval_paise": [
+                904876621.2,
+                1002012247.025
+              ],
+              "spend_paise": 8855300,
+              "acted": 7596,
+              "mc_mean_recoveries": 2636.5899999999997,
+              "actions": {
+                "retry_payment": 2861,
+                "escalate_human": 2402,
+                "send_nudge": 1892,
+                "reschedule_mandate": 1072,
+                "nudge_with_discount": 1771,
+                "no_action": 2
+              }
+            }
+          },
+          "ml_vs": {
+            "retry": {
+              "expected_difference_paise": 352425784.7715392,
+              "expected_relative_lift": 0.5860420960351596,
+              "mc_mean_difference_paise": 352853431.93,
+              "paired_mc_95pct_simulation_interval_paise": [
+                317825613.325,
+                384677683.84999996
+              ],
+              "independent_world_expected_difference_range_paise": [
+                67737884.29103456,
+                72285045.59551662
+              ],
+              "worlds_ml_expected_better": 5
+            },
+            "legacy": {
+              "expected_difference_paise": 174448892.46275127,
+              "expected_relative_lift": 0.22384100324877954,
+              "mc_mean_difference_paise": 174782964.73,
+              "paired_mc_95pct_simulation_interval_paise": [
+                156954796.475,
+                195835260.225
+              ],
+              "independent_world_expected_difference_range_paise": [
+                31396495.66304645,
+                40037587.36624274
+              ],
+              "worlds_ml_expected_better": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "worlds": [
+    {
+      "scenario": "standard",
+      "seed": 931000,
+      "events": 2000,
+      "eligible": 1527,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 24959104.46458975,
+            "expected_net_paise": 24659104.46458975,
+            "mc_mean_net_paise": 24806282.62,
+            "mc_mean_recoveries": 65.14,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1766,
+              "nudge_with_discount": 152,
+              "reschedule_mandate": 26,
+              "retry_payment": 56
+            },
+            "acted": 234,
+            "spend_paise": 298800,
+            "expected_gross_paise": 31676785.459361527,
+            "expected_net_paise": 31377985.459361527,
+            "mc_mean_net_paise": 30847404.8,
+            "mc_mean_recoveries": 83.41,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1747,
+              "nudge_with_discount": 69,
+              "reschedule_mandate": 32,
+              "send_nudge": 60,
+              "retry_payment": 92
+            },
+            "acted": 253,
+            "spend_paise": 299100,
+            "expected_gross_paise": 34912269.70570582,
+            "expected_net_paise": 34613169.70570582,
+            "mc_mean_net_paise": 34034413.56,
+            "mc_mean_recoveries": 87.38,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 473,
+              "retry_payment": 1527
+            },
+            "acted": 1527,
+            "spend_paise": 1221600,
+            "expected_gross_paise": 124006322.83527398,
+            "expected_net_paise": 122784722.83527398,
+            "mc_mean_net_paise": 123867318.08,
+            "mc_mean_recoveries": 312.7,
+            "max_day_spend_paise": 449600
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 473,
+              "nudge_with_discount": 984,
+              "reschedule_mandate": 164,
+              "retry_payment": 379
+            },
+            "acted": 1527,
+            "spend_paise": 1943200,
+            "expected_gross_paise": 227455356.75413695,
+            "expected_net_paise": 225512156.75413695,
+            "mc_mean_net_paise": 226201535.3,
+            "mc_mean_recoveries": 568.84,
+            "max_day_spend_paise": 711900
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 473,
+              "nudge_with_discount": 409,
+              "reschedule_mandate": 203,
+              "send_nudge": 370,
+              "retry_payment": 545
+            },
+            "acted": 1527,
+            "spend_paise": 1807500,
+            "expected_gross_paise": 237113881.5401175,
+            "expected_net_paise": 235306381.5401175,
+            "mc_mean_net_paise": 235895864.44,
+            "mc_mean_recoveries": 576.81,
+            "max_day_spend_paise": 669500
+          }
+        }
+      }
+    },
+    {
+      "scenario": "standard",
+      "seed": 931001,
+      "events": 2000,
+      "eligible": 1502,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 29539007.0322689,
+            "expected_net_paise": 29239007.0322689,
+            "mc_mean_net_paise": 28931872.79,
+            "mc_mean_recoveries": 78.15,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 150,
+              "reschedule_mandate": 22,
+              "retry_payment": 65,
+              "escalate_human": 1763
+            },
+            "acted": 237,
+            "spend_paise": 299000,
+            "expected_gross_paise": 32318261.731688105,
+            "expected_net_paise": 32019261.731688105,
+            "mc_mean_net_paise": 31967058.61,
+            "mc_mean_recoveries": 90.38,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 58,
+              "reschedule_mandate": 28,
+              "retry_payment": 108,
+              "escalate_human": 1740,
+              "send_nudge": 65,
+              "no_action": 1
+            },
+            "acted": 259,
+            "spend_paise": 298900,
+            "expected_gross_paise": 37768688.6984194,
+            "expected_net_paise": 37469788.6984194,
+            "mc_mean_net_paise": 37566751.29,
+            "mc_mean_recoveries": 99.34,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1502,
+              "escalate_human": 498
+            },
+            "acted": 1502,
+            "spend_paise": 1201600,
+            "expected_gross_paise": 128310215.19059002,
+            "expected_net_paise": 127108615.19059002,
+            "mc_mean_net_paise": 124868290.99,
+            "mc_mean_recoveries": 326.44,
+            "max_day_spend_paise": 480000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 945,
+              "reschedule_mandate": 151,
+              "retry_payment": 406,
+              "escalate_human": 498
+            },
+            "acted": 1502,
+            "spend_paise": 1893300,
+            "expected_gross_paise": 214453468.1981894,
+            "expected_net_paise": 212560168.1981894,
+            "mc_mean_net_paise": 211888828.26,
+            "mc_mean_recoveries": 560.57,
+            "max_day_spend_paise": 763600
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 365,
+              "reschedule_mandate": 181,
+              "retry_payment": 596,
+              "escalate_human": 498,
+              "send_nudge": 359,
+              "no_action": 1
+            },
+            "acted": 1501,
+            "spend_paise": 1743800,
+            "expected_gross_paise": 226400150.55446196,
+            "expected_net_paise": 224656350.55446196,
+            "mc_mean_net_paise": 223889503.12,
+            "mc_mean_recoveries": 572.1,
+            "max_day_spend_paise": 701400
+          }
+        }
+      }
+    },
+    {
+      "scenario": "standard",
+      "seed": 931002,
+      "events": 2000,
+      "eligible": 1553,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 25943189.348976225,
+            "expected_net_paise": 25643189.348976225,
+            "mc_mean_net_paise": 25648193.99,
+            "mc_mean_recoveries": 78.05,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1762,
+              "nudge_with_discount": 150,
+              "retry_payment": 69,
+              "reschedule_mandate": 19
+            },
+            "acted": 238,
+            "spend_paise": 299200,
+            "expected_gross_paise": 28819857.67750019,
+            "expected_net_paise": 28520657.67750019,
+            "mc_mean_net_paise": 27954663.17,
+            "mc_mean_recoveries": 82.85,
+            "max_day_spend_paise": 99800
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1735,
+              "send_nudge": 68,
+              "retry_payment": 116,
+              "nudge_with_discount": 47,
+              "reschedule_mandate": 34
+            },
+            "acted": 265,
+            "spend_paise": 299300,
+            "expected_gross_paise": 33923702.98347446,
+            "expected_net_paise": 33624402.98347446,
+            "mc_mean_net_paise": 33119244.91,
+            "mc_mean_recoveries": 96.74,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 447,
+              "retry_payment": 1553
+            },
+            "acted": 1553,
+            "spend_paise": 1242400,
+            "expected_gross_paise": 116973299.04647918,
+            "expected_net_paise": 115730899.04647918,
+            "mc_mean_net_paise": 115341137.1,
+            "mc_mean_recoveries": 336.9,
+            "max_day_spend_paise": 444800
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 447,
+              "nudge_with_discount": 975,
+              "retry_payment": 423,
+              "reschedule_mandate": 155
+            },
+            "acted": 1553,
+            "spend_paise": 1955900,
+            "expected_gross_paise": 203546160.80250758,
+            "expected_net_paise": 201590260.80250758,
+            "mc_mean_net_paise": 200576726.15,
+            "mc_mean_recoveries": 583.46,
+            "max_day_spend_paise": 706600
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 447,
+              "send_nudge": 376,
+              "retry_payment": 609,
+              "nudge_with_discount": 365,
+              "reschedule_mandate": 203
+            },
+            "acted": 1553,
+            "spend_paise": 1801700,
+            "expected_gross_paise": 216792354.45050532,
+            "expected_net_paise": 214990654.45050532,
+            "mc_mean_net_paise": 213870576.04,
+            "mc_mean_recoveries": 597.85,
+            "max_day_spend_paise": 642500
+          }
+        }
+      }
+    },
+    {
+      "scenario": "standard",
+      "seed": 931003,
+      "events": 2000,
+      "eligible": 1510,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 28560281.119462267,
+            "expected_net_paise": 28260281.119462267,
+            "mc_mean_net_paise": 28795640.5,
+            "mc_mean_recoveries": 77.34,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 59,
+              "nudge_with_discount": 148,
+              "escalate_human": 1763,
+              "reschedule_mandate": 30
+            },
+            "acted": 237,
+            "spend_paise": 299200,
+            "expected_gross_paise": 34709440.60713044,
+            "expected_net_paise": 34410240.60713044,
+            "mc_mean_net_paise": 34661041.66,
+            "mc_mean_recoveries": 92.0,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 99,
+              "nudge_with_discount": 57,
+              "escalate_human": 1742,
+              "send_nudge": 65,
+              "reschedule_mandate": 37
+            },
+            "acted": 258,
+            "spend_paise": 299200,
+            "expected_gross_paise": 37904960.49738762,
+            "expected_net_paise": 37605760.49738762,
+            "mc_mean_net_paise": 37858007.78,
+            "mc_mean_recoveries": 98.26,
+            "max_day_spend_paise": 99800
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1510,
+              "escalate_human": 490
+            },
+            "acted": 1510,
+            "spend_paise": 1208000,
+            "expected_gross_paise": 125455671.73134106,
+            "expected_net_paise": 124247671.73134106,
+            "mc_mean_net_paise": 125959951.0,
+            "mc_mean_recoveries": 343.15,
+            "max_day_spend_paise": 450400
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 394,
+              "nudge_with_discount": 944,
+              "escalate_human": 490,
+              "reschedule_mandate": 172
+            },
+            "acted": 1510,
+            "spend_paise": 1903200,
+            "expected_gross_paise": 215900257.3510829,
+            "expected_net_paise": 213997057.3510829,
+            "mc_mean_net_paise": 217078662.56,
+            "mc_mean_recoveries": 587.91,
+            "max_day_spend_paise": 708700
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 595,
+              "nudge_with_discount": 346,
+              "escalate_human": 490,
+              "send_nudge": 369,
+              "reschedule_mandate": 200
+            },
+            "acted": 1510,
+            "spend_paise": 1748500,
+            "expected_gross_paise": 226198300.79605633,
+            "expected_net_paise": 224449800.79605633,
+            "mc_mean_net_paise": 227329636.31,
+            "mc_mean_recoveries": 594.58,
+            "max_day_spend_paise": 648600
+          }
+        }
+      }
+    },
+    {
+      "scenario": "standard",
+      "seed": 931004,
+      "events": 2000,
+      "eligible": 1529,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 31151386.69061523,
+            "expected_net_paise": 30851386.69061523,
+            "mc_mean_net_paise": 31369556.02,
+            "mc_mean_recoveries": 74.59,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1759,
+              "nudge_with_discount": 144,
+              "retry_payment": 74,
+              "reschedule_mandate": 23
+            },
+            "acted": 241,
+            "spend_paise": 298200,
+            "expected_gross_paise": 38117097.40249333,
+            "expected_net_paise": 37818897.40249333,
+            "mc_mean_net_paise": 38271269.31,
+            "mc_mean_recoveries": 86.65,
+            "max_day_spend_paise": 99400
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1735,
+              "nudge_with_discount": 65,
+              "send_nudge": 52,
+              "retry_payment": 123,
+              "reschedule_mandate": 25
+            },
+            "acted": 265,
+            "spend_paise": 298900,
+            "expected_gross_paise": 43090726.95782004,
+            "expected_net_paise": 42791826.95782004,
+            "mc_mean_net_paise": 43059825.23,
+            "mc_mean_recoveries": 93.85,
+            "max_day_spend_paise": 99800
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 471,
+              "retry_payment": 1529
+            },
+            "acted": 1529,
+            "spend_paise": 1223200,
+            "expected_gross_paise": 136380016.02335304,
+            "expected_net_paise": 135156816.02335304,
+            "mc_mean_net_paise": 133925947.69,
+            "mc_mean_recoveries": 335.26,
+            "max_day_spend_paise": 442400
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 471,
+              "nudge_with_discount": 957,
+              "retry_payment": 408,
+              "reschedule_mandate": 164
+            },
+            "acted": 1529,
+            "spend_paise": 1925900,
+            "expected_gross_paise": 236056679.22768718,
+            "expected_net_paise": 234130779.22768718,
+            "mc_mean_net_paise": 231671124.73,
+            "mc_mean_recoveries": 576.48,
+            "max_day_spend_paise": 701700
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 471,
+              "nudge_with_discount": 377,
+              "send_nudge": 354,
+              "retry_payment": 602,
+              "reschedule_mandate": 196
+            },
+            "acted": 1529,
+            "spend_paise": 1774100,
+            "expected_gross_paise": 246176022.40263093,
+            "expected_net_paise": 244401922.40263093,
+            "mc_mean_net_paise": 241989243.23,
+            "mc_mean_recoveries": 584.66,
+            "max_day_spend_paise": 652700
+          }
+        }
+      }
+    },
+    {
+      "scenario": "lower_recovery",
+      "seed": 931100,
+      "events": 2000,
+      "eligible": 1525,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 15605344.972301895,
+            "expected_net_paise": 15305344.972301895,
+            "mc_mean_net_paise": 15470182.93,
+            "mc_mean_recoveries": 45.35,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "reschedule_mandate": 25,
+              "retry_payment": 67,
+              "nudge_with_discount": 147,
+              "escalate_human": 1761
+            },
+            "acted": 239,
+            "spend_paise": 299100,
+            "expected_gross_paise": 21833931.795816816,
+            "expected_net_paise": 21534831.795816816,
+            "mc_mean_net_paise": 21371277.39,
+            "mc_mean_recoveries": 53.11,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "reschedule_mandate": 32,
+              "retry_payment": 105,
+              "send_nudge": 62,
+              "escalate_human": 1740,
+              "nudge_with_discount": 60,
+              "no_action": 1
+            },
+            "acted": 259,
+            "spend_paise": 299000,
+            "expected_gross_paise": 24298980.1163553,
+            "expected_net_paise": 23999980.1163553,
+            "mc_mean_net_paise": 24156410.14,
+            "mc_mean_recoveries": 58.69,
+            "max_day_spend_paise": 99800
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1525,
+              "escalate_human": 475
+            },
+            "acted": 1525,
+            "spend_paise": 1220000,
+            "expected_gross_paise": 84136393.73988682,
+            "expected_net_paise": 82916393.73988682,
+            "mc_mean_net_paise": 83050826.65,
+            "mc_mean_recoveries": 216.61,
+            "max_day_spend_paise": 415200
+          },
+          "legacy": {
+            "actions": {
+              "reschedule_mandate": 152,
+              "retry_payment": 434,
+              "nudge_with_discount": 939,
+              "escalate_human": 475
+            },
+            "acted": 1525,
+            "spend_paise": 1907700,
+            "expected_gross_paise": 145671808.87661222,
+            "expected_net_paise": 143764108.87661222,
+            "mc_mean_net_paise": 143833666.71,
+            "mc_mean_recoveries": 376.25,
+            "max_day_spend_paise": 645100
+          },
+          "ml": {
+            "actions": {
+              "reschedule_mandate": 188,
+              "retry_payment": 615,
+              "send_nudge": 350,
+              "escalate_human": 475,
+              "nudge_with_discount": 371,
+              "no_action": 1
+            },
+            "acted": 1524,
+            "spend_paise": 1761500,
+            "expected_gross_paise": 154574726.7153375,
+            "expected_net_paise": 152813226.7153375,
+            "mc_mean_net_paise": 152939346.41,
+            "mc_mean_recoveries": 386.2,
+            "max_day_spend_paise": 600400
+          }
+        }
+      }
+    },
+    {
+      "scenario": "lower_recovery",
+      "seed": 931101,
+      "events": 2000,
+      "eligible": 1507,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 17359326.502270192,
+            "expected_net_paise": 17059326.502270192,
+            "mc_mean_net_paise": 17202573.04,
+            "mc_mean_recoveries": 46.22,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1762,
+              "retry_payment": 67,
+              "nudge_with_discount": 149,
+              "reschedule_mandate": 22
+            },
+            "acted": 238,
+            "spend_paise": 299100,
+            "expected_gross_paise": 22091481.722006887,
+            "expected_net_paise": 21792381.722006887,
+            "mc_mean_net_paise": 21963721.35,
+            "mc_mean_recoveries": 59.93,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1748,
+              "retry_payment": 95,
+              "send_nudge": 74,
+              "reschedule_mandate": 25,
+              "nudge_with_discount": 58
+            },
+            "acted": 252,
+            "spend_paise": 299000,
+            "expected_gross_paise": 23237268.5290637,
+            "expected_net_paise": 22938268.5290637,
+            "mc_mean_net_paise": 23360878.53,
+            "mc_mean_recoveries": 61.52,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 493,
+              "retry_payment": 1507
+            },
+            "acted": 1507,
+            "spend_paise": 1205600,
+            "expected_gross_paise": 78889779.3150673,
+            "expected_net_paise": 77684179.3150673,
+            "mc_mean_net_paise": 78247087.16,
+            "mc_mean_recoveries": 215.27,
+            "max_day_spend_paise": 449600
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 493,
+              "retry_payment": 415,
+              "nudge_with_discount": 950,
+              "reschedule_mandate": 142
+            },
+            "acted": 1507,
+            "spend_paise": 1899000,
+            "expected_gross_paise": 143148803.45967185,
+            "expected_net_paise": 141249803.45967185,
+            "mc_mean_net_paise": 140755464.66,
+            "mc_mean_recoveries": 375.22,
+            "max_day_spend_paise": 706200
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 493,
+              "retry_payment": 587,
+              "send_nudge": 385,
+              "reschedule_mandate": 169,
+              "nudge_with_discount": 366
+            },
+            "acted": 1507,
+            "spend_paise": 1765100,
+            "expected_gross_paise": 149629536.79921937,
+            "expected_net_paise": 147864436.79921937,
+            "mc_mean_net_paise": 147219007.18,
+            "mc_mean_recoveries": 380.04,
+            "max_day_spend_paise": 660500
+          }
+        }
+      }
+    },
+    {
+      "scenario": "lower_recovery",
+      "seed": 931102,
+      "events": 2000,
+      "eligible": 1526,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 18055575.593084063,
+            "expected_net_paise": 17755575.593084063,
+            "mc_mean_net_paise": 17723541.97,
+            "mc_mean_recoveries": 48.62,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 147,
+              "retry_payment": 63,
+              "reschedule_mandate": 28,
+              "escalate_human": 1762
+            },
+            "acted": 238,
+            "spend_paise": 298900,
+            "expected_gross_paise": 22650705.914513543,
+            "expected_net_paise": 22351805.914513543,
+            "mc_mean_net_paise": 22235115.86,
+            "mc_mean_recoveries": 58.6,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 103,
+              "send_nudge": 75,
+              "nudge_with_discount": 48,
+              "reschedule_mandate": 32,
+              "escalate_human": 1742
+            },
+            "acted": 258,
+            "spend_paise": 298900,
+            "expected_gross_paise": 24918982.23304846,
+            "expected_net_paise": 24620082.23304846,
+            "mc_mean_net_paise": 24206707.34,
+            "mc_mean_recoveries": 61.03,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1526,
+              "escalate_human": 474
+            },
+            "acted": 1526,
+            "spend_paise": 1220800,
+            "expected_gross_paise": 82427896.11867116,
+            "expected_net_paise": 81207096.11867116,
+            "mc_mean_net_paise": 82352124.85,
+            "mc_mean_recoveries": 217.64,
+            "max_day_spend_paise": 442400
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 938,
+              "retry_payment": 414,
+              "reschedule_mandate": 174,
+              "escalate_human": 474
+            },
+            "acted": 1526,
+            "spend_paise": 1912200,
+            "expected_gross_paise": 147428898.48649162,
+            "expected_net_paise": 145516698.48649162,
+            "mc_mean_net_paise": 145189083.12,
+            "mc_mean_recoveries": 382.63,
+            "max_day_spend_paise": 690100
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 599,
+              "send_nudge": 355,
+              "nudge_with_discount": 359,
+              "reschedule_mandate": 213,
+              "escalate_human": 474
+            },
+            "acted": 1526,
+            "spend_paise": 1763200,
+            "expected_gross_paise": 155305090.4540329,
+            "expected_net_paise": 153541890.4540329,
+            "mc_mean_net_paise": 153125654.89,
+            "mc_mean_recoveries": 392.2,
+            "max_day_spend_paise": 633300
+          }
+        }
+      }
+    },
+    {
+      "scenario": "lower_recovery",
+      "seed": 931103,
+      "events": 2000,
+      "eligible": 1510,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 18768299.831854746,
+            "expected_net_paise": 18468299.831854746,
+            "mc_mean_net_paise": 18355380.17,
+            "mc_mean_recoveries": 45.14,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 58,
+              "reschedule_mandate": 32,
+              "escalate_human": 1763,
+              "nudge_with_discount": 147
+            },
+            "acted": 237,
+            "spend_paise": 298900,
+            "expected_gross_paise": 22102791.349703003,
+            "expected_net_paise": 21803891.349703003,
+            "mc_mean_net_paise": 22152943.76,
+            "mc_mean_recoveries": 59.82,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 91,
+              "reschedule_mandate": 37,
+              "escalate_human": 1745,
+              "send_nudge": 64,
+              "nudge_with_discount": 62,
+              "no_action": 1
+            },
+            "acted": 254,
+            "spend_paise": 298800,
+            "expected_gross_paise": 24755970.60152411,
+            "expected_net_paise": 24457170.60152411,
+            "mc_mean_net_paise": 24511597.93,
+            "mc_mean_recoveries": 63.1,
+            "max_day_spend_paise": 99700
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1510,
+              "escalate_human": 490
+            },
+            "acted": 1510,
+            "spend_paise": 1208000,
+            "expected_gross_paise": 81426894.83677606,
+            "expected_net_paise": 80218894.83677606,
+            "mc_mean_net_paise": 81334826.65,
+            "mc_mean_recoveries": 214.31,
+            "max_day_spend_paise": 440800
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 390,
+              "reschedule_mandate": 176,
+              "escalate_human": 490,
+              "nudge_with_discount": 944
+            },
+            "acted": 1510,
+            "spend_paise": 1904000,
+            "expected_gross_paise": 144436303.9079184,
+            "expected_net_paise": 142532303.9079184,
+            "mc_mean_net_paise": 141705079.11,
+            "mc_mean_recoveries": 383.81,
+            "max_day_spend_paise": 693200
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 576,
+              "reschedule_mandate": 206,
+              "escalate_human": 490,
+              "send_nudge": 383,
+              "nudge_with_discount": 344,
+              "no_action": 1
+            },
+            "acted": 1509,
+            "spend_paise": 1757300,
+            "expected_gross_paise": 153191832.1648419,
+            "expected_net_paise": 151434532.1648419,
+            "mc_mean_net_paise": 150812807.26,
+            "mc_mean_recoveries": 388.78,
+            "max_day_spend_paise": 639000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "lower_recovery",
+      "seed": 931104,
+      "events": 2000,
+      "eligible": 1550,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 15988407.770204326,
+            "expected_net_paise": 15688407.770204326,
+            "mc_mean_net_paise": 15422695.97,
+            "mc_mean_recoveries": 42.35,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1761,
+              "nudge_with_discount": 146,
+              "reschedule_mandate": 28,
+              "retry_payment": 65
+            },
+            "acted": 239,
+            "spend_paise": 299000,
+            "expected_gross_paise": 20486995.365922578,
+            "expected_net_paise": 20187995.365922578,
+            "mc_mean_net_paise": 20120550.53,
+            "mc_mean_recoveries": 55.87,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1737,
+              "send_nudge": 66,
+              "retry_payment": 107,
+              "reschedule_mandate": 38,
+              "nudge_with_discount": 51,
+              "no_action": 1
+            },
+            "acted": 262,
+            "spend_paise": 299100,
+            "expected_gross_paise": 22890420.455284767,
+            "expected_net_paise": 22591320.455284767,
+            "mc_mean_net_paise": 22708296.96,
+            "mc_mean_recoveries": 62.67,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 450,
+              "retry_payment": 1550
+            },
+            "acted": 1550,
+            "spend_paise": 1240000,
+            "expected_gross_paise": 71107098.42060608,
+            "expected_net_paise": 69867098.42060608,
+            "mc_mean_net_paise": 69338072.62,
+            "mc_mean_recoveries": 200.04,
+            "max_day_spend_paise": 440000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 450,
+              "nudge_with_discount": 973,
+              "reschedule_mandate": 198,
+              "retry_payment": 379
+            },
+            "acted": 1550,
+            "spend_paise": 1960700,
+            "expected_gross_paise": 131625331.26131827,
+            "expected_net_paise": 129664631.26131827,
+            "mc_mean_net_paise": 129015315.57,
+            "mc_mean_recoveries": 379.42,
+            "max_day_spend_paise": 692400
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 450,
+              "send_nudge": 385,
+              "retry_payment": 550,
+              "reschedule_mandate": 239,
+              "nudge_with_discount": 375,
+              "no_action": 1
+            },
+            "acted": 1549,
+            "spend_paise": 1819000,
+            "expected_gross_paise": 138886480.39489836,
+            "expected_net_paise": 137067480.39489836,
+            "mc_mean_net_paise": 136766441.91,
+            "mc_mean_recoveries": 386.85,
+            "max_day_spend_paise": 648000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "higher_failure_mix",
+      "seed": 931200,
+      "events": 2000,
+      "eligible": 1450,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 19424094.501674347,
+            "expected_net_paise": 19124094.501674347,
+            "mc_mean_net_paise": 19428484.61,
+            "mc_mean_recoveries": 52.01,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 167,
+              "escalate_human": 1775,
+              "retry_payment": 43,
+              "reschedule_mandate": 14,
+              "no_action": 1
+            },
+            "acted": 224,
+            "spend_paise": 298900,
+            "expected_gross_paise": 25552237.291269638,
+            "expected_net_paise": 25253337.291269638,
+            "mc_mean_net_paise": 25484214.47,
+            "mc_mean_recoveries": 73.65,
+            "max_day_spend_paise": 99800
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 74,
+              "nudge_with_discount": 82,
+              "escalate_human": 1758,
+              "send_nudge": 64,
+              "reschedule_mandate": 21,
+              "no_action": 1
+            },
+            "acted": 241,
+            "spend_paise": 299200,
+            "expected_gross_paise": 29250519.93110192,
+            "expected_net_paise": 28951319.93110192,
+            "mc_mean_net_paise": 28818233.83,
+            "mc_mean_recoveries": 77.37,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1450,
+              "escalate_human": 550
+            },
+            "acted": 1450,
+            "spend_paise": 1160000,
+            "expected_gross_paise": 83404941.33253333,
+            "expected_net_paise": 82244941.33253333,
+            "mc_mean_net_paise": 83152167.91,
+            "mc_mean_recoveries": 229.21,
+            "max_day_spend_paise": 450400
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 1035,
+              "escalate_human": 550,
+              "retry_payment": 264,
+              "reschedule_mandate": 150,
+              "no_action": 1
+            },
+            "acted": 1449,
+            "spend_paise": 1913700,
+            "expected_gross_paise": 186505932.34802064,
+            "expected_net_paise": 184592232.34802064,
+            "mc_mean_net_paise": 185016181.82,
+            "mc_mean_recoveries": 501.09,
+            "max_day_spend_paise": 751000
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 377,
+              "nudge_with_discount": 465,
+              "escalate_human": 550,
+              "send_nudge": 422,
+              "reschedule_mandate": 185,
+              "no_action": 1
+            },
+            "acted": 1449,
+            "spend_paise": 1817100,
+            "expected_gross_paise": 195926548.30233747,
+            "expected_net_paise": 194109448.30233747,
+            "mc_mean_net_paise": 194347594.42,
+            "mc_mean_recoveries": 505.17,
+            "max_day_spend_paise": 717000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "higher_failure_mix",
+      "seed": 931201,
+      "events": 2000,
+      "eligible": 1492,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 18607456.69154667,
+            "expected_net_paise": 18307456.69154667,
+            "mc_mean_net_paise": 18329521.51,
+            "mc_mean_recoveries": 51.12,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 159,
+              "escalate_human": 1774,
+              "retry_payment": 31,
+              "reschedule_mandate": 36
+            },
+            "acted": 226,
+            "spend_paise": 299300,
+            "expected_gross_paise": 26844344.73133926,
+            "expected_net_paise": 26545044.73133926,
+            "mc_mean_net_paise": 26168187.69,
+            "mc_mean_recoveries": 84.19,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 60,
+              "escalate_human": 1762,
+              "send_nudge": 83,
+              "retry_payment": 49,
+              "reschedule_mandate": 45,
+              "no_action": 1
+            },
+            "acted": 237,
+            "spend_paise": 298700,
+            "expected_gross_paise": 30022794.084685206,
+            "expected_net_paise": 29724094.084685206,
+            "mc_mean_net_paise": 29551277.89,
+            "mc_mean_recoveries": 86.86,
+            "max_day_spend_paise": 99700
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1492,
+              "escalate_human": 508
+            },
+            "acted": 1492,
+            "spend_paise": 1193600,
+            "expected_gross_paise": 94459824.65951714,
+            "expected_net_paise": 93266224.65951714,
+            "mc_mean_net_paise": 92627923.86,
+            "mc_mean_recoveries": 238.28,
+            "max_day_spend_paise": 428800
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 1097,
+              "escalate_human": 508,
+              "retry_payment": 232,
+              "reschedule_mandate": 163
+            },
+            "acted": 1492,
+            "spend_paise": 1994100,
+            "expected_gross_paise": 205715871.75233376,
+            "expected_net_paise": 203721771.75233376,
+            "mc_mean_net_paise": 202078109.37,
+            "mc_mean_recoveries": 540.75,
+            "max_day_spend_paise": 724000
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 480,
+              "escalate_human": 508,
+              "send_nudge": 473,
+              "retry_payment": 340,
+              "reschedule_mandate": 198,
+              "no_action": 1
+            },
+            "acted": 1491,
+            "spend_paise": 1899500,
+            "expected_gross_paise": 215559938.6975156,
+            "expected_net_paise": 213660438.6975156,
+            "mc_mean_net_paise": 211935335.85,
+            "mc_mean_recoveries": 541.29,
+            "max_day_spend_paise": 694200
+          }
+        }
+      }
+    },
+    {
+      "scenario": "higher_failure_mix",
+      "seed": 931202,
+      "events": 2000,
+      "eligible": 1442,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 18351530.93042223,
+            "expected_net_paise": 18051530.93042223,
+            "mc_mean_net_paise": 18071504.76,
+            "mc_mean_recoveries": 55.07,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1775,
+              "reschedule_mandate": 26,
+              "nudge_with_discount": 163,
+              "retry_payment": 36
+            },
+            "acted": 225,
+            "spend_paise": 299300,
+            "expected_gross_paise": 25363685.58906233,
+            "expected_net_paise": 25064385.58906233,
+            "mc_mean_net_paise": 25364377.3,
+            "mc_mean_recoveries": 78.98,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1764,
+              "reschedule_mandate": 30,
+              "nudge_with_discount": 78,
+              "retry_payment": 56,
+              "send_nudge": 71,
+              "no_action": 1
+            },
+            "acted": 235,
+            "spend_paise": 298300,
+            "expected_gross_paise": 27151427.751670502,
+            "expected_net_paise": 26853127.751670502,
+            "mc_mean_net_paise": 27168952.6,
+            "mc_mean_recoveries": 81.9,
+            "max_day_spend_paise": 99600
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 558,
+              "retry_payment": 1442
+            },
+            "acted": 1442,
+            "spend_paise": 1153600,
+            "expected_gross_paise": 88192080.05029961,
+            "expected_net_paise": 87038480.05029961,
+            "mc_mean_net_paise": 87214907.54,
+            "mc_mean_recoveries": 246.47,
+            "max_day_spend_paise": 417600
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 558,
+              "reschedule_mandate": 169,
+              "nudge_with_discount": 1028,
+              "retry_payment": 245
+            },
+            "acted": 1442,
+            "spend_paise": 1907000,
+            "expected_gross_paise": 187863217.28321788,
+            "expected_net_paise": 185956217.28321788,
+            "mc_mean_net_paise": 187807206.11,
+            "mc_mean_recoveries": 531.04,
+            "max_day_spend_paise": 687500
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 558,
+              "reschedule_mandate": 200,
+              "nudge_with_discount": 467,
+              "retry_payment": 361,
+              "send_nudge": 413,
+              "no_action": 1
+            },
+            "acted": 1441,
+            "spend_paise": 1808800,
+            "expected_gross_paise": 197345389.92055678,
+            "expected_net_paise": 195536589.92055678,
+            "mc_mean_net_paise": 197020368.9,
+            "mc_mean_recoveries": 536.24,
+            "max_day_spend_paise": 661500
+          }
+        }
+      }
+    },
+    {
+      "scenario": "higher_failure_mix",
+      "seed": 931203,
+      "events": 2000,
+      "eligible": 1471,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 23656492.789371245,
+            "expected_net_paise": 23356492.789371245,
+            "mc_mean_net_paise": 23551170.24,
+            "mc_mean_recoveries": 58.24,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 170,
+              "reschedule_mandate": 14,
+              "escalate_human": 1778,
+              "retry_payment": 38
+            },
+            "acted": 222,
+            "spend_paise": 299400,
+            "expected_gross_paise": 32467031.99307607,
+            "expected_net_paise": 32167631.99307607,
+            "mc_mean_net_paise": 32020726.67,
+            "mc_mean_recoveries": 81.84,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 71,
+              "reschedule_mandate": 18,
+              "escalate_human": 1766,
+              "retry_payment": 61,
+              "send_nudge": 84
+            },
+            "acted": 234,
+            "spend_paise": 299300,
+            "expected_gross_paise": 37027098.653120734,
+            "expected_net_paise": 36727798.653120734,
+            "mc_mean_net_paise": 37010186.99,
+            "mc_mean_recoveries": 84.89,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1471,
+              "escalate_human": 529
+            },
+            "acted": 1471,
+            "spend_paise": 1176800,
+            "expected_gross_paise": 107413969.17807713,
+            "expected_net_paise": 106237169.17807713,
+            "mc_mean_net_paise": 106769592.73,
+            "mc_mean_recoveries": 252.21,
+            "max_day_spend_paise": 451200
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 1076,
+              "reschedule_mandate": 146,
+              "escalate_human": 529,
+              "retry_payment": 249
+            },
+            "acted": 1471,
+            "spend_paise": 1959200,
+            "expected_gross_paise": 232881401.7811502,
+            "expected_net_paise": 230922201.7811502,
+            "mc_mean_net_paise": 231685234.95,
+            "mc_mean_recoveries": 550.43,
+            "max_day_spend_paise": 753800
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 498,
+              "reschedule_mandate": 181,
+              "escalate_human": 529,
+              "retry_payment": 351,
+              "send_nudge": 441
+            },
+            "acted": 1471,
+            "spend_paise": 1870300,
+            "expected_gross_paise": 241857212.2366763,
+            "expected_net_paise": 239986912.2366763,
+            "mc_mean_net_paise": 240465454.46,
+            "mc_mean_recoveries": 552.44,
+            "max_day_spend_paise": 719400
+          }
+        }
+      }
+    },
+    {
+      "scenario": "higher_failure_mix",
+      "seed": 931204,
+      "events": 2000,
+      "eligible": 1488,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 23189757.36453013,
+            "expected_net_paise": 22889757.36453013,
+            "mc_mean_net_paise": 22628790.37,
+            "mc_mean_recoveries": 56.71,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 161,
+              "escalate_human": 1773,
+              "retry_payment": 44,
+              "reschedule_mandate": 22
+            },
+            "acted": 227,
+            "spend_paise": 298700,
+            "expected_gross_paise": 33665237.297151834,
+            "expected_net_paise": 33366537.297151834,
+            "mc_mean_net_paise": 33589813.19,
+            "mc_mean_recoveries": 82.03,
+            "max_day_spend_paise": 99700
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 68,
+              "escalate_human": 1758,
+              "send_nudge": 75,
+              "reschedule_mandate": 28,
+              "retry_payment": 71
+            },
+            "acted": 242,
+            "spend_paise": 299300,
+            "expected_gross_paise": 36579908.93013479,
+            "expected_net_paise": 36280608.93013479,
+            "mc_mean_net_paise": 36506587.94,
+            "mc_mean_recoveries": 85.17,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1488,
+              "escalate_human": 512
+            },
+            "acted": 1488,
+            "spend_paise": 1190400,
+            "expected_gross_paise": 96288176.48134047,
+            "expected_net_paise": 95097776.48134047,
+            "mc_mean_net_paise": 94286172.38,
+            "mc_mean_recoveries": 250.78,
+            "max_day_spend_paise": 444000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 1057,
+              "escalate_human": 512,
+              "retry_payment": 254,
+              "reschedule_mandate": 177
+            },
+            "acted": 1488,
+            "spend_paise": 1965700,
+            "expected_gross_paise": 202479960.6159649,
+            "expected_net_paise": 200514260.6159649,
+            "mc_mean_net_paise": 200222699.71,
+            "mc_mean_recoveries": 543.5,
+            "max_day_spend_paise": 731200
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 471,
+              "escalate_human": 512,
+              "send_nudge": 417,
+              "reschedule_mandate": 217,
+              "retry_payment": 383
+            },
+            "acted": 1488,
+            "spend_paise": 1855400,
+            "expected_gross_paise": 215655097.853582,
+            "expected_net_paise": 213799697.853582,
+            "mc_mean_net_paise": 213988437.76,
+            "mc_mean_recoveries": 547.5,
+            "max_day_spend_paise": 693300
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changed_behavior",
+      "seed": 931300,
+      "events": 2000,
+      "eligible": 1546,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 21941633.901095845,
+            "expected_net_paise": 21641633.901095845,
+            "mc_mean_net_paise": 21956680.42,
+            "mc_mean_recoveries": 62.53,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "reschedule_mandate": 22,
+              "escalate_human": 1761,
+              "retry_payment": 69,
+              "nudge_with_discount": 148
+            },
+            "acted": 239,
+            "spend_paise": 299200,
+            "expected_gross_paise": 28828623.635472022,
+            "expected_net_paise": 28529423.635472022,
+            "mc_mean_net_paise": 28145774.28,
+            "mc_mean_recoveries": 80.92,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "reschedule_mandate": 37,
+              "escalate_human": 1738,
+              "retry_payment": 106,
+              "nudge_with_discount": 61,
+              "send_nudge": 57,
+              "no_action": 1
+            },
+            "acted": 261,
+            "spend_paise": 298800,
+            "expected_gross_paise": 34706245.011310816,
+            "expected_net_paise": 34407445.011310816,
+            "mc_mean_net_paise": 33942202.48,
+            "mc_mean_recoveries": 93.61,
+            "max_day_spend_paise": 99700
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1546,
+              "escalate_human": 454
+            },
+            "acted": 1546,
+            "spend_paise": 1236800,
+            "expected_gross_paise": 115918479.63486648,
+            "expected_net_paise": 114681679.63486648,
+            "mc_mean_net_paise": 114241590.26,
+            "mc_mean_recoveries": 280.98,
+            "max_day_spend_paise": 445600
+          },
+          "legacy": {
+            "actions": {
+              "reschedule_mandate": 169,
+              "escalate_human": 454,
+              "retry_payment": 421,
+              "nudge_with_discount": 956
+            },
+            "acted": 1546,
+            "spend_paise": 1939800,
+            "expected_gross_paise": 212866854.77229756,
+            "expected_net_paise": 210927054.77229756,
+            "mc_mean_net_paise": 210917887.13,
+            "mc_mean_recoveries": 550.08,
+            "max_day_spend_paise": 700200
+          },
+          "ml": {
+            "actions": {
+              "reschedule_mandate": 212,
+              "escalate_human": 454,
+              "retry_payment": 621,
+              "nudge_with_discount": 398,
+              "send_nudge": 314,
+              "no_action": 1
+            },
+            "acted": 1545,
+            "spend_paise": 1776800,
+            "expected_gross_paise": 230107961.97577336,
+            "expected_net_paise": 228331161.97577336,
+            "mc_mean_net_paise": 228419341.13,
+            "mc_mean_recoveries": 580.37,
+            "max_day_spend_paise": 639300
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changed_behavior",
+      "seed": 931301,
+      "events": 2000,
+      "eligible": 1510,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 22547647.404794533,
+            "expected_net_paise": 22247647.404794533,
+            "mc_mean_net_paise": 23016846.77,
+            "mc_mean_recoveries": 67.4,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 144,
+              "retry_payment": 63,
+              "escalate_human": 1760,
+              "reschedule_mandate": 33
+            },
+            "acted": 240,
+            "spend_paise": 299400,
+            "expected_gross_paise": 33037637.009138472,
+            "expected_net_paise": 32738237.009138472,
+            "mc_mean_net_paise": 33215476.2,
+            "mc_mean_recoveries": 94.06,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 63,
+              "retry_payment": 96,
+              "send_nudge": 61,
+              "escalate_human": 1743,
+              "reschedule_mandate": 36,
+              "no_action": 1
+            },
+            "acted": 256,
+            "spend_paise": 298800,
+            "expected_gross_paise": 37533715.36881854,
+            "expected_net_paise": 37234915.36881854,
+            "mc_mean_net_paise": 37625885.19,
+            "mc_mean_recoveries": 102.76,
+            "max_day_spend_paise": 99700
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1510,
+              "escalate_human": 490
+            },
+            "acted": 1510,
+            "spend_paise": 1208000,
+            "expected_gross_paise": 103359989.52469528,
+            "expected_net_paise": 102151989.52469528,
+            "mc_mean_net_paise": 102427650.73,
+            "mc_mean_recoveries": 289.42,
+            "max_day_spend_paise": 445600
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 957,
+              "retry_payment": 386,
+              "escalate_human": 490,
+              "reschedule_mandate": 167
+            },
+            "acted": 1510,
+            "spend_paise": 1911300,
+            "expected_gross_paise": 206327082.1985875,
+            "expected_net_paise": 204415782.1985875,
+            "mc_mean_net_paise": 203460416.75,
+            "mc_mean_recoveries": 568.54,
+            "max_day_spend_paise": 710900
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 412,
+              "retry_payment": 567,
+              "send_nudge": 327,
+              "escalate_human": 490,
+              "reschedule_mandate": 203,
+              "no_action": 1
+            },
+            "acted": 1509,
+            "spend_paise": 1765100,
+            "expected_gross_paise": 223961119.16261965,
+            "expected_net_paise": 222196019.16261965,
+            "mc_mean_net_paise": 220643204.65,
+            "mc_mean_recoveries": 597.81,
+            "max_day_spend_paise": 656500
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changed_behavior",
+      "seed": 931302,
+      "events": 2000,
+      "eligible": 1557,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 25058850.705204874,
+            "expected_net_paise": 24758850.705204874,
+            "mc_mean_net_paise": 24345212.98,
+            "mc_mean_recoveries": 62.0,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 65,
+              "escalate_human": 1763,
+              "nudge_with_discount": 151,
+              "reschedule_mandate": 21
+            },
+            "acted": 237,
+            "spend_paise": 299500,
+            "expected_gross_paise": 38649394.769222364,
+            "expected_net_paise": 38349894.769222364,
+            "mc_mean_net_paise": 38477939.81,
+            "mc_mean_recoveries": 82.14,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 100,
+              "escalate_human": 1743,
+              "reschedule_mandate": 32,
+              "send_nudge": 57,
+              "nudge_with_discount": 68
+            },
+            "acted": 257,
+            "spend_paise": 299500,
+            "expected_gross_paise": 44321616.96565201,
+            "expected_net_paise": 44022116.96565201,
+            "mc_mean_net_paise": 44040460.92,
+            "mc_mean_recoveries": 95.1,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1557,
+              "escalate_human": 443
+            },
+            "acted": 1557,
+            "spend_paise": 1245600,
+            "expected_gross_paise": 109801822.06010997,
+            "expected_net_paise": 108556222.06010997,
+            "mc_mean_net_paise": 108069389.52,
+            "mc_mean_recoveries": 290.27,
+            "max_day_spend_paise": 450400
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 409,
+              "escalate_human": 443,
+              "nudge_with_discount": 978,
+              "reschedule_mandate": 170
+            },
+            "acted": 1557,
+            "spend_paise": 1964200,
+            "expected_gross_paise": 230320442.2405922,
+            "expected_net_paise": 228356242.2405922,
+            "mc_mean_net_paise": 229064766.83,
+            "mc_mean_recoveries": 577.54,
+            "max_day_spend_paise": 709800
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 594,
+              "escalate_human": 443,
+              "reschedule_mandate": 206,
+              "send_nudge": 340,
+              "nudge_with_discount": 416,
+              "no_action": 1
+            },
+            "acted": 1556,
+            "spend_paise": 1815200,
+            "expected_gross_paise": 243995711.3716725,
+            "expected_net_paise": 242180511.3716725,
+            "mc_mean_net_paise": 243083111.29,
+            "mc_mean_recoveries": 606.88,
+            "max_day_spend_paise": 653600
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changed_behavior",
+      "seed": 931303,
+      "events": 2000,
+      "eligible": 1540,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 17288585.684862502,
+            "expected_net_paise": 16988585.684862502,
+            "mc_mean_net_paise": 17265509.08,
+            "mc_mean_recoveries": 57.94,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 147,
+              "retry_payment": 53,
+              "reschedule_mandate": 36,
+              "escalate_human": 1764
+            },
+            "acted": 236,
+            "spend_paise": 298900,
+            "expected_gross_paise": 27790018.782516252,
+            "expected_net_paise": 27491118.782516252,
+            "mc_mean_net_paise": 27512568.78,
+            "mc_mean_recoveries": 90.04,
+            "max_day_spend_paise": 99800
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 73,
+              "retry_payment": 86,
+              "reschedule_mandate": 39,
+              "escalate_human": 1746,
+              "send_nudge": 55,
+              "no_action": 1
+            },
+            "acted": 253,
+            "spend_paise": 299800,
+            "expected_gross_paise": 31304078.1623314,
+            "expected_net_paise": 31004278.1623314,
+            "mc_mean_net_paise": 31038144.21,
+            "mc_mean_recoveries": 100.03,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1540,
+              "escalate_human": 460
+            },
+            "acted": 1540,
+            "spend_paise": 1232000,
+            "expected_gross_paise": 107239275.07584597,
+            "expected_net_paise": 106007275.07584597,
+            "mc_mean_net_paise": 105755496.79,
+            "mc_mean_recoveries": 291.04,
+            "max_day_spend_paise": 468000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 965,
+              "retry_payment": 393,
+              "reschedule_mandate": 182,
+              "escalate_human": 460
+            },
+            "acted": 1540,
+            "spend_paise": 1943900,
+            "expected_gross_paise": 215796255.16874295,
+            "expected_net_paise": 213852355.16874295,
+            "mc_mean_net_paise": 212332782.8,
+            "mc_mean_recoveries": 592.88,
+            "max_day_spend_paise": 727100
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 412,
+              "retry_payment": 561,
+              "reschedule_mandate": 204,
+              "escalate_human": 460,
+              "send_nudge": 362,
+              "no_action": 1
+            },
+            "acted": 1539,
+            "spend_paise": 1813800,
+            "expected_gross_paise": 228935218.08356246,
+            "expected_net_paise": 227121418.08356246,
+            "mc_mean_net_paise": 225825205.5,
+            "mc_mean_recoveries": 620.3,
+            "max_day_spend_paise": 675000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changed_behavior",
+      "seed": 931304,
+      "events": 2000,
+      "eligible": 1496,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 21903832.49556371,
+            "expected_net_paise": 21603832.49556371,
+            "mc_mean_net_paise": 21909042.11,
+            "mc_mean_recoveries": 60.53,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 62,
+              "nudge_with_discount": 151,
+              "escalate_human": 1764,
+              "reschedule_mandate": 23
+            },
+            "acted": 236,
+            "spend_paise": 299100,
+            "expected_gross_paise": 33725969.94928173,
+            "expected_net_paise": 33426869.94928173,
+            "mc_mean_net_paise": 32536946.64,
+            "mc_mean_recoveries": 81.12,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 108,
+              "nudge_with_discount": 68,
+              "send_nudge": 54,
+              "escalate_human": 1740,
+              "reschedule_mandate": 30
+            },
+            "acted": 260,
+            "spend_paise": 299400,
+            "expected_gross_paise": 39792986.42623217,
+            "expected_net_paise": 39493586.42623217,
+            "mc_mean_net_paise": 38260273.36,
+            "mc_mean_recoveries": 91.63,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1496,
+              "escalate_human": 504
+            },
+            "acted": 1496,
+            "spend_paise": 1196800,
+            "expected_gross_paise": 105308411.60676654,
+            "expected_net_paise": 104111611.60676654,
+            "mc_mean_net_paise": 103851475.56,
+            "mc_mean_recoveries": 270.73,
+            "max_day_spend_paise": 431200
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 370,
+              "nudge_with_discount": 969,
+              "escalate_human": 504,
+              "reschedule_mandate": 157
+            },
+            "acted": 1496,
+            "spend_paise": 1906500,
+            "expected_gross_paise": 212849807.55089015,
+            "expected_net_paise": 210943307.55089015,
+            "mc_mean_net_paise": 209255908.65,
+            "mc_mean_recoveries": 545.59,
+            "max_day_spend_paise": 684700
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 568,
+              "nudge_with_discount": 421,
+              "send_nudge": 325,
+              "escalate_human": 504,
+              "reschedule_mandate": 182
+            },
+            "acted": 1496,
+            "spend_paise": 1755400,
+            "expected_gross_paise": 228081434.75726897,
+            "expected_net_paise": 226326034.75726897,
+            "mc_mean_net_paise": 224823534.99,
+            "mc_mean_recoveries": 570.82,
+            "max_day_spend_paise": 635000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "reduced_discount",
+      "seed": 931400,
+      "events": 2000,
+      "eligible": 1525,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 22754744.385617726,
+            "expected_net_paise": 22454744.385617726,
+            "mc_mean_net_paise": 22266407.21,
+            "mc_mean_recoveries": 71.79,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 151,
+              "escalate_human": 1765,
+              "retry_payment": 56,
+              "reschedule_mandate": 28
+            },
+            "acted": 235,
+            "spend_paise": 299300,
+            "expected_gross_paise": 21477067.685643822,
+            "expected_net_paise": 21177767.685643822,
+            "mc_mean_net_paise": 21309442.26,
+            "mc_mean_recoveries": 65.71,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 85,
+              "escalate_human": 1749,
+              "send_nudge": 82,
+              "reschedule_mandate": 36,
+              "nudge_with_discount": 48
+            },
+            "acted": 251,
+            "spend_paise": 299000,
+            "expected_gross_paise": 27670507.26288543,
+            "expected_net_paise": 27371507.26288543,
+            "mc_mean_net_paise": 27574460.49,
+            "mc_mean_recoveries": 86.12,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1525,
+              "escalate_human": 475
+            },
+            "acted": 1525,
+            "spend_paise": 1220000,
+            "expected_gross_paise": 112891095.34957525,
+            "expected_net_paise": 111671095.34957525,
+            "mc_mean_net_paise": 111132762.23,
+            "mc_mean_recoveries": 327.59,
+            "max_day_spend_paise": 436000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 947,
+              "escalate_human": 475,
+              "retry_payment": 406,
+              "reschedule_mandate": 172
+            },
+            "acted": 1525,
+            "spend_paise": 1917300,
+            "expected_gross_paise": 151963836.61958605,
+            "expected_net_paise": 150046536.61958605,
+            "mc_mean_net_paise": 148935811.16,
+            "mc_mean_recoveries": 436.35,
+            "max_day_spend_paise": 688900
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 572,
+              "escalate_human": 475,
+              "send_nudge": 406,
+              "reschedule_mandate": 202,
+              "nudge_with_discount": 345
+            },
+            "acted": 1525,
+            "spend_paise": 1786100,
+            "expected_gross_paise": 183911659.86364385,
+            "expected_net_paise": 182125559.86364385,
+            "mc_mean_net_paise": 181278248.09,
+            "mc_mean_recoveries": 531.49,
+            "max_day_spend_paise": 640200
+          }
+        }
+      }
+    },
+    {
+      "scenario": "reduced_discount",
+      "seed": 931401,
+      "events": 2000,
+      "eligible": 1515,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 26326971.281017274,
+            "expected_net_paise": 26026971.281017274,
+            "mc_mean_net_paise": 26256390.35,
+            "mc_mean_recoveries": 70.42,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1765,
+              "reschedule_mandate": 24,
+              "nudge_with_discount": 151,
+              "retry_payment": 60
+            },
+            "acted": 235,
+            "spend_paise": 298500,
+            "expected_gross_paise": 23413672.720118377,
+            "expected_net_paise": 23115172.720118377,
+            "mc_mean_net_paise": 23488677.31,
+            "mc_mean_recoveries": 64.89,
+            "max_day_spend_paise": 99700
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1746,
+              "reschedule_mandate": 29,
+              "send_nudge": 65,
+              "retry_payment": 94,
+              "nudge_with_discount": 65,
+              "no_action": 1
+            },
+            "acted": 253,
+            "spend_paise": 299200,
+            "expected_gross_paise": 28995727.398689426,
+            "expected_net_paise": 28696527.398689426,
+            "mc_mean_net_paise": 29135657.07,
+            "mc_mean_recoveries": 83.62,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 485,
+              "retry_payment": 1515
+            },
+            "acted": 1515,
+            "spend_paise": 1212000,
+            "expected_gross_paise": 125117740.4076505,
+            "expected_net_paise": 123905740.4076505,
+            "mc_mean_net_paise": 125034715.09,
+            "mc_mean_recoveries": 327.59,
+            "max_day_spend_paise": 424800
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 485,
+              "reschedule_mandate": 158,
+              "nudge_with_discount": 932,
+              "retry_payment": 425
+            },
+            "acted": 1515,
+            "spend_paise": 1896000,
+            "expected_gross_paise": 164928669.50603846,
+            "expected_net_paise": 163032669.50603846,
+            "mc_mean_net_paise": 163623017.19,
+            "mc_mean_recoveries": 428.3,
+            "max_day_spend_paise": 663200
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 485,
+              "reschedule_mandate": 194,
+              "send_nudge": 363,
+              "retry_payment": 605,
+              "nudge_with_discount": 352,
+              "no_action": 1
+            },
+            "acted": 1514,
+            "spend_paise": 1750500,
+            "expected_gross_paise": 196179665.1690849,
+            "expected_net_paise": 194429165.1690849,
+            "mc_mean_net_paise": 195034160.79,
+            "mc_mean_recoveries": 519.67,
+            "max_day_spend_paise": 615400
+          }
+        }
+      }
+    },
+    {
+      "scenario": "reduced_discount",
+      "seed": 931402,
+      "events": 2000,
+      "eligible": 1523,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 1625,
+              "retry_payment": 375
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 24409903.449448794,
+            "expected_net_paise": 24109903.449448794,
+            "mc_mean_net_paise": 23399943.98,
+            "mc_mean_recoveries": 71.7,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 1759,
+              "nudge_with_discount": 144,
+              "retry_payment": 69,
+              "reschedule_mandate": 28
+            },
+            "acted": 241,
+            "spend_paise": 299200,
+            "expected_gross_paise": 21988692.008297656,
+            "expected_net_paise": 21689492.008297656,
+            "mc_mean_net_paise": 21890989.73,
+            "mc_mean_recoveries": 65.49,
+            "max_day_spend_paise": 100000
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 1746,
+              "retry_payment": 93,
+              "send_nudge": 70,
+              "nudge_with_discount": 57,
+              "reschedule_mandate": 34
+            },
+            "acted": 254,
+            "spend_paise": 298900,
+            "expected_gross_paise": 27193292.921393074,
+            "expected_net_paise": 26894392.921393074,
+            "mc_mean_net_paise": 26945459.04,
+            "mc_mean_recoveries": 82.11,
+            "max_day_spend_paise": 100000
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "escalate_human": 477,
+              "retry_payment": 1523
+            },
+            "acted": 1523,
+            "spend_paise": 1218400,
+            "expected_gross_paise": 120954401.11209077,
+            "expected_net_paise": 119736001.11209077,
+            "mc_mean_net_paise": 119038957.31,
+            "mc_mean_recoveries": 331.69,
+            "max_day_spend_paise": 455200
+          },
+          "legacy": {
+            "actions": {
+              "escalate_human": 477,
+              "nudge_with_discount": 925,
+              "retry_payment": 418,
+              "reschedule_mandate": 180
+            },
+            "acted": 1523,
+            "spend_paise": 1901900,
+            "expected_gross_paise": 157925117.61448163,
+            "expected_net_paise": 156023217.61448163,
+            "mc_mean_net_paise": 156176705.66,
+            "mc_mean_recoveries": 446.77,
+            "max_day_spend_paise": 704800
+          },
+          "ml": {
+            "actions": {
+              "escalate_human": 477,
+              "retry_payment": 571,
+              "send_nudge": 380,
+              "nudge_with_discount": 353,
+              "reschedule_mandate": 219
+            },
+            "acted": 1523,
+            "spend_paise": 1775300,
+            "expected_gross_paise": 192936266.7215756,
+            "expected_net_paise": 191160966.7215756,
+            "mc_mean_net_paise": 191369076.35,
+            "mc_mean_recoveries": 536.91,
+            "max_day_spend_paise": 659000
+          }
+        }
+      }
+    },
+    {
+      "scenario": "reduced_discount",
+      "seed": 931403,
+      "events": 2000,
+      "eligible": 1523,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 23295031.79921572,
+            "expected_net_paise": 22995031.79921572,
+            "mc_mean_net_paise": 22643102.1,
+            "mc_mean_recoveries": 67.96,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 158,
+              "retry_payment": 46,
+              "escalate_human": 1771,
+              "reschedule_mandate": 25
+            },
+            "acted": 229,
+            "spend_paise": 298800,
+            "expected_gross_paise": 19031449.63956569,
+            "expected_net_paise": 18732649.63956569,
+            "mc_mean_net_paise": 18179833.77,
+            "mc_mean_recoveries": 58.91,
+            "max_day_spend_paise": 99800
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 59,
+              "retry_payment": 83,
+              "reschedule_mandate": 39,
+              "send_nudge": 70,
+              "escalate_human": 1749
+            },
+            "acted": 251,
+            "spend_paise": 298900,
+            "expected_gross_paise": 26264093.5572082,
+            "expected_net_paise": 25965193.5572082,
+            "mc_mean_net_paise": 25222841.81,
+            "mc_mean_recoveries": 82.71,
+            "max_day_spend_paise": 99800
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1523,
+              "escalate_human": 477
+            },
+            "acted": 1523,
+            "spend_paise": 1218400,
+            "expected_gross_paise": 112246961.05742605,
+            "expected_net_paise": 111028561.05742605,
+            "mc_mean_net_paise": 109107297.89,
+            "mc_mean_recoveries": 314.87,
+            "max_day_spend_paise": 457600
+          },
+          "legacy": {
+            "actions": {
+              "nudge_with_discount": 946,
+              "retry_payment": 402,
+              "escalate_human": 477,
+              "reschedule_mandate": 175
+            },
+            "acted": 1523,
+            "spend_paise": 1915600,
+            "expected_gross_paise": 144884008.26615036,
+            "expected_net_paise": 142968408.26615036,
+            "mc_mean_net_paise": 140889387.43,
+            "mc_mean_recoveries": 428.36,
+            "max_day_spend_paise": 723500
+          },
+          "ml": {
+            "actions": {
+              "nudge_with_discount": 379,
+              "retry_payment": 539,
+              "reschedule_mandate": 229,
+              "send_nudge": 376,
+              "escalate_human": 477
+            },
+            "acted": 1523,
+            "spend_paise": 1792700,
+            "expected_gross_paise": 180559145.3484606,
+            "expected_net_paise": 178766445.3484606,
+            "mc_mean_net_paise": 177042184.77,
+            "mc_mean_recoveries": 525.54,
+            "max_day_spend_paise": 676300
+          }
+        }
+      }
+    },
+    {
+      "scenario": "reduced_discount",
+      "seed": 931404,
+      "events": 2000,
+      "eligible": 1512,
+      "policies": {
+        "capped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 375,
+              "escalate_human": 1625
+            },
+            "acted": 375,
+            "spend_paise": 300000,
+            "expected_gross_paise": 35426159.48703608,
+            "expected_net_paise": 35126159.48703608,
+            "mc_mean_net_paise": 34698547.21,
+            "mc_mean_recoveries": 68.65,
+            "max_day_spend_paise": 100000
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 52,
+              "nudge_with_discount": 151,
+              "escalate_human": 1766,
+              "reschedule_mandate": 31
+            },
+            "acted": 234,
+            "spend_paise": 299100,
+            "expected_gross_paise": 27250260.78780961,
+            "expected_net_paise": 26951160.78780961,
+            "mc_mean_net_paise": 27198549.35,
+            "mc_mean_recoveries": 61.63,
+            "max_day_spend_paise": 99900
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 79,
+              "send_nudge": 71,
+              "nudge_with_discount": 60,
+              "escalate_human": 1750,
+              "reschedule_mandate": 39,
+              "no_action": 1
+            },
+            "acted": 249,
+            "spend_paise": 298700,
+            "expected_gross_paise": 34381521.4493033,
+            "expected_net_paise": 34082821.4493033,
+            "mc_mean_net_paise": 33974806.86,
+            "mc_mean_recoveries": 78.89,
+            "max_day_spend_paise": 99900
+          }
+        },
+        "uncapped": {
+          "retry": {
+            "actions": {
+              "retry_payment": 1512,
+              "escalate_human": 488
+            },
+            "acted": 1512,
+            "spend_paise": 1209600,
+            "expected_gross_paise": 136234191.23318198,
+            "expected_net_paise": 135024591.23318198,
+            "mc_mean_net_paise": 134350744.46,
+            "mc_mean_recoveries": 319.95,
+            "max_day_spend_paise": 447200
+          },
+          "legacy": {
+            "actions": {
+              "retry_payment": 393,
+              "nudge_with_discount": 932,
+              "escalate_human": 488,
+              "reschedule_mandate": 187
+            },
+            "acted": 1512,
+            "spend_paise": 1899400,
+            "expected_gross_paise": 169171449.46245587,
+            "expected_net_paise": 167272049.46245587,
+            "mc_mean_net_paise": 167110022.74,
+            "mc_mean_recoveries": 426.07,
+            "max_day_spend_paise": 694400
+          },
+          "ml": {
+            "actions": {
+              "retry_payment": 574,
+              "send_nudge": 367,
+              "nudge_with_discount": 342,
+              "escalate_human": 488,
+              "reschedule_mandate": 228,
+              "no_action": 1
+            },
+            "acted": 1511,
+            "spend_paise": 1750700,
+            "expected_gross_paise": 209060336.8286986,
+            "expected_net_paise": 207309636.8286986,
+            "mc_mean_net_paise": 206794238.91,
+            "mc_mean_recoveries": 522.98,
+            "max_day_spend_paise": 641900
+          }
+        }
+      }
+    }
+  ]
+}

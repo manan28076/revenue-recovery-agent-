@@ -2,7 +2,8 @@ import { writeFileSync, readFileSync, mkdirSync } from "fs";
 import { join } from "path";
 import {PaymentEvent,ClassificationResult,StrategyDecision,ExecutionOutcome,AuditLogEntry,} from "../types";
 import { decideBatch } from "./strategyAgent";
-import { createRecoveryLink } from "../services/recoveryLinkService";
+import { fromStoredAudit } from "../db/auditSnapshot";
+import { MODEL_SHA256, MODEL_VERSION } from "../services/mlProbabilityClient";
 import { prisma } from "../db/prismaClient";
 
 export async function executeAction(
@@ -30,127 +31,69 @@ export async function executeAction(
     };
   }
 
-  let outcome: ExecutionOutcome["outcome"] = "pending";
-  let recovery_link_id = existingLink?.recoveryLinkId ?? undefined;
-  let recovery_link_url = existingLink?.recoveryLinkUrl ?? undefined;
-  let linkCreationFailed = false;
-  let execution_note: string | undefined;
-
-  const needsLink =
-    decision.action === "retry_payment" ||
-    decision.action === "send_nudge" ||
-    decision.action === "nudge_with_discount" ||
-    decision.action === "reschedule_mandate";
-
-  if (needsLink && !recovery_link_id) {
-    try {
-      const link = await createRecoveryLink(event, decision.reasoning, decision.action);
-      recovery_link_id = link.razorpay_payment_link_id;
-      recovery_link_url = link.short_url;
-    } catch (err) {
-
-      const message =
-        (err as any)?.error?.description ||
-        (err as Error)?.message ||
-        String(err);
-      console.error(`Recovery link creation failed for ${event.transaction_id}:`, message);
-      linkCreationFailed = true;
-      execution_note = `Recovery link creation failed (${message}) - escalated for manual follow-up rather than left stuck as "pending" with no link and no way to ever resolve.`;
-    }
-  } else if (needsLink && recovery_link_id) {
-    console.log(`Reusing existing recovery link for ${event.transaction_id} (idempotency guard)`);
-  }
-
-  let predicted_recovery_amount = 0;
-
-  if (needsLink && linkCreationFailed) {
-    outcome = "escalated";
-  } else if (needsLink) {
-    outcome = "pending";
-    predicted_recovery_amount = decision.expected_recovery_value ?? 0;
-  } else if (decision.action === "escalate_human") {
-    outcome = "escalated";
-  } else {
-    outcome = "skipped";
-  }
-
+  // Phase 1 safety boundary: this is an offline simulation, not link creation.
+  const active = ["retry_payment","send_nudge","nudge_with_discount","reschedule_mandate"].includes(decision.action);
+  const snapshot=decision.probability_evidence;
+  const candidate=snapshot?.candidates.find(c=>c.action===decision.action);
+  const validPrediction = snapshot?.source === "ml_synthetic" &&
+    snapshot.model_version===MODEL_VERSION && snapshot.artifact_sha256===MODEL_SHA256 &&
+    !!candidate && candidate.probability===decision.recovery_probability &&
+    candidate.expected_recovery_value===decision.expected_recovery_value &&
+    candidate.expected_net_value===decision.expected_net_value &&
+    candidate.intervention_cost===decision.intervention_cost &&
+    typeof decision.recovery_probability === "number" && Number.isFinite(decision.recovery_probability) &&
+    decision.recovery_probability >= 0 && decision.recovery_probability <= 1 &&
+    (decision.expected_net_value ?? 0) > 0;
+  const outcome:ExecutionOutcome["outcome"] = active
+    ? (validPrediction ? "pending" : "escalated")
+    : (decision.action === "escalate_human" ? "escalated" : "skipped");
   return {
-    transaction_id: event.transaction_id,
-    action_taken: decision.action,
-    outcome,
-    amount_recovered: 0,
-    predicted_recovery_amount,
-    timestamp: new Date().toISOString(),
-    recovery_source: undefined,
-    execution_note,
-    recovery_link_id,
-    recovery_link_url,
+    transaction_id:event.transaction_id,action_taken:decision.action,outcome,
+    amount_recovered:0,predicted_recovery_amount:outcome==="pending"?(decision.expected_recovery_value??0):0,
+    timestamp:new Date().toISOString(),
+    execution_note:active ? (validPrediction
+      ? "Simulation only: candidate action recorded; no payment link or message created."
+      : "No valid ML decision; no external action.") : undefined,
   };
 }
 
 export async function executeBatch(
-  events: PaymentEvent[],
-  classifications: ClassificationResult[],
-  decisions: StrategyDecision[],
-  concurrency = 2
-): Promise<AuditLogEntry[]> {
-  const classByTxn = new Map(classifications.map((c) => [c.transaction_id, c]));
-  const decisionByTxn = new Map(decisions.map((d) => [d.transaction_id, d]));
-  let existingByTxn = new Map<
-    string,
-    { recoveryLinkId: string | null; recoveryLinkUrl: string | null; outcome: string; recoverySource: string | null }
-  >();
-  try {
-    const existing = await prisma.auditLogEntry.findMany({
-      where: { transactionId: { in: events.map((e) => e.transaction_id) } },
-      select: { transactionId: true, recoveryLinkId: true, recoveryLinkUrl: true, outcome: true, recoverySource: true },
+  events:PaymentEvent[], classifications:ClassificationResult[], decisions:StrategyDecision[], concurrency=2,
+):Promise<AuditLogEntry[]> {
+  if(!Number.isInteger(concurrency)||concurrency<1)throw new Error("Invalid concurrency");
+  // Fail closed on unavailable DB; no repeat decision overwrites an existing audit.
+  const existing=await prisma.auditLogEntry.findMany({
+    where:{transactionId:{in:events.map(e=>e.transaction_id)}}
+  });
+  const existingByTxn=new Map(existing.map(e=>[e.transactionId,e]));
+  const classByTxn=new Map(classifications.map(c=>[c.transaction_id,c]));
+  const decisionByTxn=new Map(decisions.map(d=>[d.transaction_id,d]));
+  const results:AuditLogEntry[]=[];
+  const seen=new Set<string>();
+  for(const event of events){
+    if(seen.has(event.transaction_id))continue;
+    seen.add(event.transaction_id);
+    const prior=existingByTxn.get(event.transaction_id);
+    if(prior){results.push(fromStoredAudit(prior));continue;}
+    const classification=classByTxn.get(event.transaction_id);
+    const decision=decisionByTxn.get(event.transaction_id);
+    if(!classification||!decision)throw new Error("Missing classification or decision; no execution");
+    const outcome=await executeAction(event,decision);
+    const snapshot=decision.probability_evidence;
+    results.push({
+      transaction_id:event.transaction_id,root_cause:classification.root_cause,
+      diagnosis_confidence:classification.diagnosis_confidence,
+      recovery_probability:decision.recovery_probability??null,
+      probability_evidence:snapshot,probability_source:snapshot?.source,
+      model_version:snapshot?.model_version,prediction_at:snapshot?.predicted_at,execution_mode:"simulation",
+      classifier_reasoning:classification.reasoning,action_taken:decision.action,
+      strategy_reasoning:outcome.execution_note?`${decision.reasoning} [${outcome.execution_note}]`:decision.reasoning,
+      outcome:outcome.outcome,amount_recovered:outcome.amount_recovered,
+      predicted_recovery_amount:outcome.predicted_recovery_amount,
+      recovery_source:outcome.recovery_source,expected_recovery_value:decision.expected_recovery_value,
+      intervention_cost:decision.intervention_cost,expected_net_value:decision.expected_net_value,
+      timestamp:outcome.timestamp,ai_source:classification.source,
     });
-    existingByTxn = new Map(existing.map((e) => [e.transactionId, e]));
-    if (existing.length > 0) {
-      console.log(`Idempotency check: ${existing.length} transaction(s) already have a prior run's data.`);
-    }
-  } catch (err) {
-    console.warn("Could not reach postgres for idempotency check - proceeding without it. Run `npm run db:push` first if this is unexpected.", (err as Error).message);
-  }
-
-  const results: AuditLogEntry[] = [];
-  for (let i = 0; i < events.length; i += concurrency) {
-    const chunk = events.slice(i, i + concurrency);
-    const chunkResults = await Promise.all(
-      chunk.map(async (event) => {
-        const classification = classByTxn.get(event.transaction_id)!;
-        const decision = decisionByTxn.get(event.transaction_id)!;
-        const outcome = await executeAction(event, decision, existingByTxn.get(event.transaction_id));
-
-        const { estimateRecoveryProbability: calculateRecoveryProbability } = await import("./probabilityEstimator");
-        const recoveryProbability = calculateRecoveryProbability(event, classification, decision.action, outcome.outcome as any);
-
-        return {
-          transaction_id: event.transaction_id,
-          root_cause: classification.root_cause,
-          diagnosis_confidence: classification.diagnosis_confidence,
-          recovery_probability: recoveryProbability,
-          classifier_reasoning: classification.reasoning,
-          action_taken: decision.action,
-          strategy_reasoning: outcome.execution_note
-            ? `${decision.reasoning} [EXECUTION FAILURE: ${outcome.execution_note}]`
-            : decision.reasoning,
-          outcome: outcome.outcome,
-          amount_recovered: outcome.amount_recovered,
-          predicted_recovery_amount: outcome.predicted_recovery_amount,
-          recovery_source: outcome.recovery_source,
-          expected_recovery_value: decision.expected_recovery_value,
-          intervention_cost: decision.intervention_cost,
-          expected_net_value: decision.expected_net_value,
-          timestamp: outcome.timestamp,
-          recovery_link_id: outcome.recovery_link_id,
-          recovery_link_url: outcome.recovery_link_url,
-          ai_source: classification.source,
-        };
-      })
-    );
-    results.push(...chunkResults);
-    console.log(`Executed ${Math.min(i + concurrency, events.length)}/${events.length}`);
   }
   return results;
 }
@@ -170,7 +113,7 @@ interface BatchReport {
   unresolved_cases: AuditLogEntry[];
 }
 
-const ACTIVE_RECOVERY_ACTIONS = new Set(["retry_payment", "send_nudge", "reschedule_mandate"]);
+const ACTIVE_RECOVERY_ACTIONS = new Set(["retry_payment", "send_nudge", "nudge_with_discount", "reschedule_mandate"]);
 
 export function buildReport(events: PaymentEvent[], log: AuditLogEntry[]): BatchReport {
   const total_amount_at_risk = events.reduce((sum, e) => sum + e.amount, 0);

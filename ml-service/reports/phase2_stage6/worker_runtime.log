@@ -1,0 +1,3 @@
+{"event":"simulation_worker_ready","message":"Reliable synthetic worker ready","workerId":"8231fc0b-77e2-4735-bc21-08664bb64840","concurrency":2}
+{"level":"info","event":"simulation_ml","observedAt":"2026-12-24T02:03:11.974Z","kind":"ml","label":"predict","outcome":"success","durationMs":99.8,"workflowId":"sim_7a0c8152-fa76-42ef-bd29-8cded68fc405","attempt":1}
+{"level":"info","event":"simulation_attempt","observedAt":"2026-12-24T02:03:12.018Z","kind":"attempt","label":"simulation","outcome":"completed","durationMs":171.38,"workflowId":"sim_7a0c8152-fa76-42ef-bd29-8cded68fc405","attempt":1}

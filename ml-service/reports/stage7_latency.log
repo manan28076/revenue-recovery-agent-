@@ -1,0 +1,2 @@
+single {'requests': 120, 'warmups': 10, 'contexts_per_request': 1, 'errors': 0, 'mean_ms': 25.262842133334825, 'p50_ms': 23.61295000000041, 'p95_ms': 34.42876775000627, 'p99_ms': 56.174874310017394, 'max_ms': 108.90971599999943, 'sequential_contexts_per_second': 39.583828087200054}
+batch32 {'requests': 40, 'warmups': 10, 'contexts_per_request': 32, 'errors': 0, 'mean_ms': 28.21438797500022, 'p50_ms': 27.07080599999756, 'p95_ms': 33.671113100002955, 'p99_ms': 49.421245659985956, 'max_ms': 56.69880399997851, 'sequential_contexts_per_second': 1134.173104458409}

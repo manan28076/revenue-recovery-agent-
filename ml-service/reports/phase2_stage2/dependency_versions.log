@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+revenue-recovery-agent@0.1.0 /workspace/scratch/3d65c6065933/review/revenue-recovery-agent--main
+├── bullmq@5.81.6
+└── ioredis@5.11.1
+

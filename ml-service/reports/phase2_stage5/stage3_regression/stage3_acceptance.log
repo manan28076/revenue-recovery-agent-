@@ -1,0 +1,160 @@
+Database: [
+  {
+    version: 'PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit'
+  }
+]
+Redis: redis_version:7.2.11
+PASS 20 concurrent identical HTTP requests => 1 durable intent and 1 queued job; conflict 409; missing key 400.
+PASS absent broker job recovered using identical admission key.
+PASS injected PostgreSQL failure rolled back event/audit/budget/reservation; 6 parallel replays committed exactly one.
+Local synthetic simulation worker ready (concurrency 4).
+Local synthetic simulation worker ready (concurrency 4).
+Two independent worker processes: [ 738, 739 ]
+Synthetic job completed: sim_42b55810-e0a2-42bd-a22d-3f112856506b
+Synthetic job completed: sim_994cf2a5-ed0f-4ff4-918e-3746bc2aa311
+Synthetic job completed: sim_d586411b-b10d-42b6-bb34-5f4e0f4fbd55
+Synthetic job completed: sim_3851d305-72b7-44ea-9cd9-1e9c0fc919c6
+Synthetic job completed: sim_29095658-4e3b-4af9-94ef-3542e988d316
+Synthetic job completed: sim_1d958b9e-0d18-4b68-85b4-a9004b0195dc
+Synthetic job completed: sim_4007043a-757d-41be-bd2e-b9c0c0137ffd
+Synthetic job completed: sim_6aa322a6-438a-4837-b277-8ee9711acb86
+Synthetic job completed: sim_81e8faa5-ed52-42e8-ac03-9cb25bec75c4
+Synthetic job completed: sim_d184dd9f-75bf-43ce-b7bd-3c7c09095420
+Synthetic job completed: sim_dfcc0a30-7585-4e37-9272-dd9c51189577
+Synthetic job completed: sim_506fa6c0-feed-4dfe-8a66-72f56f2980b9
+Synthetic job completed: sim_2dc7f8c8-deb5-4a1d-908c-ed37aafce98d
+Synthetic job completed: sim_72bb4040-f54e-469b-b18b-14de2578436e
+Synthetic job completed: sim_e9d7a9e6-47aa-4960-bb88-01c2bc6a99d9
+Synthetic job completed: sim_0088f72b-1ed4-4d69-ab2b-7fe67a3f054e
+Synthetic job completed: sim_172ce86e-592a-4cd7-9978-e7e25262eda3
+Synthetic job completed: sim_e6d6cc66-230a-431b-b046-58371fe21402
+Synthetic job completed: sim_e84cdcfa-2a25-44de-8cb4-7881082c45b2
+Synthetic job completed: sim_4862277a-f22e-4188-91c3-490f6870032d
+Synthetic job completed: sim_335ab668-c44b-4ec4-b69b-5191b3b2e48f
+Synthetic job completed: sim_4b026cc7-ccba-42eb-910e-e97c8c962cec
+Synthetic job completed: sim_d2acb619-63a5-46e0-a9f1-5291e50a5ce6
+Synthetic job completed: sim_dc834789-127b-4def-ad68-f72c2879a668
+Synthetic job completed: sim_1126853a-538e-4bfb-933a-eca0049208b7
+Synthetic job completed: sim_cf702fa5-3eba-46c9-8cb8-707e37598aaf
+Synthetic job completed: sim_166811f6-8eb3-4a41-9972-871aeb3be367
+Synthetic job completed: sim_775b40d5-4bb5-4dbd-9af2-3772545740de
+Synthetic job completed: sim_7fcb0462-f56b-484b-b72c-971e5db9e631
+Synthetic job completed: sim_280ce04b-b131-4c4b-b18b-02d567fb2a5c
+Synthetic job completed: sim_05510f93-fe3b-4481-b6be-304fa0414639
+Synthetic job completed: sim_80ae0f78-c564-4a7e-b9c8-bb45089f7f01
+Synthetic job completed: sim_00ed1403-a8c4-4fc4-98e3-1cdec5baba36
+Synthetic job completed: sim_22092007-d4d2-4f25-9f74-233b32ae2326
+Synthetic job completed: sim_1f038ef3-1c87-4cbc-b506-5ac16c4cbd90
+Synthetic job completed: sim_9c5c5234-2f8c-410b-8d7c-08ed2bd6c9d3
+Synthetic job completed: sim_cd8d6664-abc3-4522-a9e9-6fcf0f5c61f0
+Synthetic job completed: sim_15ac1b1c-1888-4d96-88cd-73d605d1dc35
+Synthetic job completed: sim_3e8894fc-214c-4ae7-afc5-62e6ea3c2457
+Synthetic job completed: sim_47c306a5-0b61-43c3-a1ee-0d39ac108a06
+Synthetic job completed: sim_534e89e7-08b8-4734-bd52-50a4eddbe2c6
+Synthetic job completed: sim_17e7f07f-0a93-47d1-967b-085641b6f9c8
+Synthetic job completed: sim_8eb7dea0-246e-44b6-bae5-235abe5b177b
+Synthetic job completed: sim_36d7a8e7-e3a4-45f3-8f3b-3629a82beb5f
+Synthetic job completed: sim_cf89787a-e539-4959-b101-355f22a52b45
+Synthetic job completed: sim_b93fdec9-368a-4b3e-afab-6c7b7bc787ef
+Synthetic job completed: sim_e584e587-4544-49e2-ad86-82a479060b9a
+Synthetic job completed: sim_0e935709-dee9-4077-8b4c-3c9c9a3f20d1
+Synthetic job completed: sim_b3d7f1ea-4c13-408f-8361-5343c04ca3a2
+Synthetic job completed: sim_4cc4118a-8cd8-4469-a657-5d8804cad672
+Synthetic job completed: sim_8cd0bfcd-66eb-4803-9281-a2ba9e0ad4c1
+Synthetic job completed: sim_0f11672a-50af-492a-8477-698fc7a12c29
+Synthetic job completed: sim_c7fac0c4-5c93-42e5-b4d4-8c2012a95556
+Synthetic job completed: sim_317c2919-9e61-48fa-a274-e8a095580c35
+Synthetic job completed: sim_bfefac22-c52c-466c-9fee-a5fe9b601488
+Synthetic job completed: sim_9c5cd729-c409-4761-b5a1-bbee10149db3
+Synthetic job completed: sim_10c06422-8fa9-419a-8b22-cbba526d17df
+Synthetic job completed: sim_0ad44d89-796f-4d06-8e21-fe965e9f51d4
+Synthetic job completed: sim_8af90af4-f6d7-4fa1-9695-02b9796ccdf5
+Synthetic job completed: sim_31f819fa-13e3-42a4-a9f0-31cb994d7bb0
+Synthetic job completed: sim_c2c388ad-1df0-4511-ac3b-ce33a871fe6d
+Synthetic job completed: sim_9d905cff-fb6c-458f-b1cf-05bc4db50211
+Synthetic job completed: sim_8c8588e5-232b-416c-bbf5-c3b1fb2c22c5
+Synthetic job completed: sim_314e2d83-5371-48d8-9a9a-040f4df86b5b
+Synthetic job completed: sim_85be1522-0e31-4d1b-b78d-6290ff7a9553
+Synthetic job completed: sim_227fefde-8d17-45ae-9c21-bf7375af9287
+Synthetic job completed: sim_9b1b5d83-2fbf-4ddd-ad37-5ffc2b8dbae9
+Synthetic job completed: sim_0f54774c-9269-4041-9a87-139057688cd8
+Synthetic job completed: sim_49d79032-e4ab-4c85-9a78-28e52c1201eb
+Synthetic job completed: sim_5e143ecf-5b9a-47bb-8840-5a51b73e71d8
+Synthetic job completed: sim_5d3b7ecb-7f23-4ecd-8a5c-77fa84388e15
+Synthetic job completed: sim_a5701d3e-1123-413e-ab40-9365a7dadcbe
+Synthetic job completed: sim_456c4f3f-bc3d-4f77-94fa-aee97b16cd4a
+Synthetic job completed: sim_d178d198-e574-496a-8ba8-9c0bd819e620
+Synthetic job completed: sim_494bd010-0800-46dd-8d1d-a1c1bf30d1de
+Synthetic job completed: sim_e088dd8b-d1d4-40d3-8d3f-827b59a25b20
+Synthetic job completed: sim_0e6aa812-5d20-4cb8-9cb1-a71387cc42f2
+Synthetic job completed: sim_c18e86b1-e334-4c36-bc63-bc6fc0cf254d
+Synthetic job completed: sim_b367adc3-ca0c-4e02-abff-011fb74f3601
+Synthetic job completed: sim_ef030877-a474-4e89-9352-403199bd98c5
+Synthetic job completed: sim_7e959776-1910-443c-be04-0a551246be49
+Synthetic job completed: sim_534f1f3c-204a-45af-b668-f5529d0e84ce
+Synthetic job completed: sim_338bbcdc-ac14-441b-81e6-e02006ec1474
+Synthetic job completed: sim_90d0dfc1-af56-418d-a5d6-dca632111f22
+Synthetic job completed: sim_5a46bc60-8626-463d-a1b0-a5e0bc1cd11f
+Synthetic job completed: sim_bd1f01f3-027b-4b61-85f8-6d85d1b07fd7
+Synthetic job completed: sim_53d69c6b-279f-4830-bd00-d419f2c5c261
+Synthetic job completed: sim_5fb93fa2-ecb2-4724-8af1-ea5952aa6d93
+Synthetic job completed: sim_8c74a1a6-b745-4e5d-9193-57574c527c57
+Synthetic job completed: sim_313a4788-d99e-4e8a-864f-9e860d203ab3
+Synthetic job completed: sim_ccc94379-2ff6-44c3-8e98-e7f5c458bfe7
+Synthetic job completed: sim_eb8da370-93e4-4eea-b1a6-5d52894a05e3
+Synthetic job completed: sim_8c456d37-e646-4d20-81f3-273ab21edfc8
+Synthetic job completed: sim_319b36be-c7b0-45dc-8991-0cf63e6be615
+Synthetic job completed: sim_36799714-da81-48e9-8522-83eb4ac97c11
+Synthetic job completed: sim_f7632da2-123a-42d4-8f51-af83161904b1
+Synthetic job completed: sim_91cda8ea-d782-4760-9f46-e8faf39d07f6
+Synthetic job completed: sim_d140bcaf-17b8-4933-9f1c-95416bf00d71
+Synthetic job completed: sim_40550d11-0e91-4460-aecf-26326f4bbcd4
+Synthetic job completed: sim_0bbe56c6-8e92-4add-94d6-cc5cfb579d37
+Synthetic job completed: sim_d23c0660-6e20-45d7-a477-f6ac1c00d73a
+Synthetic job completed: sim_85e36d05-3170-42be-8e8b-84a27ff2b2ee
+Synthetic job completed: sim_95c8671f-c7d2-4183-9acd-7ceb861f60dd
+Synthetic job completed: sim_124a981f-7900-40cf-b20f-2c1ab976cdaa
+Synthetic job completed: sim_780d942a-e958-4839-a986-0f238385f355
+Synthetic job completed: sim_2867df33-6e91-4f5c-b1c0-c52532cf0898
+Synthetic job completed: sim_a62930ce-2fc5-45c8-9b69-c59b40e24bc5
+Synthetic job completed: sim_3709b974-20ac-42c0-8eb4-b869cafb675a
+Synthetic job completed: sim_442d5444-3c86-4f25-8484-d1e9357d01cf
+Synthetic job completed: sim_e8609d34-61a1-4dad-9cf2-0874bbb36e86
+Synthetic job completed: sim_5970465e-232b-44ce-925a-cde838f8a2f8
+Synthetic job completed: sim_a43a399d-f8e6-4c91-943a-91e2860c0812
+Synthetic job completed: sim_ca51bc0a-ded8-4003-8ee3-5c18f5057c76
+Synthetic job completed: sim_5ea31609-2a62-464b-b9a5-408dbaa4c68c
+Synthetic job completed: sim_50d883ac-e66e-4f5c-9fe0-2ef82cd0d810
+Synthetic job completed: sim_dc4a5886-331b-497a-aa50-0084c0f40737
+Synthetic job completed: sim_7cc2c1aa-676f-4e02-ae58-a4e95c1c7534
+Synthetic job completed: sim_cb9db6c8-bb13-4bf8-b5a5-b19c91b6d2dc
+Synthetic job completed: sim_509af24d-b0d8-449f-acd1-5c8f00c6e77b
+Synthetic job completed: sim_0aac0ba4-3d70-4594-9723-2165f58bc3b5
+Synthetic job completed: sim_2504a795-3681-4e14-be16-e5722608c062
+Synthetic job completed: sim_b38d6990-bb38-4b6c-8d78-5974af2aa7cb
+Synthetic job completed: sim_37284d5d-8dbd-4714-a5bc-6f728edf5355
+Synthetic job completed: sim_2dc47c05-6368-42d7-a2aa-ce653e4e859e
+Synthetic job completed: sim_2a6ba470-6a14-4a67-9c66-546d01e294f1
+Synthetic job completed: sim_b25752f8-af62-441b-bb6a-ccbf539bb70c
+Synthetic job completed: sim_d1bfd9d6-6dd1-4a31-9aa7-1ebced9d24be
+Synthetic job completed: sim_2160618f-99fb-4174-b092-00300314a26c
+Synthetic job completed: sim_73f5da49-903e-490f-8e61-ec0c28469351
+Synthetic job completed: sim_9cd87431-4f37-4a91-9c49-905851b957b1
+Synthetic job completed: sim_9db3b4df-a3dd-4415-b08a-dc91b7e501f9
+Synthetic job completed: sim_48a42e45-bf2d-4ab8-9f27-2e039963b7df
+Synthetic job completed: sim_45596e02-9a86-4447-9874-a4fbbabfe644
+Synthetic job completed: sim_d1c9120a-2a7d-4679-b1b9-cd1714ecd690
+Synthetic job completed: sim_469cc835-93c3-4321-9fea-0a291de1c539
+Synthetic job completed: sim_ff92374b-3369-4d0d-a0bd-92e0351c471d
+Synthetic job completed: sim_5d12cda4-32f4-4d88-b23b-b0a36d55e961
+Synthetic job completed: sim_86f4379a-ef88-4ef4-a543-6e8a1d0ccb33
+Synthetic job completed: sim_8d9d827c-6e38-4e7e-880f-b72038b2d826
+Synthetic job completed: sim_fed4154b-86bd-4d4f-826c-ac1befdb6663
+Synthetic job completed: sim_75092a4e-34ab-4bb5-9a49-94adf59b62f4
+Synthetic job completed: sim_dd4ab892-72e3-4ff7-82f7-83601755d075
+Synthetic job completed: sim_e5907580-497b-459c-9885-831f827a8dd3
+PASS concurrent cap enforcement: {"audits":144,"reservations":125,"spent_paise":100000,"limit_paise":100000,"budget_deferred":18,"other_deferred":1}
+PASS committed result survives BullMQ job deletion; no duplicate enqueued.
+Synthetic job failed: sim_c8a69c5f-2de6-45ce-8da5-4fc30e6c60b9
+PASS unadmitted forged Redis job rejected without database effects.
+ACTUAL POSTGRESQL + REDIS + MULTI-PROCESS WORKERS + ML ACCEPTANCE PASSED

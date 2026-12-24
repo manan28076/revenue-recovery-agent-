@@ -1,0 +1,8 @@
+dummy__identity: validation log loss=0.57607618, Brier=0.19377531, ECE=0.00765014
+logistic_regression__identity: validation log loss=0.54326258, Brier=0.18127473, ECE=0.01271162
+logistic_regression__platt: validation log loss=0.54328911, Brier=0.18128423, ECE=0.01362912
+logistic_regression__isotonic: validation log loss=0.54475527, Brier=0.18133329, ECE=0.01009211
+xgboost__identity: validation log loss=0.52347725, Brier=0.17396326, ECE=0.01090933
+xgboost__platt: validation log loss=0.52343401, Brier=0.17394129, ECE=0.00978548
+xgboost__isotonic: validation log loss=0.52397281, Brier=0.17416363, ECE=0.01337600
+LOCKED: xgboost__platt | artifact SHA-256: 67e5d59165f1e1c6658dc1f4a5e833ddd8f6426cf1880fdafbe2149b9cee529e

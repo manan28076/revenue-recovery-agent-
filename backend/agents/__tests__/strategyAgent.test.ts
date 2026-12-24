@@ -10,8 +10,10 @@ global.__mockInterventionCost = 0;
 prisma.auditLogEntry.aggregate = async () => ({ _sum: { interventionCost: global.__mockInterventionCost } });
 
 import assert from "node:assert/strict";
-import { decideBatch } from "../strategyAgent";
+import { decideBatch as decideBatchWithProvider, legacyOfflineProbabilityProvider } from "../strategyAgent";
 import { PaymentEvent, ClassificationResult } from "../../types";
+
+const decideBatch = (e: PaymentEvent[], c: ClassificationResult[]) => decideBatchWithProvider(e,c,legacyOfflineProbabilityProvider);
 
 function makeEvent(overrides: Partial<PaymentEvent> = {}): PaymentEvent {
   return {

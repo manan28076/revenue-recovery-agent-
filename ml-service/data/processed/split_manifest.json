@@ -1,0 +1,52 @@
+{
+  "dataset_version": "synthetic-v1.0.0",
+  "split_version": "grouped-v1.0.0",
+  "seed": 20261228,
+  "method": "seeded unique-customer permutation; 70/15/15 by customer, no labels consulted",
+  "raw_sha256": "1e0355731565fc21f169122b1cdb529c8dd3e81ae419372561f6b4087ff7a0a7",
+  "assignment_sha256": "f7c91dc9686e20552e5efe93c1af72265601455525ed905ca94aa5fee644afa3",
+  "target": "recovery_success",
+  "excluded_holdouts": [
+    "lower_recovery",
+    "higher_failure_mix",
+    "changed_behavior",
+    "reduced_discount"
+  ],
+  "feature_columns": [
+    "amount_paise",
+    "attempt_count",
+    "days_overdue",
+    "diagnosis_confidence",
+    "frustration_score",
+    "previous_recovery_attempts",
+    "hour_of_day_utc",
+    "status",
+    "failure_code",
+    "root_cause",
+    "payment_method",
+    "checkout_stage",
+    "is_subscription",
+    "customer_payment_history",
+    "recovery_action",
+    "day_of_week_utc"
+  ],
+  "partitions": {
+    "train": {
+      "rows": 35036,
+      "customers": 4198
+    },
+    "validation": {
+      "rows": 7524,
+      "customers": 899
+    },
+    "test": {
+      "rows": 7440,
+      "customers": 901
+    }
+  },
+  "customer_overlap": 0,
+  "transaction_overlap": 0,
+  "fit_partition": "train",
+  "test_policy": "Only unlock for final post-selection evaluation. No stage-3 test EDA or transformation.",
+  "scope": "Grouped synthetic customer holdout, not temporal prospective or real-world validation."
+}

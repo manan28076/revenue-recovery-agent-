@@ -1,0 +1,9 @@
+xgboost: 35,036 training rows, 4,198 customers; 4 grouped folds
+Candidate 1/6 {'max_depth': 2, 'n_estimators': 180, 'learning_rate': 0.07, 'min_child_weight': 5, 'reg_lambda': 3.0}: OOF log loss=0.523418, Brier=0.173262, elapsed=2.38s
+Candidate 2/6 {'max_depth': 3, 'n_estimators': 180, 'learning_rate': 0.07, 'min_child_weight': 5, 'reg_lambda': 3.0}: OOF log loss=0.520212, Brier=0.172247, elapsed=2.42s
+Candidate 3/6 {'max_depth': 4, 'n_estimators': 180, 'learning_rate': 0.07, 'min_child_weight': 7, 'reg_lambda': 3.0}: OOF log loss=0.517777, Brier=0.171523, elapsed=3.03s
+Candidate 4/6 {'max_depth': 3, 'n_estimators': 300, 'learning_rate': 0.035, 'min_child_weight': 7, 'reg_lambda': 4.0}: OOF log loss=0.520377, Brier=0.172312, elapsed=3.70s
+Candidate 5/6 {'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.035, 'min_child_weight': 10, 'reg_lambda': 5.0}: OOF log loss=0.517102, Brier=0.171215, elapsed=4.09s
+Candidate 6/6 {'max_depth': 5, 'n_estimators': 150, 'learning_rate': 0.07, 'min_child_weight': 10, 'reg_lambda': 5.0}: OOF log loss=0.517089, Brier=0.171237, elapsed=2.77s
+Selected candidate 6 by minimum pooled training OOF log loss; fitting on all training rows
+Saved xgboost_v1.joblib; final full-train fit 0.857s; 100-probe serialization verification passed

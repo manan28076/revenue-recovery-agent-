@@ -1,0 +1,112 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> revenue-recovery-agent@0.1.0 test
+> node --import tsx --test backend/agents/__tests__/*.test.ts backend/services/__tests__/*.test.ts
+
+▶ executionAgent
+  ✔ should immediately return existing outcome if outcome is not pending (Idempotency check) (1.543158ms)
+  ✔ should properly escalate if link creation fails (0.218572ms)
+✔ executionAgent (3.73581ms)
+✔ ENV uses action probabilities, fixed discount, respects higher ENV vs higher probability (2.623445ms)
+✔ fraud, low confidence, retries never call model (0.336625ms)
+✔ only eligible mandate actions (0.283737ms)
+✔ model timeout/down/malformed fails closed rather than using heuristic (0.277107ms)
+✔ no positive ENV retains evidence but charges no spend (0.27214ms)
+✔ budget unavailable and cap failures prevent action (1.217059ms)
+✔ simulation audit stores prediction exactly, no link or actual recovery (2.528596ms)
+✔ existing audit is reused, not recalculated even after recovery (0.599171ms)
+✔ large batch same simulated cap and no cost for deferred candidates (6.121386ms)
+✔ duplicate input IDs defer before scoring (0.558671ms)
+✔ execution fails closed if audit store cannot be read (4.01481ms)
+▶ probabilityEstimator
+  ✔ should heavily penalize probability if frustration score is high (1.758615ms)
+  ✔ should regress towards baseline when confidence is low (0.270678ms)
+✔ probabilityEstimator (3.540222ms)
+▶ qaAgent verified aggregates
+  ✔ sums amount_at_risk across every matched entry, not just a sample (1.213113ms)
+  ✔ confirmed_recovered only counts entries actually outcome === recovered (0.234855ms)
+  ✔ by_outcome breakdown counts every entry exactly once (0.989154ms)
+  ✔ empty result set produces zeroed aggregates, not an error (0.400278ms)
+  ✔ a large matched set (127 entries) still produces an exact sum, not an estimate (0.459815ms)
+✔ qaAgent verified aggregates (11.044591ms)
+▶ qaFilterGuard
+  ✔ passes through a valid rootCause (1.835428ms)
+  ✔ drops a rootCause that isn't in the allowed list (0.273783ms)
+  ✔ drops an attempted SQL injection string in rootCause (0.218381ms)
+  ✔ accepts a well-formed transactionId (0.193975ms)
+  ✔ rejects a transactionId with SQL-looking characters (0.245621ms)
+  ✔ rejects an oversized transactionId (0.112295ms)
+  ✔ keeps only allowed fields, drops arbitrary extra keys (0.140877ms)
+  ✔ handles null, undefined, and non-object input without throwing (0.158683ms)
+  ✔ combines multiple valid fields correctly (0.217749ms)
+✔ qaFilterGuard (5.649443ms)
+▶ Webhook Robustness
+  ✔ accepts valid razorpay signature (1.339348ms)
+  ✔ rejects invalid razorpay signature (0.564841ms)
+  ✔ idempotency logic works - ignores duplicate webhook events (0.16323ms)
+✔ Webhook Robustness (4.165772ms)
+▶ State Machine: evaluateOutcomeTransition
+  ✔ pending -> recovered is allowed (0.712277ms)
+  ✔ pending -> failed is allowed (0.131493ms)
+  ✔ recovered -> recovered is a no-op (0.115209ms)
+  ✔ failed -> failed is a no-op (0.069352ms)
+  ✔ failed -> recovered is blocked (requires explicit human override) (0.180445ms)
+  ✔ recovered -> failed is blocked (cannot un-recover automatically) (0.118524ms)
+  ✔ escalated -> recovered is blocked (0.12899ms)
+  ✔ escalated -> failed is blocked (0.118995ms)
+  ✔ skipped -> recovered is blocked (0.189768ms)
+✔ State Machine: evaluateOutcomeTransition (2.929976ms)
+▶ strategyAgent stopping rules
+  ✔ never retries a transaction classified as fraud - always escalates (2.508256ms)
+  ✔ escalates once attempt_count hits the retry ceiling, even for a recoverable cause (0.26588ms)
+  ✔ does not keep retrying past the ceiling even at attempt_count higher than 3 (0.187025ms)
+  ✔ escalates on low classifier confidence instead of acting on an uncertain diagnosis (0.194426ms)
+  ✔ retries a transient error within the retry ceiling (0.75508ms)
+  ✔ insufficient funds gets a nudge, not an immediate retry (0.310416ms)
+  ✔ overdue invoice past 30 days escalates instead of another nudge (0.196739ms)
+  ✔ overdue invoice within 30 days still gets a nudge (0.243077ms)
+  ✔ escalates rather than guessing if no classification exists for a transaction (0.220564ms)
+  ✔ downgrades to no_action when expected recovery value doesn't cover the cost of acting (0.455259ms)
+  ✔ keeps the action when expected recovery value clearly covers the cost (0.321853ms)
+  ✔ never applies the economic threshold to a fraud escalation (0.168037ms)
+  ✔ processes a mixed batch without losing or duplicating any transaction (0.962164ms)
+  ✔ selects nudge_with_discount only when its expected net value is higher than send_nudge (0.644547ms)
+  ✔ daily intervention spend cap accumulates and then resets on a new day (0.569297ms)
+✔ strategyAgent stopping rules (10.042529ms)
+✔ request features only, missing values null, decision clock UTC (1.835828ms)
+✔ client accepts exact calibrated response (13.650861ms)
+✔ rejects wrong version (1.608854ms)
+✔ rejects wrong hash (0.633832ms)
+✔ rejects partial response (0.609325ms)
+✔ rejects duplicate action (2.17769ms)
+✔ rejects out of range (0.667821ms)
+✔ rejects NaN probability (0.550208ms)
+✔ rejects wrong action economics (0.516369ms)
+✔ non-2xx and connection failures propagate (0.849408ms)
+✔ deadline returns even if transport ignores abort (25.57824ms)
+✔ deadline covers delayed body (24.555036ms)
+▶ Recovery Link Service - Discount Calculation
+  ✔ should charge the full amount (100%) for retry_payment action (0.629705ms)
+  ✔ should apply exactly a 15% discount (charge 85%) for nudge_with_discount action (0.138263ms)
+  ✔ should correctly handle odd amounts with rounding during discount calculation (0.137922ms)
+✔ Recovery Link Service - Discount Calculation (1.972739ms)
+✔ paired event and audit commit, exact context and no real object (3.066767ms)
+✔ audit insert failure leaves no partial event in transaction fixture (0.928384ms)
+✔ mismatched transaction and non-simulation decisions rejected (0.466095ms)
+✔ new recovery decision never creates a recovered amount or link (0.359809ms)
+✔ unique transaction error does not overwrite stored evidence (0.675012ms)
+✔ successful outcome advances revision, preserves ML evidence, duplicate no-op (1.534876ms)
+✔ stale update returns a conflict and leaves snapshot untouched (0.628073ms)
+✔ simulation guards reject legacy, real and absent transactions (0.84386ms)
+✔ discount outcome uses original selected amount and preserves probability (0.614974ms)
+✔ override and append-only history committed together, manual reminder does not change outcome (1.419426ms)
+✔ failed override history insert rolls back outcome and revision in fixture (0.714159ms)
+✔ stale human override writes no history (0.514706ms)
+ℹ tests 83
+ℹ suites 8
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 894.183372

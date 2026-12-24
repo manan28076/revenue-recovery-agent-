@@ -1,0 +1,218 @@
+{
+  "family": "dummy",
+  "model_version": "stage4-uncalibrated-v1.0.0",
+  "dataset_version": "synthetic-v1.0.0",
+  "preprocessing_version": "preprocess-v1.0.0",
+  "dependencies": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  },
+  "train_rows": 35036,
+  "train_customers": 4198,
+  "train_positive_rate": 0.2551090307112684,
+  "fit_partition": "train",
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "cv_assignment_sha256": "cca750e89fc97f52c96129282e65a6790da2845582d6c1b6ff39b4242904ddec",
+  "selection_metric": "pooled training out-of-fold log loss (lower is better)",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "params": {
+        "strategy": "prior"
+      },
+      "oof_metrics": {
+        "n": 35036,
+        "positive_count": 8938,
+        "positive_rate": 0.2551090307112684,
+        "accuracy": 0.7448909692887316,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.49982337388785425,
+        "average_precision": 0.255026448459697,
+        "pr_auc_trapezoidal": 0.34807529571974083,
+        "log_loss": 0.56787872521678,
+        "brier_score": 0.1900284246188718,
+        "mean_predicted_probability": 0.2551090163476058,
+        "min_probability": 0.2550616532196681,
+        "max_probability": 0.25516611485329377,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            26098,
+            0
+          ],
+          [
+            8938,
+            0
+          ]
+        ]
+      },
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "rows": 8751,
+          "log_loss": 0.5678224811889178,
+          "brier_score": 0.19000271852339676,
+          "roc_auc": 0.5,
+          "average_precision": 0.25505656496400414
+        },
+        {
+          "fold": 1,
+          "rows": 8766,
+          "log_loss": 0.567966016242581,
+          "brier_score": 0.19006832481891456,
+          "roc_auc": 0.5,
+          "average_precision": 0.25519050878393795
+        },
+        {
+          "fold": 2,
+          "rows": 8760,
+          "log_loss": 0.5680310148301952,
+          "brier_score": 0.19009803219447952,
+          "roc_auc": 0.5,
+          "average_precision": 0.25525114155251144
+        },
+        {
+          "fold": 3,
+          "rows": 8759,
+          "log_loss": 0.5676952500874425,
+          "brier_score": 0.18994455962579077,
+          "roc_auc": 0.5,
+          "average_precision": 0.2549377782851924
+        }
+      ],
+      "mean_fold_log_loss": 0.5678786905872841,
+      "std_fold_log_loss": 0.00013003687794077923,
+      "elapsed_seconds": 0.88
+    }
+  ],
+  "selected_candidate_index": 0,
+  "selected_params": {
+    "strategy": "prior"
+  },
+  "selected_oof_metrics": {
+    "n": 35036,
+    "positive_count": 8938,
+    "positive_rate": 0.2551090307112684,
+    "accuracy": 0.7448909692887316,
+    "balanced_accuracy": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.49982337388785425,
+    "average_precision": 0.255026448459697,
+    "pr_auc_trapezoidal": 0.34807529571974083,
+    "log_loss": 0.56787872521678,
+    "brier_score": 0.1900284246188718,
+    "mean_predicted_probability": 0.2551090163476058,
+    "min_probability": 0.2550616532196681,
+    "max_probability": 0.25516611485329377,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        26098,
+        0
+      ],
+      [
+        8938,
+        0
+      ]
+    ]
+  },
+  "artifact": "dummy_v1.joblib",
+  "artifact_sha256": "6770f29365e4d701fce3e812e0cce829ef17114051bac9e6ffdecd8749c0e7ee",
+  "native_estimator": null,
+  "oof_file": "stage4_oof_dummy.csv",
+  "oof_sha256": "4a8801f7cbb235d5434306c19db03daed4b1f2b14e81f204063cb7f7855a6ba2",
+  "transformed_feature_names": [
+    "amount_log__amount_paise",
+    "basic__attempt_count",
+    "basic__diagnosis_confidence",
+    "overdue__days_overdue",
+    "frustration__frustration_score",
+    "history_count__previous_recovery_attempts",
+    "missing__missingindicator_days_overdue",
+    "missing__missingindicator_frustration_score",
+    "missing__missingindicator_previous_recovery_attempts",
+    "cycle__hour_sin",
+    "cycle__hour_cos",
+    "category__status_failed",
+    "category__status_abandoned",
+    "category__status_overdue",
+    "category__failure_code_card_declined",
+    "category__failure_code_insufficient_funds",
+    "category__failure_code_checkout_abandoned",
+    "category__failure_code_mandate_failed",
+    "category__failure_code_invoice_overdue",
+    "category__failure_code_fraud_suspected",
+    "category__failure_code_network_error",
+    "category__root_cause_card_decline",
+    "category__root_cause_insufficient_funds",
+    "category__root_cause_checkout_drop",
+    "category__root_cause_mandate_failure",
+    "category__root_cause_receivable_overdue",
+    "category__root_cause_unrecoverable_fraud",
+    "category__root_cause_transient_error",
+    "category__payment_method_card",
+    "category__payment_method_upi",
+    "category__payment_method_netbanking",
+    "category__payment_method_wallet",
+    "category__payment_method_emandate",
+    "category__checkout_stage_otp",
+    "category__checkout_stage_payment_selection",
+    "category__checkout_stage_review",
+    "category__checkout_stage_completed_form",
+    "category__checkout_stage_n/a",
+    "category__is_subscription_false",
+    "category__is_subscription_true",
+    "category__customer_payment_history_high_success",
+    "category__customer_payment_history_low_success",
+    "category__customer_payment_history_new_customer",
+    "category__customer_payment_history___MISSING__",
+    "category__recovery_action_retry_payment",
+    "category__recovery_action_send_nudge",
+    "category__recovery_action_nudge_with_discount",
+    "category__recovery_action_reschedule_mandate",
+    "category__day_of_week_utc_Monday",
+    "category__day_of_week_utc_Tuesday",
+    "category__day_of_week_utc_Wednesday",
+    "category__day_of_week_utc_Thursday",
+    "category__day_of_week_utc_Friday",
+    "category__day_of_week_utc_Saturday",
+    "category__day_of_week_utc_Sunday"
+  ],
+  "raw_features": [
+    "amount_paise",
+    "attempt_count",
+    "days_overdue",
+    "diagnosis_confidence",
+    "frustration_score",
+    "previous_recovery_attempts",
+    "hour_of_day_utc",
+    "status",
+    "failure_code",
+    "root_cause",
+    "payment_method",
+    "checkout_stage",
+    "is_subscription",
+    "customer_payment_history",
+    "recovery_action",
+    "day_of_week_utc"
+  ],
+  "classifier_classes": [
+    0,
+    1
+  ],
+  "final_training_seconds": 0.188,
+  "roundtrip_probe_rows": 100,
+  "roundtrip_identical": true,
+  "test_used": false,
+  "robustness_used": false,
+  "calibration_status": "uncalibrated; training OOF predictions available for Stage 5",
+  "notes": "No class balancing or outer-fold early stopping. Selected hyperparameters and OOF estimates use the same train CV, so held-out validation is required. Synthetic data only."
+}

@@ -1,0 +1,7 @@
+Opening final test and stress datasets after checking locked model hash: 44bdc990e6d70a883139b23b69c6657249b4becef2591d96d5e816c9ad2782d9
+standard_test: n=7440, observed=0.2642, predicted=0.2593, log loss=0.524155, Brier=0.173879, AUC=0.704547
+lower_recovery: n=10000, observed=0.1696, predicted=0.2588, log loss=0.438538, Brier=0.137504, AUC=0.714043
+higher_failure_mix: n=10000, observed=0.2522, predicted=0.2509, log loss=0.511956, Brier=0.169452, AUC=0.710410
+changed_behavior: n=10000, observed=0.2927, predicted=0.2610, log loss=0.556044, Brier=0.188436, AUC=0.696484
+reduced_discount: n=10000, observed=0.2147, predicted=0.2587, log loss=0.487928, Brier=0.157927, AUC=0.685939
+Saved charts: ['stage5_01_validation_reliability.png', 'stage5_02_validation_selection.png', 'stage5_03_holdout_reliability.png', 'stage5_04_holdout_error.png', 'stage5_05_holdout_bias.png']

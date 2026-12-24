@@ -1,0 +1,20 @@
+INFO:     Started server process [11]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50677 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45984 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45998 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45998 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46006 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46010 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46018 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46032 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46022 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46048 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46056 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45998 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45998 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11]

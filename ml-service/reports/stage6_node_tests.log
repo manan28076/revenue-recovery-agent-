@@ -1,0 +1,97 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> revenue-recovery-agent@0.1.0 test
+> node --import tsx --test backend/agents/__tests__/*.test.ts backend/services/__tests__/*.test.ts
+
+▶ executionAgent
+  ✔ should immediately return existing outcome if outcome is not pending (Idempotency check) (1.39031ms)
+  ✔ should properly escalate if link creation fails (0.198893ms)
+✔ executionAgent (2.928058ms)
+✔ ENV uses action probabilities, fixed discount, respects higher ENV vs higher probability (2.175167ms)
+✔ fraud, low confidence, retries never call model (0.307303ms)
+✔ only eligible mandate actions (0.254776ms)
+✔ model timeout/down/malformed fails closed rather than using heuristic (0.187657ms)
+✔ no positive ENV retains evidence but charges no spend (0.254605ms)
+✔ budget unavailable and cap failures prevent action (0.941728ms)
+✔ simulation audit stores prediction exactly, no link or actual recovery (1.673618ms)
+✔ existing audit is reused, not recalculated even after recovery (0.527968ms)
+▶ probabilityEstimator
+  ✔ should heavily penalize probability if frustration score is high (2.208737ms)
+  ✔ should regress towards baseline when confidence is low (0.567317ms)
+✔ probabilityEstimator (4.479495ms)
+▶ qaAgent verified aggregates
+  ✔ sums amount_at_risk across every matched entry, not just a sample (1.2683ms)
+  ✔ confirmed_recovered only counts entries actually outcome === recovered (0.258521ms)
+  ✔ by_outcome breakdown counts every entry exactly once (1.193039ms)
+  ✔ empty result set produces zeroed aggregates, not an error (0.178663ms)
+  ✔ a large matched set (127 entries) still produces an exact sum, not an estimate (1.091389ms)
+✔ qaAgent verified aggregates (5.703589ms)
+▶ qaFilterGuard
+  ✔ passes through a valid rootCause (2.69269ms)
+  ✔ drops a rootCause that isn't in the allowed list (0.23002ms)
+  ✔ drops an attempted SQL injection string in rootCause (0.560156ms)
+  ✔ accepts a well-formed transactionId (0.226164ms)
+  ✔ rejects a transactionId with SQL-looking characters (0.394933ms)
+  ✔ rejects an oversized transactionId (0.244901ms)
+  ✔ keeps only allowed fields, drops arbitrary extra keys (0.835772ms)
+  ✔ handles null, undefined, and non-object input without throwing (0.328995ms)
+  ✔ combines multiple valid fields correctly (0.842252ms)
+✔ qaFilterGuard (9.837946ms)
+▶ Webhook Robustness
+  ✔ accepts valid razorpay signature (1.450739ms)
+  ✔ rejects invalid razorpay signature (0.28495ms)
+  ✔ idempotency logic works - ignores duplicate webhook events (0.155309ms)
+✔ Webhook Robustness (3.46526ms)
+▶ State Machine: evaluateOutcomeTransition
+  ✔ pending -> recovered is allowed (0.844526ms)
+  ✔ pending -> failed is allowed (0.167948ms)
+  ✔ recovered -> recovered is a no-op (0.095791ms)
+  ✔ failed -> failed is a no-op (0.069292ms)
+  ✔ failed -> recovered is blocked (requires explicit human override) (0.189099ms)
+  ✔ recovered -> failed is blocked (cannot un-recover automatically) (0.120017ms)
+  ✔ escalated -> recovered is blocked (0.140848ms)
+  ✔ escalated -> failed is blocked (0.157572ms)
+  ✔ skipped -> recovered is blocked (0.277599ms)
+✔ State Machine: evaluateOutcomeTransition (4.12368ms)
+▶ strategyAgent stopping rules
+  ✔ never retries a transaction classified as fraud - always escalates (2.955928ms)
+  ✔ escalates once attempt_count hits the retry ceiling, even for a recoverable cause (0.333262ms)
+  ✔ does not keep retrying past the ceiling even at attempt_count higher than 3 (0.214155ms)
+  ✔ escalates on low classifier confidence instead of acting on an uncertain diagnosis (0.317789ms)
+  ✔ retries a transient error within the retry ceiling (0.720833ms)
+  ✔ insufficient funds gets a nudge, not an immediate retry (0.954367ms)
+  ✔ overdue invoice past 30 days escalates instead of another nudge (0.477864ms)
+  ✔ overdue invoice within 30 days still gets a nudge (0.865426ms)
+  ✔ escalates rather than guessing if no classification exists for a transaction (0.355514ms)
+  ✔ downgrades to no_action when expected recovery value doesn't cover the cost of acting (0.37982ms)
+  ✔ keeps the action when expected recovery value clearly covers the cost (0.486467ms)
+  ✔ never applies the economic threshold to a fraud escalation (0.10831ms)
+  ✔ processes a mixed batch without losing or duplicating any transaction (1.118519ms)
+  ✔ selects nudge_with_discount only when its expected net value is higher than send_nudge (0.565644ms)
+  ✔ daily intervention spend cap accumulates and then resets on a new day (0.431947ms)
+✔ strategyAgent stopping rules (13.065295ms)
+✔ request features only, missing values null, decision clock UTC (2.418186ms)
+✔ client accepts exact calibrated response (13.424003ms)
+✔ rejects wrong version (5.136654ms)
+✔ rejects wrong hash (1.015647ms)
+✔ rejects partial response (2.158923ms)
+✔ rejects duplicate action (2.343486ms)
+✔ rejects out of range (3.188702ms)
+✔ rejects NaN probability (1.937727ms)
+✔ rejects wrong action economics (1.204296ms)
+✔ non-2xx and connection failures propagate (2.092105ms)
+✔ deadline returns even if transport ignores abort (21.972649ms)
+✔ deadline covers delayed body (20.785734ms)
+▶ Recovery Link Service - Discount Calculation
+  ✔ should charge the full amount (100%) for retry_payment action (1.629402ms)
+  ✔ should apply exactly a 15% discount (charge 85%) for nudge_with_discount action (0.304299ms)
+  ✔ should correctly handle odd amounts with rounding during discount calculation (0.500898ms)
+✔ Recovery Link Service - Discount Calculation (4.044864ms)
+ℹ tests 68
+ℹ suites 8
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1421.332983

@@ -1,0 +1,26 @@
+2026-12-24 02:13:59.518 UTC [474] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 02:13:59.518 UTC [474] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 02:13:59.522 UTC [477] LOG:  database system was shut down at 2026-12-24 02:13:59 UTC
+2026-12-24 02:13:59.529 UTC [474] LOG:  database system is ready to accept connections
+2026-12-24 02:14:06.929 UTC [591] ERROR:  duplicate key value violates unique constraint "simulation_requests_pkey"
+2026-12-24 02:14:06.929 UTC [591] DETAIL:  Key (idempotency_key)=(ff55cf48-3390-4d18-9b3f-d838f99a1de9) already exists.
+2026-12-24 02:14:06.929 UTC [591] STATEMENT:  INSERT INTO "public"."simulation_requests" ("idempotency_key","request_hash","transaction_id","event_payload","created_at") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."simulation_requests"."idempotency_key", "public"."simulation_requests"."request_hash", "public"."simulation_requests"."transaction_id", "public"."simulation_requests"."event_payload", "public"."simulation_requests"."created_at"
+2026-12-24 02:14:06.930 UTC [592] ERROR:  duplicate key value violates unique constraint "simulation_requests_pkey"
+2026-12-24 02:14:06.930 UTC [592] DETAIL:  Key (idempotency_key)=(ff55cf48-3390-4d18-9b3f-d838f99a1de9) already exists.
+2026-12-24 02:14:06.930 UTC [592] STATEMENT:  INSERT INTO "public"."simulation_requests" ("idempotency_key","request_hash","transaction_id","event_payload","created_at") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."simulation_requests"."idempotency_key", "public"."simulation_requests"."request_hash", "public"."simulation_requests"."transaction_id", "public"."simulation_requests"."event_payload", "public"."simulation_requests"."created_at"
+2026-12-24 02:14:06.931 UTC [593] ERROR:  duplicate key value violates unique constraint "simulation_requests_pkey"
+2026-12-24 02:14:06.931 UTC [593] DETAIL:  Key (idempotency_key)=(ff55cf48-3390-4d18-9b3f-d838f99a1de9) already exists.
+2026-12-24 02:14:06.931 UTC [593] STATEMENT:  INSERT INTO "public"."simulation_requests" ("idempotency_key","request_hash","transaction_id","event_payload","created_at") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."simulation_requests"."idempotency_key", "public"."simulation_requests"."request_hash", "public"."simulation_requests"."transaction_id", "public"."simulation_requests"."event_payload", "public"."simulation_requests"."created_at"
+2026-12-24 02:14:06.936 UTC [597] ERROR:  duplicate key value violates unique constraint "simulation_requests_pkey"
+2026-12-24 02:14:06.936 UTC [597] DETAIL:  Key (idempotency_key)=(ff55cf48-3390-4d18-9b3f-d838f99a1de9) already exists.
+2026-12-24 02:14:06.936 UTC [597] STATEMENT:  INSERT INTO "public"."simulation_requests" ("idempotency_key","request_hash","transaction_id","event_payload","created_at") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."simulation_requests"."idempotency_key", "public"."simulation_requests"."request_hash", "public"."simulation_requests"."transaction_id", "public"."simulation_requests"."event_payload", "public"."simulation_requests"."created_at"
+2026-12-24 02:14:19.289 UTC [637] ERROR:  injected stage4 reservation failure
+2026-12-24 02:14:19.289 UTC [637] CONTEXT:  PL/pgSQL function stage4_test_fail() line 1 at RAISE
+2026-12-24 02:14:19.289 UTC [637] STATEMENT:  INSERT INTO "public"."simulation_budget_reservations" ("transaction_id","day","cost_paise","created_at") VALUES ($1,$2,$3,$4) RETURNING "public"."simulation_budget_reservations"."transaction_id", "public"."simulation_budget_reservations"."day", "public"."simulation_budget_reservations"."cost_paise", "public"."simulation_budget_reservations"."created_at"
+2026-12-24 02:14:45.382 UTC [474] LOG:  received fast shutdown request
+2026-12-24 02:14:45.382 UTC [474] LOG:  aborting any active transactions
+2026-12-24 02:14:45.383 UTC [474] LOG:  background worker "logical replication launcher" (PID 480) exited with exit code 1
+2026-12-24 02:14:45.386 UTC [475] LOG:  shutting down
+2026-12-24 02:14:45.386 UTC [475] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 02:14:45.416 UTC [475] LOG:  checkpoint complete: wrote 1965 buffers (12.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.030 s, sync=0.002 s, total=0.031 s; sync files=737, longest=0.001 s, average=0.000 s; distance=9060 kB, estimate=9060 kB; lsn=0/1D6F798, redo lsn=0/1D6F798
+2026-12-24 02:14:45.423 UTC [474] LOG:  database system is shut down

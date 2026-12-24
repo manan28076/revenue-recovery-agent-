@@ -1,0 +1,79 @@
+2026-12-24 01:47:46.924 UTC [22] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:47:46.926 UTC [22] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:47:46.935 UTC [25] LOG:  database system was shut down at 2026-12-24 01:47:46 UTC
+2026-12-24 01:47:46.942 UTC [22] LOG:  database system is ready to accept connections
+2026-12-24 01:48:36.532 UTC [22] LOG:  received fast shutdown request
+2026-12-24 01:48:36.532 UTC [22] LOG:  aborting any active transactions
+2026-12-24 01:48:36.532 UTC [232] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.532 UTC [233] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.533 UTC [143] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.534 UTC [240] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.536 UTC [141] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.536 UTC [147] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.538 UTC [142] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.538 UTC [230] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.538 UTC [140] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.539 UTC [139] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.540 UTC [231] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.543 UTC [146] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.545 UTC [144] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.548 UTC [238] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.548 UTC [22] LOG:  background worker "logical replication launcher" (PID 28) exited with exit code 1
+2026-12-24 01:48:36.549 UTC [241] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.549 UTC [145] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.555 UTC [239] FATAL:  terminating connection due to administrator command
+2026-12-24 01:48:36.559 UTC [23] LOG:  shutting down
+2026-12-24 01:48:36.559 UTC [23] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:48:36.576 UTC [23] LOG:  checkpoint complete: wrote 1117 buffers (6.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.015 s, sync=0.002 s, total=0.018 s; sync files=377, longest=0.001 s, average=0.001 s; distance=5656 kB, estimate=5656 kB; lsn=0/1A1C6C0, redo lsn=0/1A1C6C0
+2026-12-24 01:48:36.591 UTC [22] LOG:  database system is shut down
+2026-12-24 01:48:37.711 UTC [260] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:48:37.711 UTC [260] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:48:37.714 UTC [263] LOG:  database system was shut down at 2026-12-24 01:48:36 UTC
+2026-12-24 01:48:37.717 UTC [260] LOG:  database system is ready to accept connections
+2026-12-24 01:48:53.952 UTC [260] LOG:  received fast shutdown request
+2026-12-24 01:48:53.952 UTC [260] LOG:  aborting any active transactions
+2026-12-24 01:48:53.952 UTC [260] LOG:  background worker "logical replication launcher" (PID 266) exited with exit code 1
+2026-12-24 01:48:53.953 UTC [261] LOG:  shutting down
+2026-12-24 01:48:53.953 UTC [261] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:48:53.953 UTC [261] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=4, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A1C770, redo lsn=0/1A1C770
+2026-12-24 01:48:53.956 UTC [260] LOG:  database system is shut down
+2026-12-24 01:49:50.823 UTC [24] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:49:50.824 UTC [24] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:49:50.827 UTC [27] LOG:  database system was shut down at 2026-12-24 01:49:50 UTC
+2026-12-24 01:49:50.832 UTC [24] LOG:  database system is ready to accept connections
+2026-12-24 01:50:35.624 UTC [24] LOG:  received fast shutdown request
+2026-12-24 01:50:35.624 UTC [24] LOG:  aborting any active transactions
+2026-12-24 01:50:35.625 UTC [215] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.625 UTC [196] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.625 UTC [195] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.625 UTC [136] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.625 UTC [193] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.626 UTC [132] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.627 UTC [198] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.627 UTC [131] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.627 UTC [194] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.625 UTC [197] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.627 UTC [192] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.629 UTC [135] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.630 UTC [24] LOG:  background worker "logical replication launcher" (PID 30) exited with exit code 1
+2026-12-24 01:50:35.630 UTC [214] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.632 UTC [129] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.633 UTC [134] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.628 UTC [191] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.633 UTC [130] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.633 UTC [133] FATAL:  terminating connection due to administrator command
+2026-12-24 01:50:35.647 UTC [25] LOG:  shutting down
+2026-12-24 01:50:35.647 UTC [25] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:50:35.661 UTC [25] LOG:  checkpoint complete: wrote 1118 buffers (6.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.001 s, total=0.014 s; sync files=377, longest=0.001 s, average=0.000 s; distance=5649 kB, estimate=5649 kB; lsn=0/1A1ACB0, redo lsn=0/1A1ACB0
+2026-12-24 01:50:35.677 UTC [24] LOG:  database system is shut down
+2026-12-24 01:50:37.582 UTC [232] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:50:37.583 UTC [232] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:50:37.591 UTC [235] LOG:  database system was shut down at 2026-12-24 01:50:35 UTC
+2026-12-24 01:50:37.603 UTC [232] LOG:  database system is ready to accept connections
+2026-12-24 01:50:46.771 UTC [232] LOG:  received fast shutdown request
+2026-12-24 01:50:46.771 UTC [232] LOG:  aborting any active transactions
+2026-12-24 01:50:46.772 UTC [232] LOG:  background worker "logical replication launcher" (PID 238) exited with exit code 1
+2026-12-24 01:50:46.773 UTC [233] LOG:  shutting down
+2026-12-24 01:50:46.773 UTC [233] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:50:46.775 UTC [233] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=4, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A1AD28, redo lsn=0/1A1AD28
+2026-12-24 01:50:46.777 UTC [232] LOG:  database system is shut down

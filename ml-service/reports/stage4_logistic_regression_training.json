@@ -1,0 +1,431 @@
+{
+  "family": "logistic_regression",
+  "model_version": "stage4-uncalibrated-v1.0.0",
+  "dataset_version": "synthetic-v1.0.0",
+  "preprocessing_version": "preprocess-v1.0.0",
+  "dependencies": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  },
+  "train_rows": 35036,
+  "train_customers": 4198,
+  "train_positive_rate": 0.2551090307112684,
+  "fit_partition": "train",
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "cv_assignment_sha256": "cca750e89fc97f52c96129282e65a6790da2845582d6c1b6ff39b4242904ddec",
+  "selection_metric": "pooled training out-of-fold log loss (lower is better)",
+  "candidate_count": 4,
+  "candidates": [
+    {
+      "params": {
+        "C": 0.01
+      },
+      "oof_metrics": {
+        "n": 35036,
+        "positive_count": 8938,
+        "positive_rate": 0.2551090307112684,
+        "accuracy": 0.7463751569813906,
+        "balanced_accuracy": 0.5136861626318179,
+        "precision": 0.5407523510971787,
+        "recall": 0.038599239203401206,
+        "f1": 0.07205513784461152,
+        "roc_auc": 0.655135283585472,
+        "average_precision": 0.38216964195539815,
+        "pr_auc_trapezoidal": 0.3820501641118228,
+        "log_loss": 0.5386831017157359,
+        "brier_score": 0.17919829907471402,
+        "mean_predicted_probability": 0.25494244550430367,
+        "min_probability": 0.038838561779787034,
+        "max_probability": 0.6761757820510192,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            25805,
+            293
+          ],
+          [
+            8593,
+            345
+          ]
+        ]
+      },
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "rows": 8751,
+          "log_loss": 0.5347600048928108,
+          "brier_score": 0.17766187652986928,
+          "roc_auc": 0.6646563450316995,
+          "average_precision": 0.3959121744921153
+        },
+        {
+          "fold": 1,
+          "rows": 8766,
+          "log_loss": 0.538616099748676,
+          "brier_score": 0.1790640045634414,
+          "roc_auc": 0.6552663187718657,
+          "average_precision": 0.38744871332460284
+        },
+        {
+          "fold": 2,
+          "rows": 8760,
+          "log_loss": 0.5387387178329094,
+          "brier_score": 0.17933815938462053,
+          "roc_auc": 0.6575818444954586,
+          "average_precision": 0.37803469484210395
+        },
+        {
+          "fold": 3,
+          "rows": 8759,
+          "log_loss": 0.5426140484395879,
+          "brier_score": 0.18072784389272648,
+          "roc_auc": 0.6432912464647594,
+          "average_precision": 0.3699063904787838
+        }
+      ],
+      "mean_fold_log_loss": 0.538682217728496,
+      "std_fold_log_loss": 0.0027771662768977926,
+      "elapsed_seconds": 1.205
+    },
+    {
+      "params": {
+        "C": 0.1
+      },
+      "oof_metrics": {
+        "n": 35036,
+        "positive_count": 8938,
+        "positive_rate": 0.2551090307112684,
+        "accuracy": 0.7472599611827834,
+        "balanced_accuracy": 0.5213055105769377,
+        "precision": 0.5419615773508595,
+        "recall": 0.05996867308122623,
+        "f1": 0.10798831469729021,
+        "roc_auc": 0.6558827330710598,
+        "average_precision": 0.38463980473711257,
+        "pr_auc_trapezoidal": 0.3845253397432995,
+        "log_loss": 0.5382926106684975,
+        "brier_score": 0.17907000526016503,
+        "mean_predicted_probability": 0.2549857199724272,
+        "min_probability": 0.03650247753046881,
+        "max_probability": 0.7414262368480024,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            25645,
+            453
+          ],
+          [
+            8402,
+            536
+          ]
+        ]
+      },
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "rows": 8751,
+          "log_loss": 0.5338496131901604,
+          "brier_score": 0.17729172830162454,
+          "roc_auc": 0.665452061550439,
+          "average_precision": 0.3998408736850116
+        },
+        {
+          "fold": 1,
+          "rows": 8766,
+          "log_loss": 0.5387495918283567,
+          "brier_score": 0.17919788804220596,
+          "roc_auc": 0.6550083315229265,
+          "average_precision": 0.38567657341098605
+        },
+        {
+          "fold": 2,
+          "rows": 8760,
+          "log_loss": 0.5382563155904926,
+          "brier_score": 0.17918265761856889,
+          "roc_auc": 0.6589022066864167,
+          "average_precision": 0.3817028163589153
+        },
+        {
+          "fold": 3,
+          "rows": 8759,
+          "log_loss": 0.5423105030042581,
+          "brier_score": 0.18060600783319833,
+          "roc_auc": 0.6445899889367398,
+          "average_precision": 0.37365783231507943
+        }
+      ],
+      "mean_fold_log_loss": 0.5382915059033169,
+      "std_fold_log_loss": 0.0030039070244184643,
+      "elapsed_seconds": 1.118
+    },
+    {
+      "params": {
+        "C": 1.0
+      },
+      "oof_metrics": {
+        "n": 35036,
+        "positive_count": 8938,
+        "positive_rate": 0.2551090307112684,
+        "accuracy": 0.7471172508277201,
+        "balanced_accuracy": 0.5219085828291219,
+        "precision": 0.5377906976744186,
+        "recall": 0.06209442828373238,
+        "f1": 0.11133400200601805,
+        "roc_auc": 0.6558853781436002,
+        "average_precision": 0.38475355525663535,
+        "pr_auc_trapezoidal": 0.3846382531501773,
+        "log_loss": 0.5383041946304211,
+        "brier_score": 0.17907987744646522,
+        "mean_predicted_probability": 0.254931256521315,
+        "min_probability": 0.03628340351874321,
+        "max_probability": 0.7496003487638749,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            25621,
+            477
+          ],
+          [
+            8383,
+            555
+          ]
+        ]
+      },
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "rows": 8751,
+          "log_loss": 0.5337586054694823,
+          "brier_score": 0.1772550607986078,
+          "roc_auc": 0.6654576971312419,
+          "average_precision": 0.4002177441148149
+        },
+        {
+          "fold": 1,
+          "rows": 8766,
+          "log_loss": 0.5388438086968416,
+          "brier_score": 0.17924986765222106,
+          "roc_auc": 0.6548464048128041,
+          "average_precision": 0.3852672110801921
+        },
+        {
+          "fold": 2,
+          "rows": 8760,
+          "log_loss": 0.5382527565438794,
+          "brier_score": 0.1791886055356343,
+          "roc_auc": 0.6590071583771054,
+          "average_precision": 0.38201080499637935
+        },
+        {
+          "fold": 3,
+          "rows": 8759,
+          "log_loss": 0.5423570307394788,
+          "brier_score": 0.1806241608441846,
+          "roc_auc": 0.644631711193052,
+          "average_precision": 0.3739120942836486
+        }
+      ],
+      "mean_fold_log_loss": 0.5383030503624205,
+      "std_fold_log_loss": 0.0030570281862846603,
+      "elapsed_seconds": 1.108
+    },
+    {
+      "params": {
+        "C": 10.0
+      },
+      "oof_metrics": {
+        "n": 35036,
+        "positive_count": 8938,
+        "positive_rate": 0.2551090307112684,
+        "accuracy": 0.7470030825436693,
+        "balanced_accuracy": 0.5218687309744476,
+        "precision": 0.535645472061657,
+        "recall": 0.06220631013649586,
+        "f1": 0.11146752205292702,
+        "roc_auc": 0.655880478114567,
+        "average_precision": 0.3847405299521228,
+        "pr_auc_trapezoidal": 0.3846252927901225,
+        "log_loss": 0.5383110068122452,
+        "brier_score": 0.17908302203667378,
+        "mean_predicted_probability": 0.2549209553720043,
+        "min_probability": 0.03613555737203195,
+        "max_probability": 0.750607860841305,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            25616,
+            482
+          ],
+          [
+            8382,
+            556
+          ]
+        ]
+      },
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "rows": 8751,
+          "log_loss": 0.5337548458976954,
+          "brier_score": 0.17725348226786206,
+          "roc_auc": 0.6654516491908681,
+          "average_precision": 0.4002836527150819
+        },
+        {
+          "fold": 1,
+          "rows": 8766,
+          "log_loss": 0.5388542227676109,
+          "brier_score": 0.17925580471570735,
+          "roc_auc": 0.6548461994089435,
+          "average_precision": 0.3852081929321458
+        },
+        {
+          "fold": 2,
+          "rows": 8760,
+          "log_loss": 0.5382615756733713,
+          "brier_score": 0.17919281075354346,
+          "roc_auc": 0.6589998919635112,
+          "average_precision": 0.38202152038083503
+        },
+        {
+          "fold": 3,
+          "rows": 8759,
+          "log_loss": 0.5423687930749492,
+          "brier_score": 0.18062816878775104,
+          "roc_auc": 0.6446267017774093,
+          "average_precision": 0.373935925925489
+        }
+      ],
+      "mean_fold_log_loss": 0.5383098593534067,
+      "std_fold_log_loss": 0.0030627501276658162,
+      "elapsed_seconds": 1.166
+    }
+  ],
+  "selected_candidate_index": 1,
+  "selected_params": {
+    "C": 0.1
+  },
+  "selected_oof_metrics": {
+    "n": 35036,
+    "positive_count": 8938,
+    "positive_rate": 0.2551090307112684,
+    "accuracy": 0.7472599611827834,
+    "balanced_accuracy": 0.5213055105769377,
+    "precision": 0.5419615773508595,
+    "recall": 0.05996867308122623,
+    "f1": 0.10798831469729021,
+    "roc_auc": 0.6558827330710598,
+    "average_precision": 0.38463980473711257,
+    "pr_auc_trapezoidal": 0.3845253397432995,
+    "log_loss": 0.5382926106684975,
+    "brier_score": 0.17907000526016503,
+    "mean_predicted_probability": 0.2549857199724272,
+    "min_probability": 0.03650247753046881,
+    "max_probability": 0.7414262368480024,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        25645,
+        453
+      ],
+      [
+        8402,
+        536
+      ]
+    ]
+  },
+  "artifact": "logistic_regression_v1.joblib",
+  "artifact_sha256": "79fe3236351d9655f0897788f283c5209e6bbcf2857bb45640e3de94d9e289ad",
+  "native_estimator": null,
+  "oof_file": "stage4_oof_logistic_regression.csv",
+  "oof_sha256": "b3282c0de70734e07291f428cbd2827e611d9e2a92a68edad94c2004ce8f8181",
+  "transformed_feature_names": [
+    "amount_log__amount_paise",
+    "basic__attempt_count",
+    "basic__diagnosis_confidence",
+    "overdue__days_overdue",
+    "frustration__frustration_score",
+    "history_count__previous_recovery_attempts",
+    "missing__missingindicator_days_overdue",
+    "missing__missingindicator_frustration_score",
+    "missing__missingindicator_previous_recovery_attempts",
+    "cycle__hour_sin",
+    "cycle__hour_cos",
+    "category__status_failed",
+    "category__status_abandoned",
+    "category__status_overdue",
+    "category__failure_code_card_declined",
+    "category__failure_code_insufficient_funds",
+    "category__failure_code_checkout_abandoned",
+    "category__failure_code_mandate_failed",
+    "category__failure_code_invoice_overdue",
+    "category__failure_code_fraud_suspected",
+    "category__failure_code_network_error",
+    "category__root_cause_card_decline",
+    "category__root_cause_insufficient_funds",
+    "category__root_cause_checkout_drop",
+    "category__root_cause_mandate_failure",
+    "category__root_cause_receivable_overdue",
+    "category__root_cause_unrecoverable_fraud",
+    "category__root_cause_transient_error",
+    "category__payment_method_card",
+    "category__payment_method_upi",
+    "category__payment_method_netbanking",
+    "category__payment_method_wallet",
+    "category__payment_method_emandate",
+    "category__checkout_stage_otp",
+    "category__checkout_stage_payment_selection",
+    "category__checkout_stage_review",
+    "category__checkout_stage_completed_form",
+    "category__checkout_stage_n/a",
+    "category__is_subscription_false",
+    "category__is_subscription_true",
+    "category__customer_payment_history_high_success",
+    "category__customer_payment_history_low_success",
+    "category__customer_payment_history_new_customer",
+    "category__customer_payment_history___MISSING__",
+    "category__recovery_action_retry_payment",
+    "category__recovery_action_send_nudge",
+    "category__recovery_action_nudge_with_discount",
+    "category__recovery_action_reschedule_mandate",
+    "category__day_of_week_utc_Monday",
+    "category__day_of_week_utc_Tuesday",
+    "category__day_of_week_utc_Wednesday",
+    "category__day_of_week_utc_Thursday",
+    "category__day_of_week_utc_Friday",
+    "category__day_of_week_utc_Saturday",
+    "category__day_of_week_utc_Sunday"
+  ],
+  "raw_features": [
+    "amount_paise",
+    "attempt_count",
+    "days_overdue",
+    "diagnosis_confidence",
+    "frustration_score",
+    "previous_recovery_attempts",
+    "hour_of_day_utc",
+    "status",
+    "failure_code",
+    "root_cause",
+    "payment_method",
+    "checkout_stage",
+    "is_subscription",
+    "customer_payment_history",
+    "recovery_action",
+    "day_of_week_utc"
+  ],
+  "classifier_classes": [
+    0,
+    1
+  ],
+  "final_training_seconds": 0.295,
+  "roundtrip_probe_rows": 100,
+  "roundtrip_identical": true,
+  "test_used": false,
+  "robustness_used": false,
+  "calibration_status": "uncalibrated; training OOF predictions available for Stage 5",
+  "notes": "No class balancing or outer-fold early stopping. Selected hyperparameters and OOF estimates use the same train CV, so held-out validation is required. Synthetic data only."
+}

@@ -62,13 +62,32 @@ export interface ClassificationResult {
   source?: "gemini" | "deterministic_fallback";
 }
 
+export type RecoveryAction = Extract<ActionType, "retry_payment" | "send_nudge" | "nudge_with_discount" | "reschedule_mandate">;
+
+export interface ProbabilityEvidence {
+  source: "ml_synthetic" | "legacy_offline";
+  model_version: string;
+  artifact_sha256?: string;
+  predicted_at: string;
+  // Exact feature-only local request (new records); historical records lack it.
+  inference_request?: unknown;
+  candidates: {
+    action: RecoveryAction;
+    probability: number;
+    expected_recovery_value: number;
+    intervention_cost: number;
+    expected_net_value: number;
+  }[];
+}
+
 export interface StrategyDecision {
   transaction_id: string;
   action: ActionType;
   reasoning: string;
   retry_number?: number;
   // Economic decision layer (amounts in paise).
-  recovery_probability?: number; // P(this action recovers the money)
+  recovery_probability?: number; // P(selected automated action recovers the money)
+  probability_evidence?: ProbabilityEvidence;
   expected_recovery_value?: number; // amount * recovery_probability
   intervention_cost?: number; // estimated cost of taking this action
   expected_net_value?: number; // expected_recovery_value - intervention_cost
@@ -93,7 +112,12 @@ export interface AuditLogEntry {
   // AI's certainty in the root-cause diagnosis (0-1). NOT a recovery-odds figure.
   diagnosis_confidence: number;
   // Estimated likelihood that the chosen action recovers the money (0-1).
-  recovery_probability: number;
+  recovery_probability: number | null;
+  probability_evidence?: ProbabilityEvidence;
+  probability_source?: "ml_synthetic" | "legacy_offline" | "legacy_unknown";
+  model_version?: string;
+  prediction_at?: string;
+  execution_mode?: "simulation";
   classifier_reasoning: string;
   action_taken: ActionType;
   strategy_reasoning: string;

@@ -14,7 +14,12 @@ export interface AuditLogRow {
   transactionId: string;
   rootCause: string;
   diagnosisConfidence: number;
-  recoveryProbability: number;
+  recoveryProbability: number | null;
+  probabilitySource?: string | null;
+  modelVersion?: string | null;
+  predictionAt?: string | null;
+  explanationAvailable?: boolean;
+  executionMode?: string | null;
   classifierReasoning: string;
   actionTaken: string;
   strategyReasoning: string;
@@ -50,6 +55,9 @@ export interface ReportData {
   total_amount_confirmed_recovered: number;
   total_verified_revenue_recovered: number;
   total_simulated_recovery: number;
+  simulated_recovered_count: number;
+  simulated_recovery_rate: number;
+  scope: "synthetic_simulation";
   total_expected_recovery_potential: number;
   confirmed_recovery_rate: number;
   total_amount_predicted_recovered: number;

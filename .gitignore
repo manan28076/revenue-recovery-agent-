@@ -10,3 +10,13 @@ prisma/generated/
 
 *.log
 .DS_Store
+
+# Local Python/browser/build state and credentials
+.venv/
+__pycache__/
+.pytest_cache/
+.env.*
+!.env.example
+*.tsbuildinfo
+# Keep measured verification evidence in version control.
+!ml-service/reports/**/*.log

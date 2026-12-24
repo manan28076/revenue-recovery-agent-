@@ -1,0 +1,26 @@
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "recovery_stage5_test", schema "public" at "127.0.0.1:55432"
+
+5 migrations found in prisma/migrations
+
+Applying migration `202612230001_phase1_baseline`
+Applying migration `202612230002_phase2_persistence`
+Applying migration `202612240001_phase2_idempotency_budget`
+Applying migration `202612240002_phase2_reliability`
+Applying migration `202612240003_phase2_observability`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202612230001_phase1_baseline/
+    └─ migration.sql
+  └─ 202612230002_phase2_persistence/
+    └─ migration.sql
+  └─ 202612240001_phase2_idempotency_budget/
+    └─ migration.sql
+  └─ 202612240002_phase2_reliability/
+    └─ migration.sql
+  └─ 202612240003_phase2_observability/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

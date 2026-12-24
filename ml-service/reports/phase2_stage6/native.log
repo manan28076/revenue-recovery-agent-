@@ -1,0 +1,70 @@
+waiting for server to start.... done
+server started
+PASS: startup rejects weak_operator
+PASS: startup rejects duplicate_roles
+PASS: startup rejects remote_ml
+PASS: startup rejects remote_db
+PASS: startup rejects legacy_fixture
+PASS: startup rejects external_credential
+PASS: anonymous denied /api/session (HTTP 401, expected 401)
+PASS: anonymous denied /api/report (HTTP 401, expected 401)
+PASS: anonymous denied /api/audit-log (HTTP 401, expected 401)
+PASS: anonymous denied /api/operations (HTTP 401, expected 401)
+PASS: anonymous denied /api/eval-metrics (HTTP 401, expected 401)
+PASS: anonymous denied /api/baseline-report (HTTP 401, expected 401)
+PASS: anonymous denied /api/simulation-jobs/failed (HTTP 401, expected 401)
+PASS: anonymous denied /api/override-history/sim_00000000-0000-4000-8000-000000000000 (HTTP 401, expected 401)
+PASS: viewer session (HTTP 200, expected 200)
+PASS: viewer role
+PASS: operator session (HTTP 200, expected 200)
+PASS: operator role
+PASS: security headers
+PASS: viewer report (HTTP 200, expected 200)
+PASS: viewer operations (HTTP 200, expected 200)
+PASS: viewer cannot admit (HTTP 403, expected 403)
+PASS: invalid bearer (HTTP 401, expected 401)
+PASS: untrusted origin blocked (HTTP 403, expected 403)
+PASS: allowed localhost preflight (HTTP 204, expected 204)
+PASS: exact CORS allow origin
+PASS: wrong media type (HTTP 415, expected 415)
+PASS: malformed JSON (HTTP 400, expected 400)
+PASS: oversized JSON (HTTP 413, expected 413)
+PASS: invalid idempotency key (HTTP 400, expected 400)
+PASS: real input rejected (HTTP 422, expected 422)
+PASS: real webhook disabled (HTTP 410, expected 410)
+PASS: external Q&A disabled (HTTP 410, expected 410)
+PASS: external payment links disabled (HTTP 409, expected 409)
+PASS: unknown endpoint (HTTP 404, expected 404)
+PASS: operator admission (HTTP 202, expected 202)
+PASS: idempotent duplicate same ID
+PASS: changed request conflicts (HTTP 409, expected 409)
+PASS: separate native worker completed synthetic workflow
+PASS: viewer cannot change outcome (HTTP 403, expected 403)
+PASS: outcome unknown field rejected (HTTP 400, expected 400)
+PASS: non-synthetic outcome ID rejected (HTTP 400, expected 400)
+PASS: paid alias conflicting type rejected (HTTP 400, expected 400)
+PASS: viewer cannot override (HTTP 403, expected 403)
+PASS: unknown override field rejected (HTTP 400, expected 400)
+PASS: real ID override rejected (HTTP 400, expected 400)
+PASS: operator synthetic override (HTTP 200, expected 200)
+PASS: viewer sees override audit (HTTP 200, expected 200)
+PASS: one audited operator override
+PASS: read-only synthetic report (HTTP 200, expected 200)
+PASS: exactly one synthetic audit and zero real objects
+PASS: built local dashboard served (HTTP 200, expected 200)
+PASS: dashboard strict local CSP
+PASS: environment file unavailable (HTTP 404, expected 404)
+PASS: built dashboard contains no configured or legacy token
+PASS: unauth attempt 1 (HTTP 401, expected 401)
+PASS: unauth attempt 2 (HTTP 401, expected 401)
+PASS: real HTTP rate limit (HTTP 429, expected 429)
+PASS: Retry-After supplied
+PASS: operator unaffected by anonymous limit (HTTP 200, expected 200)
+PASS: rate limit resets (HTTP 401, expected 401)
+PASS: bounded operator mutation 1 (HTTP 409, expected 409)
+PASS: bounded operator mutation 2 (HTTP 409, expected 409)
+PASS: operator mutation rate limited (HTTP 429, expected 429)
+PASS: viewer reads unaffected by mutation limit (HTTP 200, expected 200)
+Stage 6: 65 acceptance checks passed
+waiting for server to shut down.... done
+server stopped

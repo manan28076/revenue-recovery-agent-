@@ -5,7 +5,7 @@ import { computeVerifiedAggregates, templatedFallback } from "./qaAggregates";
 import { recordCacheHit, recordCacheMiss } from "./cacheStats";
 
 const MODEL_NAME = "gemini-2.5-flash";
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const getAI = () => new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
 const FILTER_EXTRACTION_PROMPT = `Extract a filter from this question about a payment recovery audit log.
 Respond ONLY with JSON, no markdown fences, no preamble. Only use these exact values:
@@ -62,7 +62,7 @@ function cosineSimilarity(vecA: number[], vecB: number[]): number {
 
 async function getEmbedding(text: string): Promise<number[]> {
   try {
-    const response = await ai.models.embedContent({
+    const response = await getAI().models.embedContent({
       model: "embedding-001",
       contents: text,
     });
@@ -95,7 +95,7 @@ export async function askQuestion(question: string): Promise<QaResult> {
   let extractionSucceeded = false;
 
   try {
-    const result = await ai.models.generateContent({
+    const result = await getAI().models.generateContent({
       model: MODEL_NAME,
       contents: `${FILTER_EXTRACTION_PROMPT}${question}`,
     });
@@ -131,7 +131,7 @@ export async function askQuestion(question: string): Promise<QaResult> {
   }));
 
   try {
-    const phraseResult = await ai.models.generateContent({
+    const phraseResult = await getAI().models.generateContent({
       model: MODEL_NAME,
       contents: `You're answering a merchant's question about their payment recovery audit log.
 Question: ${question}

@@ -1,0 +1,58 @@
+Actual database [
+  {
+    version: 'PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit'
+  }
+]
+PASS broker completely unavailable: 12 concurrent HTTP posts accepted durably as one workflow; zero attempts consumed.
+141:C 24 Dec 2026 01:37:46.728 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+141:C 24 Dec 2026 01:37:46.728 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+141:C 24 Dec 2026 01:37:46.728 * Redis version=7.2.11, bits=64, commit=00000000, modified=0, pid=141, just started
+141:C 24 Dec 2026 01:37:46.728 * Configuration loaded
+141:M 24 Dec 2026 01:37:46.729 * monotonic clock: POSIX clock_gettime
+141:M 24 Dec 2026 01:37:46.729 * Running mode=standalone, port=48471.
+141:M 24 Dec 2026 01:37:46.730 * Server initialized
+141:M 24 Dec 2026 01:37:46.730 * Ready to accept connections tcp
+Reliable synthetic worker ready, concurrency 2
+Reliable synthetic worker ready, concurrency 2
+PASS broker restored: automatic reconciliation completed same request on real ML, no manual resubmit. Workers [ 145, 146 ]
+141:signal-handler (1798076268) Received SIGTERM scheduling shutdown...
+141:M 24 Dec 2026 01:37:48.057 * User requested shutdown...
+141:M 24 Dec 2026 01:37:48.057 # Redis is now ready to exit, bye bye...
+196:C 24 Dec 2026 01:37:48.091 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+196:C 24 Dec 2026 01:37:48.092 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+196:C 24 Dec 2026 01:37:48.092 * Redis version=7.2.11, bits=64, commit=00000000, modified=0, pid=196, just started
+196:C 24 Dec 2026 01:37:48.092 * Configuration loaded
+196:M 24 Dec 2026 01:37:48.092 * monotonic clock: POSIX clock_gettime
+196:M 24 Dec 2026 01:37:48.093 * Running mode=standalone, port=48471.
+196:M 24 Dec 2026 01:37:48.094 * Server initialized
+196:M 24 Dec 2026 01:37:48.094 * Ready to accept connections tcp
+PASS existing worker processes reconnected after broker restart; durable new admission completed.
+PASS real ML request exceeded deadline; bounded retry succeeded after service recovered.
+PASS real HTTP 503 then healthy ML: retry succeeded after 382 ms (base 300 ms).
+PASS sustained ML HTTP 503 exhausted exactly four attempts; circuit blocked at least one; ML calls 3 ; durable dead letter, no audit/spend.
+PASS 10 concurrent half-open probes granted exactly one permit; success closed shared breaker; subsequent real ML job succeeded.
+PASS permanent ML 422 failed once without retry or reservation.
+PASS hard-rule fraud escalation bypassed unavailable ML.
+PASS injected reservation-write failure rolled back event and ledger; retry committed exactly one reservation.
+196:signal-handler (1798076277) Received SIGTERM scheduling shutdown...
+196:M 24 Dec 2026 01:37:57.533 * User requested shutdown...
+196:M 24 Dec 2026 01:37:57.533 # Redis is now ready to exit, bye bye...
+201:C 24 Dec 2026 01:37:57.581 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+201:C 24 Dec 2026 01:37:57.581 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+201:C 24 Dec 2026 01:37:57.581 * Redis version=7.2.11, bits=64, commit=00000000, modified=0, pid=201, just started
+201:C 24 Dec 2026 01:37:57.581 * Configuration loaded
+201:M 24 Dec 2026 01:37:57.582 * monotonic clock: POSIX clock_gettime
+201:M 24 Dec 2026 01:37:57.582 * Running mode=standalone, port=48471.
+201:M 24 Dec 2026 01:37:57.583 * Server initialized
+201:M 24 Dec 2026 01:37:57.583 * Ready to accept connections tcp
+Reliable synthetic worker ready, concurrency 2
+Reliable synthetic worker ready, concurrency 2
+PASS SIGKILL of workers and full Redis loss during processing: lease expired, durable retry completed exactly once.
+Reliable synthetic worker ready, concurrency 2
+Reliable synthetic worker ready, concurrency 2
+PASS stale worker cannot commit after lease expiry; replacement attempt commits.
+FINAL COUNTS {"workflows":11,"completed":9,"failed":2,"attempts":19,"reservations":8,"spentPaise":6400}
+ACTUAL STAGE 4 FAULT INJECTION ACCEPTANCE PASSED
+201:signal-handler (1798076287) Received SIGTERM scheduling shutdown...
+201:M 24 Dec 2026 01:38:07.691 * User requested shutdown...
+201:M 24 Dec 2026 01:38:07.691 # Redis is now ready to exit, bye bye...

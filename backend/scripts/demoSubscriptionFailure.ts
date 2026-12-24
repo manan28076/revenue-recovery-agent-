@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { prisma } from "../db/prismaClient";
-import { classifyEvent } from "../agents/classifierAgent";
+import { auditCreateFields } from "../db/auditSnapshot";
+import { classifySimulationEvent } from "../agents/classifierAgent";
 import { decideBatch } from "../agents/strategyAgent";
 import { executeBatch } from "../agents/executionAgent";
 
@@ -39,8 +40,8 @@ async function main() {
     is_real_razorpay_object: false,
   };
 
-  console.log("[2] Classifying root cause via Gemini...");
-  const classification = await classifyEvent(paymentEvent);
+  console.log("[2] Classifying root cause via offline rules...");
+  const classification = classifySimulationEvent(paymentEvent);
   console.log(`    -> Root Cause: ${classification.root_cause} (Confidence: ${classification.diagnosis_confidence})`);
   console.log(`    -> Reasoning: ${classification.reasoning}`);
 
@@ -52,27 +53,7 @@ async function main() {
   console.log("[4] Executing action...");
   const [auditEntry] = await executeBatch([paymentEvent], [classification], [decision]);
 
-  await prisma.auditLogEntry.create({
-    data: {
-      transactionId: auditEntry.transaction_id,
-      rootCause: auditEntry.root_cause,
-      diagnosisConfidence: auditEntry.diagnosis_confidence,
-      recoveryProbability: auditEntry.recovery_probability,
-      classifierReasoning: auditEntry.classifier_reasoning,
-      actionTaken: auditEntry.action_taken,
-      strategyReasoning: auditEntry.strategy_reasoning,
-      outcome: auditEntry.outcome,
-      amountRecovered: auditEntry.amount_recovered,
-      predictedRecoveryAmount: auditEntry.predicted_recovery_amount ?? 0,
-      recoverySource: auditEntry.recovery_source ?? null,
-      expectedRecoveryValue: auditEntry.expected_recovery_value ?? null,
-      interventionCost: auditEntry.intervention_cost ?? null,
-      expectedNetValue: auditEntry.expected_net_value ?? null,
-      recoveryLinkId: auditEntry.recovery_link_id ?? null,
-      recoveryLinkUrl: auditEntry.recovery_link_url ?? null,
-      aiSource: auditEntry.ai_source ?? null,
-    },
-  });
+  await prisma.auditLogEntry.create({data:auditCreateFields(auditEntry)});
 
   console.log(`\n✅ Subscription failure simulation complete.`);
   console.log(`Audit log written for ${txnId}. You can view it in the dashboard.`);

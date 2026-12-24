@@ -1,28 +1,8 @@
 import type { ReportData } from "../types";
-
-function formatInr(paise: number): string {
-  return `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
-}
-
-export function ActionBreakdown({ report }: { report: ReportData }) {
-  const breakdown = report.action_recovered_breakdown || {};
-  const entries = Object.entries(breakdown).sort((a, b) => b[1] - a[1]);
-
-  return (
-    <div className="panel action-breakdown">
-      <h2>Revenue Recovered by Action</h2>
-      <div className="action-breakdown-list" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "1rem" }}>
-        {entries.length === 0 ? (
-          <p className="dim">No recoveries yet.</p>
-        ) : (
-          entries.map(([action, amount]) => (
-            <div key={action} className="action-row" style={{ display: "flex", justifyContent: "space-between", padding: "0.5rem", background: "rgba(255,255,255,0.05)", borderRadius: "4px" }}>
-              <span className="action-name badge">{action}</span>
-              <span className="action-amount font-mono font-bold" style={{ color: "var(--success)" }}>{formatInr(amount)}</span>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
+import {humanizeAction} from "../labels";
+import {formatInr} from "./SummaryCards";
+export function ActionBreakdown({report}:{report:ReportData}){
+ const entries=Object.entries(report.action_recovered_breakdown||{}).sort((a,b)=>b[1]-a[1]);
+ const total=entries.reduce((s,[,value])=>s+value,0);
+ return <section className="panel action-breakdown"><div className="section-heading"><div><h2>Simulated recovery by action</h2><p>Recorded synthetic outcomes, not estimates or real funds.</p></div></div><div className="recovery-breakdown">{entries.length?entries.map(([action,amount])=><div key={action} className="bar-row"><div><span>{humanizeAction(action)}</span><strong>{formatInr(amount)}</strong></div><div className="bar-track"><span style={{width:total>0?amount/total*100+"%":"0%"}}/></div></div>):<p className="dim">No simulated recovered outcomes yet.</p>}</div></section>;
 }

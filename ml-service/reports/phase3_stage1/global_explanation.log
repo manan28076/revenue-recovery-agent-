@@ -1,0 +1,2 @@
+Explained 1024 rows; 16 grouped features; maximum additive error 1.7481871e-06
+Top five: [('recovery_action', 0.29929), ('frustration_score', 0.22086), ('attempt_count', 0.16879), ('failure_code', 0.14644), ('customer_payment_history', 0.14145)]

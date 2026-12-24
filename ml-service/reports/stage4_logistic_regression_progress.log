@@ -1,0 +1,7 @@
+logistic_regression: 35,036 training rows, 4,198 customers; 4 grouped folds
+Candidate 1/4 {'C': 0.01}: OOF log loss=0.538683, Brier=0.179198, elapsed=1.20s
+Candidate 2/4 {'C': 0.1}: OOF log loss=0.538293, Brier=0.179070, elapsed=1.12s
+Candidate 3/4 {'C': 1.0}: OOF log loss=0.538304, Brier=0.179080, elapsed=1.11s
+Candidate 4/4 {'C': 10.0}: OOF log loss=0.538311, Brier=0.179083, elapsed=1.17s
+Selected candidate 2 by minimum pooled training OOF log loss; fitting on all training rows
+Saved logistic_regression_v1.joblib; final full-train fit 0.295s; 100-probe serialization verification passed

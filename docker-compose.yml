@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: recovery_dev_pw
       POSTGRES_DB: revenue_recovery
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -17,5 +17,20 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7.2.11-alpine
+    command: ["redis-server","--appendonly","yes","--appendfsync","everysec","--maxmemory-policy","noeviction"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
 volumes:
   pgdata:
+  redisdata:

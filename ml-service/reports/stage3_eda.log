@@ -1,0 +1,2 @@
+Training-only EDA: 35,036 rows, synthetic recovery rate 25.51%
+Figures: ['stage3_01_amount_target.png', 'stage3_02_action_failure.png', 'stage3_03_quality_retry.png', 'stage3_04_numeric_correlation.png']

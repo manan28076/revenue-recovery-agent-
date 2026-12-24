@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dashboard@0.0.0 test
+> vitest run --run
+
+
+ RUN  v4.1.11 /workspace/scratch/3d65c6065933/review/revenue-recovery-agent--main/dashboard
+
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  01:37:42
+   Duration  4.73s (transform 596ms, setup 0ms, import 1.65s, tests 1.67s, environment 6.10s)
+

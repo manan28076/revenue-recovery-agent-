@@ -14,11 +14,13 @@ jobs:
     - name: Use Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20.x'
+        node-version: '22.x'
         cache: 'npm'
     - run: npm ci
     - run: npm test
       env:
         GEMINI_API_KEY: "dummy_key_for_tests"
+    - run: npx tsc --noEmit
     - run: cd dashboard && npm ci
     - run: cd dashboard && npm test
+    - run: cd dashboard && npm run build

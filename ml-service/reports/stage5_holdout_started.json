@@ -1,0 +1,5 @@
+{
+  "selection_lock_sha256": "44bdc990e6d70a883139b23b69c6657249b4becef2591d96d5e816c9ad2782d9",
+  "selected_candidate": "xgboost__platt",
+  "purpose": "Post-lock evaluation only. If interrupted, resume the same frozen model."
+}

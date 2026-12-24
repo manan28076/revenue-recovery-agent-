@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/yn/-/yn-3.1.1.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/agent/.npm/_logs/2026-12-24T02_11_26_646Z-debug-0.log
+offline_exit=1

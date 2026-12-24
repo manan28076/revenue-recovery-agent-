@@ -1,0 +1,16 @@
+# Local, isolated simulation queue acceptance. No merchant/real payment service.
+services:
+  redis:
+    image: redis:7.2.11-alpine
+    command: ["redis-server","--appendonly","yes","--appendfsync","everysec","--maxmemory-policy","noeviction"]
+    ports:
+      - "127.0.0.1:56379:6379"
+    volumes:
+      - queue-test-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+volumes:
+  queue-test-data:

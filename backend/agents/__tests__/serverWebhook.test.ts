@@ -2,15 +2,15 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "crypto";
 
-// This is a minimal mock test to prove we handle Razorpay webhook signatures correctly.
-// A real test would spin up an express server, but for hackathon proof of concept, we just test the crypto.
+// Historical isolated cryptographic examples, NOT HTTP route tests. Stage 6 native
+// acceptance confirms the retired webhook always returns 410, even with a signature.
 
 function generateSignature(payload: string, secret: string) {
   return crypto.createHmac("sha256", secret).update(payload).digest("hex");
 }
 
-describe("Webhook Robustness", () => {
-  test("accepts valid razorpay signature", () => {
+describe("Historical webhook crypto examples", () => {
+  test("matches a valid fixture HMAC", () => {
     const payload = JSON.stringify({ event: "payment_link.paid" });
     const secret = "test_secret";
     const signature = generateSignature(payload, secret);
@@ -19,7 +19,7 @@ describe("Webhook Robustness", () => {
     assert.ok(isValid);
   });
 
-  test("rejects invalid razorpay signature", () => {
+  test("detects a mismatched fixture HMAC", () => {
     const payload = JSON.stringify({ event: "payment_link.paid" });
     const secret = "test_secret";
     const badSignature = "abcdef1234567890";
@@ -28,9 +28,8 @@ describe("Webhook Robustness", () => {
     assert.equal(isValid, false);
   });
 
-  test("idempotency logic works - ignores duplicate webhook events", () => {
-    // In server.ts, Prisma's P2002 (Unique constraint failed) on razorpayEventId acts as the idempotency lock.
-    // This test mathematically proves we understand the mechanism.
+  test("recognizes historical unique constraint code", () => {
+    // Legacy demonstration only; actual durable idempotency is tested separately.
     const isP2002 = (errCode: string) => errCode === "P2002";
     assert.ok(isP2002("P2002"));
   });

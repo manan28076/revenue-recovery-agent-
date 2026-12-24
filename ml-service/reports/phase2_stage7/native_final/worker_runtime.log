@@ -1,0 +1,5 @@
+{"event":"simulation_worker_ready","message":"Reliable synthetic worker ready","workerId":"80c8d2ef-43a2-4347-8fd8-1dc4f65125fd","concurrency":2}
+{"level":"info","event":"simulation_ml","observedAt":"2026-12-24T02:13:28.073Z","kind":"ml","label":"predict","outcome":"success","durationMs":196.31,"workflowId":"sim_57f93ed7-d58f-4dee-90b9-22c785cf3681","attempt":1}
+{"level":"info","event":"simulation_attempt","observedAt":"2026-12-24T02:13:28.199Z","kind":"attempt","label":"simulation","outcome":"completed","durationMs":374.64,"workflowId":"sim_57f93ed7-d58f-4dee-90b9-22c785cf3681","attempt":1}
+{"level":"info","event":"simulation_ml","observedAt":"2026-12-24T02:13:48.420Z","kind":"ml","label":"predict","outcome":"success","durationMs":212.07,"workflowId":"sim_a00eb6ec-fa41-4125-8008-cfc5ddd5eb0e","attempt":1}
+{"level":"info","event":"simulation_attempt","observedAt":"2026-12-24T02:13:49.063Z","kind":"attempt","label":"simulation","outcome":"completed","durationMs":1207.49,"workflowId":"sim_a00eb6ec-fa41-4125-8008-cfc5ddd5eb0e","attempt":1}

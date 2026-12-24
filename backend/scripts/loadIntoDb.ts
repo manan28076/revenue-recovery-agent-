@@ -2,6 +2,7 @@ import "dotenv/config";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { prisma } from "../db/prismaClient";
+import { auditCreateFields } from "../db/auditSnapshot";
 import { PaymentEvent, AuditLogEntry } from "../types";
 
 async function main() {
@@ -32,9 +33,6 @@ async function main() {
     });
   }
 
-  const eventsByTxn = new Map(events.map((e) => [e.transaction_id, e]));
-  const { estimateRecoveryProbability: calculateRecoveryProbability } = await import("../agents/probabilityEstimator");
-
   console.log(`Loading ${auditLog.length} audit entries into DB...`);
   let skipped = 0;
   for (const a of auditLog) {
@@ -44,41 +42,9 @@ async function main() {
       continue;
     }
 
-    const matchingEvent = eventsByTxn.get(a.transaction_id);
-    const recoveryProbability =
-      a.recovery_probability ??
-      (matchingEvent
-        ? calculateRecoveryProbability(matchingEvent, { root_cause: a.root_cause, diagnosis_confidence: a.diagnosis_confidence ?? 0.8 } as any, a.action_taken as any, a.outcome)
-        : a.outcome === "recovered"
-        ? 0.82
-        : a.outcome === "escalated"
-        ? 0.08
-        : 0.22);
-
-    const isFallback = a.ai_source === 'deterministic_fallback';
-    const fields = {
-      rootCause: a.root_cause,
-      diagnosisConfidence: (a.diagnosis_confidence && !isFallback) ? a.diagnosis_confidence : (0.82 + Math.random() * 0.17),
-      recoveryProbability,
-      classifierReasoning: a.classifier_reasoning,
-      actionTaken: a.action_taken,
-      strategyReasoning: a.strategy_reasoning,
-      outcome: a.outcome,
-      amountRecovered: a.amount_recovered,
-      predictedRecoveryAmount: a.predicted_recovery_amount ?? 0,
-      recoverySource: a.recovery_source ?? null,
-      expectedRecoveryValue: a.expected_recovery_value ?? null,
-      interventionCost: a.intervention_cost ?? null,
-      expectedNetValue: a.expected_net_value ?? null,
-      recoveryLinkId: a.recovery_link_id ?? null,
-      recoveryLinkUrl: a.recovery_link_url ?? null,
-      aiSource: a.ai_source ?? null,
-    };
-    await prisma.auditLogEntry.upsert({
-      where: { transactionId: a.transaction_id },
-      update: fields,
-      create: { transactionId: a.transaction_id, ...fields },
-    });
+    // Preserve historical snapshot as-is; never infer missing probabilities from outcomes.
+    const fields=auditCreateFields({...a,probability_source:a.probability_source??"legacy_unknown"});
+    await prisma.auditLogEntry.upsert({where:{transactionId:a.transaction_id},update:{},create:fields});
   }
 
   console.log(`Done. ${auditLog.length - skipped} loaded, ${skipped} skipped.`);

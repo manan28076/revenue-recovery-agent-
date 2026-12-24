@@ -1,0 +1,42 @@
+2026-12-24 01:35:16.022 UTC [22] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:35:16.022 UTC [22] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:35:16.024 UTC [25] LOG:  database system was shut down at 2026-12-24 01:35:15 UTC
+2026-12-24 01:35:16.026 UTC [22] LOG:  database system is ready to accept connections
+2026-12-24 01:35:31.364 UTC [220] ERROR:  injected stage4 reservation failure
+2026-12-24 01:35:31.364 UTC [220] CONTEXT:  PL/pgSQL function stage4_test_fail() line 1 at RAISE
+2026-12-24 01:35:31.364 UTC [220] STATEMENT:  INSERT INTO "public"."simulation_budget_reservations" ("transaction_id","day","cost_paise","created_at") VALUES ($1,$2,$3,$4) RETURNING "public"."simulation_budget_reservations"."transaction_id", "public"."simulation_budget_reservations"."day", "public"."simulation_budget_reservations"."cost_paise", "public"."simulation_budget_reservations"."created_at"
+2026-12-24 01:35:46.196 UTC [22] LOG:  received fast shutdown request
+2026-12-24 01:35:46.197 UTC [22] LOG:  aborting any active transactions
+2026-12-24 01:35:46.198 UTC [22] LOG:  background worker "logical replication launcher" (PID 28) exited with exit code 1
+2026-12-24 01:35:46.198 UTC [23] LOG:  shutting down
+2026-12-24 01:35:46.198 UTC [23] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:35:46.210 UTC [23] LOG:  checkpoint complete: wrote 971 buffers (5.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.001 s, total=0.012 s; sync files=358, longest=0.001 s, average=0.000 s; distance=4442 kB, estimate=4442 kB; lsn=0/18ECEA0, redo lsn=0/18ECEA0
+2026-12-24 01:35:46.217 UTC [22] LOG:  database system is shut down
+2026-12-24 01:36:26.533 UTC [284] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:36:26.533 UTC [284] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:36:26.550 UTC [289] LOG:  database system was shut down at 2026-12-24 01:36:26 UTC
+2026-12-24 01:36:26.577 UTC [284] LOG:  database system is ready to accept connections
+2026-12-24 01:36:52.045 UTC [806] ERROR:  injected stage4 reservation failure
+2026-12-24 01:36:52.045 UTC [806] CONTEXT:  PL/pgSQL function stage4_test_fail() line 1 at RAISE
+2026-12-24 01:36:52.045 UTC [806] STATEMENT:  INSERT INTO "public"."simulation_budget_reservations" ("transaction_id","day","cost_paise","created_at") VALUES ($1,$2,$3,$4) RETURNING "public"."simulation_budget_reservations"."transaction_id", "public"."simulation_budget_reservations"."day", "public"."simulation_budget_reservations"."cost_paise", "public"."simulation_budget_reservations"."created_at"
+2026-12-24 01:37:08.124 UTC [284] LOG:  received fast shutdown request
+2026-12-24 01:37:08.124 UTC [284] LOG:  aborting any active transactions
+2026-12-24 01:37:08.126 UTC [284] LOG:  background worker "logical replication launcher" (PID 306) exited with exit code 1
+2026-12-24 01:37:08.127 UTC [287] LOG:  shutting down
+2026-12-24 01:37:08.127 UTC [287] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:37:08.142 UTC [287] LOG:  checkpoint complete: wrote 972 buffers (5.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.001 s, total=0.014 s; sync files=358, longest=0.001 s, average=0.000 s; distance=4454 kB, estimate=4454 kB; lsn=0/18F00C8, redo lsn=0/18F00C8
+2026-12-24 01:37:08.147 UTC [284] LOG:  database system is shut down
+2026-12-24 01:37:37.050 UTC [24] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 01:37:37.050 UTC [24] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-24 01:37:37.053 UTC [27] LOG:  database system was shut down at 2026-12-24 01:37:36 UTC
+2026-12-24 01:37:37.057 UTC [24] LOG:  database system is ready to accept connections
+2026-12-24 01:37:56.340 UTC [180] ERROR:  injected stage4 reservation failure
+2026-12-24 01:37:56.340 UTC [180] CONTEXT:  PL/pgSQL function stage4_test_fail() line 1 at RAISE
+2026-12-24 01:37:56.340 UTC [180] STATEMENT:  INSERT INTO "public"."simulation_budget_reservations" ("transaction_id","day","cost_paise","created_at") VALUES ($1,$2,$3,$4) RETURNING "public"."simulation_budget_reservations"."transaction_id", "public"."simulation_budget_reservations"."day", "public"."simulation_budget_reservations"."cost_paise", "public"."simulation_budget_reservations"."created_at"
+2026-12-24 01:38:19.774 UTC [24] LOG:  received fast shutdown request
+2026-12-24 01:38:19.775 UTC [24] LOG:  aborting any active transactions
+2026-12-24 01:38:19.776 UTC [24] LOG:  background worker "logical replication launcher" (PID 30) exited with exit code 1
+2026-12-24 01:38:19.776 UTC [25] LOG:  shutting down
+2026-12-24 01:38:19.776 UTC [25] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 01:38:19.793 UTC [25] LOG:  checkpoint complete: wrote 1931 buffers (11.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.002 s, total=0.017 s; sync files=710, longest=0.001 s, average=0.000 s; distance=8843 kB, estimate=8843 kB; lsn=0/1D39300, redo lsn=0/1D39300
+2026-12-24 01:38:19.801 UTC [24] LOG:  database system is shut down

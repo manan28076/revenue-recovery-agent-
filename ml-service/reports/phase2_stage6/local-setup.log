@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> revenue-recovery-agent@0.1.0 local:setup
+> node --import tsx backend/scripts/localSetup.ts
+
+Created local .env with separate random access tokens. Read those tokens locally; do not commit this file.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> revenue-recovery-agent@0.1.0 local:check
+> node --import tsx -e "require('dotenv/config'); require('./backend/security/localSecurity.ts').validateLocalRuntime(); console.log('Local configuration valid')"
+
+Local configuration valid
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> revenue-recovery-agent@0.1.0 local:setup
+> node --import tsx backend/scripts/localSetup.ts
+
+Existing .env was not overwritten. Review it manually against .env.example.
+Local setup gate exit: 0

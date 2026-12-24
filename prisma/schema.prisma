@@ -24,6 +24,9 @@ model PaymentEvent {
   createdAt      DateTime @default(now()) @map("created_at")
 
   auditLog AuditLogEntry?
+  overrideAudits OverrideAudit[]
+
+  @@index([createdAt])
 
   @@map("payment_events")
 }
@@ -35,11 +38,18 @@ model AuditLogEntry {
   // AI certainty in the root-cause diagnosis (0-1). NOT a recovery-odds figure.
   diagnosisConfidence Float    @map("diagnosis_confidence")
   // Estimated likelihood the chosen action recovers the money (0-1).
-  recoveryProbability Float    @map("recovery_probability")
+  recoveryProbability Float?   @map("recovery_probability")
+  probabilitySource   String?  @map("probability_source")
+  modelVersion        String?  @map("model_version")
+  predictionAt        DateTime? @map("prediction_at")
+  probabilityEvidence Json?    @map("probability_evidence")
+  executionMode       String?  @map("execution_mode")
   classifierReasoning String   @map("classifier_reasoning")
   actionTaken         String   @map("action_taken")
   strategyReasoning   String   @map("strategy_reasoning")
   outcome             String
+  // Optimistic concurrency version for simulation-only outcome writes.
+  revision            Int      @default(0)
   amountRecovered     Int      @map("amount_recovered")
   // Probability-weighted estimate attached to a "pending" case. Always 0
   // once the transaction resolves. Never counted as confirmed money.
@@ -57,7 +67,10 @@ model AuditLogEntry {
   createdAt           DateTime @default(now()) @map("created_at")
 
   paymentEvent PaymentEvent @relation(fields: [transactionId], references: [transactionId])
+  simulationReservation SimulationBudgetReservation?
 
+  @@index([createdAt, actionTaken])
+  @@index([executionMode, outcome])
   @@map("audit_log_entries")
 }
 
@@ -78,6 +91,8 @@ model OverrideAudit {
   newOutcome       String   @map("new_outcome")
   createdAt        DateTime @default(now()) @map("created_at")
 
+  paymentEvent PaymentEvent @relation(fields: [transactionId], references: [transactionId], onDelete: Restrict)
+
   @@index([transactionId])
   @@map("override_audit")
 }
@@ -90,4 +105,115 @@ model WebhookEvent {
   processedAt     DateTime @default(now()) @map("processed_at")
 
   @@map("webhook_events")
+}
+
+// Immutable admission record bridges a request and its stable queue identity.
+// It may exist before the Redis job or payment event; no foreign key to an
+// uncreated payment event. Repeating the same key republishes the same context.
+model SimulationRequest {
+  idempotencyKey String   @id @map("idempotency_key")
+  requestHash    String   @map("request_hash")
+  transactionId  String   @unique @map("transaction_id")
+  eventPayload   Json     @map("event_payload")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  workflow SimulationWorkflow?
+
+  @@map("simulation_requests")
+}
+
+// UTC calendar day, managed by the database clock. All simulated costs in paise.
+model SimulationBudgetDay {
+  day          String @id
+  limitPaise   Int    @map("limit_paise")
+  spentPaise   Int    @default(0) @map("spent_paise")
+  reservations SimulationBudgetReservation[]
+
+  @@map("simulation_budget_days")
+}
+
+model SimulationBudgetReservation {
+  transactionId String @id @map("transaction_id")
+  day           String
+  costPaise     Int    @map("cost_paise")
+  createdAt     DateTime @default(now()) @map("created_at")
+  audit         AuditLogEntry @relation(fields:[transactionId], references:[transactionId], onDelete:Restrict)
+  budgetDay     SimulationBudgetDay @relation(fields:[day], references:[day], onDelete:Restrict)
+
+  @@index([day])
+  @@map("simulation_budget_reservations")
+}
+
+// Durable recovery-job lifecycle and attempt log; Redis only delivers wakeups.
+model SimulationWorkflow {
+  transactionId String @id @map("transaction_id")
+  state String @default("queued")
+  attemptCount Int @default(0) @map("attempt_count")
+  maxAttempts Int @default(4) @map("max_attempts")
+  availableAt DateTime @default(now()) @map("available_at")
+  leaseToken String? @map("lease_token")
+  leaseUntil DateTime? @map("lease_until")
+  lastError String? @map("last_error")
+  updatedAt DateTime @default(now()) @map("updated_at")
+  request SimulationRequest @relation(fields:[transactionId],references:[transactionId],onDelete:Restrict)
+  attempts SimulationJobAttempt[]
+  @@index([state,availableAt])
+  @@index([state,leaseUntil])
+  @@map("simulation_workflows")
+}
+
+model SimulationJobAttempt {
+  transactionId String @map("transaction_id")
+  attemptNumber Int @map("attempt_number")
+  state String
+  errorCode String? @map("error_code")
+  startedAt DateTime @default(now()) @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  workflow SimulationWorkflow @relation(fields:[transactionId],references:[transactionId],onDelete:Restrict)
+  @@id([transactionId,attemptNumber])
+  @@map("simulation_job_attempts")
+}
+
+model SimulationCircuit {
+  name String @id
+  state String @default("closed")
+  failures Int @default(0)
+  generation Int @default(0)
+  openUntil DateTime? @map("open_until")
+  probeToken String? @map("probe_token")
+  probeUntil DateTime? @map("probe_until")
+  @@map("simulation_circuits")
+}
+
+// Bounded, best-effort operational samples. No request payloads or secrets.
+model SimulationTelemetry {
+  id BigInt @id @default(autoincrement())
+  observedAt DateTime @map("observed_at")
+  kind String
+  label String
+  outcome String
+  durationMs Float? @map("duration_ms")
+  statusCode Int? @map("status_code")
+  requestId String? @map("request_id")
+  workflowId String? @map("workflow_id")
+  attempt Int?
+  @@index([observedAt])
+  @@index([kind,observedAt])
+  @@map("simulation_telemetry")
+}
+
+model SimulationWorkerHeartbeat {
+  workerId String @id @map("worker_id")
+  startedAt DateTime @map("started_at")
+  lastSeenAt DateTime @map("last_seen_at")
+  stoppedAt DateTime? @map("stopped_at")
+  concurrency Int
+  lastScanAt DateTime? @map("last_scan_at")
+  lastScanStatus String? @map("last_scan_status")
+  scanCount Int @default(0) @map("scan_count")
+  scanFailures Int @default(0) @map("scan_failures")
+  publishRequests Int @default(0) @map("publish_requests")
+  telemetryDropped Int @default(0) @map("telemetry_dropped")
+  @@index([lastSeenAt])
+  @@map("simulation_worker_heartbeats")
 }

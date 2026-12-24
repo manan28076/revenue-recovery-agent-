@@ -1,0 +1,8 @@
+Collecting xgboost-cpu
+  Downloading xgboost_cpu-3.5.0-py3-none-manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from xgboost-cpu) (2.3.5)
+Requirement already satisfied: scipy in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from xgboost-cpu) (1.17.0)
+Downloading xgboost_cpu-3.5.0-py3-none-manylinux_2_28_x86_64.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 34.4 MB/s  0:00:00
+Installing collected packages: xgboost-cpu
+Successfully installed xgboost-cpu-3.5.0

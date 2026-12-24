@@ -1,4 +1,4 @@
-import { decideBatch } from "./backend/agents/strategyAgent";
+import { decideBatch, legacyOfflineProbabilityProvider } from "./backend/agents/strategyAgent";
 import { PaymentEvent, ClassificationResult, StrategyDecision } from "./backend/types";
 import { prisma } from "./backend/db/prismaClient";
 
@@ -84,7 +84,7 @@ async function runSimulation() {
     // breaker doesn't trip and halt the simulation after 100 transactions.
     const decisions: StrategyDecision[] = [];
     for (let i = 0; i < NUM_SIMULATIONS; i++) {
-        const [decision] = await decideBatch([events[i]], [classifications[i]]);
+        const [decision] = await decideBatch([events[i]], [classifications[i]], legacyOfflineProbabilityProvider);
         decisions.push(decision);
     }
     

@@ -1,0 +1,569 @@
+{
+  "scope": "standard training partition only; synthetic descriptive observations, not customer evidence",
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "rows": 35036,
+  "features": 16,
+  "unique_customers": 4198,
+  "duplicate_transactions": 0,
+  "label_counts": {
+    "0": 26098,
+    "1": 8938
+  },
+  "recovery_rate": 0.2551090307112684,
+  "missing_counts": {
+    "amount_paise": 0,
+    "attempt_count": 0,
+    "days_overdue": 33125,
+    "diagnosis_confidence": 0,
+    "frustration_score": 4198,
+    "previous_recovery_attempts": 15786,
+    "hour_of_day_utc": 0,
+    "status": 0,
+    "failure_code": 0,
+    "root_cause": 0,
+    "payment_method": 0,
+    "checkout_stage": 0,
+    "is_subscription": 0,
+    "customer_payment_history": 15786,
+    "recovery_action": 0,
+    "day_of_week_utc": 0
+  },
+  "amount_inr_quantiles": {
+    "0.0": 40.74,
+    "0.25": 1197.38,
+    "0.5": 2514.13,
+    "0.75": 5255.675,
+    "0.95": 14887.92,
+    "1.0": 200000.0
+  },
+  "amount_mean_inr": 4530.212578776116,
+  "rate_tables": {
+    "recovery_action": [
+      {
+        "recovery_action": "nudge_with_discount",
+        "attempts": 11231,
+        "successes": 3274,
+        "recovery_rate": 0.2915145579
+      },
+      {
+        "recovery_action": "reschedule_mandate",
+        "attempts": 1190,
+        "successes": 568,
+        "recovery_rate": 0.4773109244
+      },
+      {
+        "recovery_action": "retry_payment",
+        "attempts": 11272,
+        "successes": 2277,
+        "recovery_rate": 0.2020049681
+      },
+      {
+        "recovery_action": "send_nudge",
+        "attempts": 11343,
+        "successes": 2819,
+        "recovery_rate": 0.2485233183
+      }
+    ],
+    "failure_code": [
+      {
+        "failure_code": "card_declined",
+        "attempts": 7254,
+        "successes": 1563,
+        "recovery_rate": 0.2154673284
+      },
+      {
+        "failure_code": "checkout_abandoned",
+        "attempts": 6087,
+        "successes": 1719,
+        "recovery_rate": 0.2824051257
+      },
+      {
+        "failure_code": "insufficient_funds",
+        "attempts": 8872,
+        "successes": 2058,
+        "recovery_rate": 0.2319657349
+      },
+      {
+        "failure_code": "invoice_overdue",
+        "attempts": 1911,
+        "successes": 306,
+        "recovery_rate": 0.1601255887
+      },
+      {
+        "failure_code": "mandate_failed",
+        "attempts": 4680,
+        "successes": 1301,
+        "recovery_rate": 0.277991453
+      },
+      {
+        "failure_code": "network_error",
+        "attempts": 6232,
+        "successes": 1991,
+        "recovery_rate": 0.3194801027
+      }
+    ],
+    "payment_method": [
+      {
+        "payment_method": "card",
+        "attempts": 13344,
+        "successes": 3334,
+        "recovery_rate": 0.2498501199
+      },
+      {
+        "payment_method": "emandate",
+        "attempts": 4887,
+        "successes": 1356,
+        "recovery_rate": 0.277470841
+      },
+      {
+        "payment_method": "netbanking",
+        "attempts": 2946,
+        "successes": 738,
+        "recovery_rate": 0.250509165
+      },
+      {
+        "payment_method": "upi",
+        "attempts": 11976,
+        "successes": 3043,
+        "recovery_rate": 0.2540915164
+      },
+      {
+        "payment_method": "wallet",
+        "attempts": 1883,
+        "successes": 467,
+        "recovery_rate": 0.2480084971
+      }
+    ],
+    "attempt_count": [
+      {
+        "attempt_count": 0,
+        "attempts": 6314,
+        "successes": 2233,
+        "recovery_rate": 0.3536585366
+      },
+      {
+        "attempt_count": 1,
+        "attempts": 19017,
+        "successes": 5003,
+        "recovery_rate": 0.2630804017
+      },
+      {
+        "attempt_count": 2,
+        "attempts": 9705,
+        "successes": 1702,
+        "recovery_rate": 0.1753735188
+      }
+    ],
+    "discount_percent": [
+      {
+        "discount_percent": 0,
+        "attempts": 23805,
+        "successes": 5664,
+        "recovery_rate": 0.2379332073
+      },
+      {
+        "discount_percent": 15,
+        "attempts": 11231,
+        "successes": 3274,
+        "recovery_rate": 0.2915145579
+      }
+    ],
+    "hour_of_day_utc": [
+      {
+        "hour_of_day_utc": 0,
+        "attempts": 1417,
+        "successes": 361,
+        "recovery_rate": 0.254763585
+      },
+      {
+        "hour_of_day_utc": 1,
+        "attempts": 1426,
+        "successes": 377,
+        "recovery_rate": 0.2643758766
+      },
+      {
+        "hour_of_day_utc": 2,
+        "attempts": 1467,
+        "successes": 361,
+        "recovery_rate": 0.2460804363
+      },
+      {
+        "hour_of_day_utc": 3,
+        "attempts": 1471,
+        "successes": 358,
+        "recovery_rate": 0.2433718559
+      },
+      {
+        "hour_of_day_utc": 4,
+        "attempts": 1461,
+        "successes": 353,
+        "recovery_rate": 0.241615332
+      },
+      {
+        "hour_of_day_utc": 5,
+        "attempts": 1515,
+        "successes": 388,
+        "recovery_rate": 0.2561056106
+      },
+      {
+        "hour_of_day_utc": 6,
+        "attempts": 1482,
+        "successes": 386,
+        "recovery_rate": 0.2604588394
+      },
+      {
+        "hour_of_day_utc": 7,
+        "attempts": 1463,
+        "successes": 409,
+        "recovery_rate": 0.2795625427
+      },
+      {
+        "hour_of_day_utc": 8,
+        "attempts": 1503,
+        "successes": 403,
+        "recovery_rate": 0.2681304059
+      },
+      {
+        "hour_of_day_utc": 9,
+        "attempts": 1504,
+        "successes": 411,
+        "recovery_rate": 0.2732712766
+      },
+      {
+        "hour_of_day_utc": 10,
+        "attempts": 1433,
+        "successes": 363,
+        "recovery_rate": 0.2533147244
+      },
+      {
+        "hour_of_day_utc": 11,
+        "attempts": 1388,
+        "successes": 355,
+        "recovery_rate": 0.2557636888
+      },
+      {
+        "hour_of_day_utc": 12,
+        "attempts": 1517,
+        "successes": 422,
+        "recovery_rate": 0.2781806196
+      },
+      {
+        "hour_of_day_utc": 13,
+        "attempts": 1477,
+        "successes": 369,
+        "recovery_rate": 0.249830738
+      },
+      {
+        "hour_of_day_utc": 14,
+        "attempts": 1402,
+        "successes": 358,
+        "recovery_rate": 0.2553495007
+      },
+      {
+        "hour_of_day_utc": 15,
+        "attempts": 1422,
+        "successes": 356,
+        "recovery_rate": 0.2503516174
+      },
+      {
+        "hour_of_day_utc": 16,
+        "attempts": 1515,
+        "successes": 441,
+        "recovery_rate": 0.2910891089
+      },
+      {
+        "hour_of_day_utc": 17,
+        "attempts": 1464,
+        "successes": 365,
+        "recovery_rate": 0.2493169399
+      },
+      {
+        "hour_of_day_utc": 18,
+        "attempts": 1455,
+        "successes": 357,
+        "recovery_rate": 0.2453608247
+      },
+      {
+        "hour_of_day_utc": 19,
+        "attempts": 1522,
+        "successes": 346,
+        "recovery_rate": 0.2273324573
+      },
+      {
+        "hour_of_day_utc": 20,
+        "attempts": 1361,
+        "successes": 337,
+        "recovery_rate": 0.24761205
+      },
+      {
+        "hour_of_day_utc": 21,
+        "attempts": 1519,
+        "successes": 362,
+        "recovery_rate": 0.2383146807
+      },
+      {
+        "hour_of_day_utc": 22,
+        "attempts": 1430,
+        "successes": 373,
+        "recovery_rate": 0.2608391608
+      },
+      {
+        "hour_of_day_utc": 23,
+        "attempts": 1422,
+        "successes": 327,
+        "recovery_rate": 0.2299578059
+      }
+    ]
+  },
+  "action_failure_matrix": [
+    {
+      "failure_code": "card_declined",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 2406,
+      "successes": 496,
+      "recovery_rate": 0.2061512884
+    },
+    {
+      "failure_code": "card_declined",
+      "recovery_action": "reschedule_mandate",
+      "attempts": 3,
+      "successes": 0,
+      "recovery_rate": 0.0
+    },
+    {
+      "failure_code": "card_declined",
+      "recovery_action": "retry_payment",
+      "attempts": 2417,
+      "successes": 651,
+      "recovery_rate": 0.2693421597
+    },
+    {
+      "failure_code": "card_declined",
+      "recovery_action": "send_nudge",
+      "attempts": 2428,
+      "successes": 416,
+      "recovery_rate": 0.1713344316
+    },
+    {
+      "failure_code": "checkout_abandoned",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 2052,
+      "successes": 792,
+      "recovery_rate": 0.3859649123
+    },
+    {
+      "failure_code": "checkout_abandoned",
+      "recovery_action": "reschedule_mandate",
+      "attempts": 2,
+      "successes": 0,
+      "recovery_rate": 0.0
+    },
+    {
+      "failure_code": "checkout_abandoned",
+      "recovery_action": "retry_payment",
+      "attempts": 2050,
+      "successes": 243,
+      "recovery_rate": 0.1185365854
+    },
+    {
+      "failure_code": "checkout_abandoned",
+      "recovery_action": "send_nudge",
+      "attempts": 1983,
+      "successes": 684,
+      "recovery_rate": 0.3449319213
+    },
+    {
+      "failure_code": "insufficient_funds",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 2887,
+      "successes": 1000,
+      "recovery_rate": 0.3463803256
+    },
+    {
+      "failure_code": "insufficient_funds",
+      "recovery_action": "reschedule_mandate",
+      "attempts": 8,
+      "successes": 1,
+      "recovery_rate": 0.125
+    },
+    {
+      "failure_code": "insufficient_funds",
+      "recovery_action": "retry_payment",
+      "attempts": 2991,
+      "successes": 234,
+      "recovery_rate": 0.0782347041
+    },
+    {
+      "failure_code": "insufficient_funds",
+      "recovery_action": "send_nudge",
+      "attempts": 2986,
+      "successes": 823,
+      "recovery_rate": 0.2756195579
+    },
+    {
+      "failure_code": "invoice_overdue",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 601,
+      "successes": 150,
+      "recovery_rate": 0.2495840266
+    },
+    {
+      "failure_code": "invoice_overdue",
+      "recovery_action": "retry_payment",
+      "attempts": 670,
+      "successes": 32,
+      "recovery_rate": 0.047761194
+    },
+    {
+      "failure_code": "invoice_overdue",
+      "recovery_action": "send_nudge",
+      "attempts": 640,
+      "successes": 124,
+      "recovery_rate": 0.19375
+    },
+    {
+      "failure_code": "mandate_failed",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 1178,
+      "successes": 300,
+      "recovery_rate": 0.2546689304
+    },
+    {
+      "failure_code": "mandate_failed",
+      "recovery_action": "reschedule_mandate",
+      "attempts": 1176,
+      "successes": 567,
+      "recovery_rate": 0.4821428571
+    },
+    {
+      "failure_code": "mandate_failed",
+      "recovery_action": "retry_payment",
+      "attempts": 1135,
+      "successes": 149,
+      "recovery_rate": 0.131277533
+    },
+    {
+      "failure_code": "mandate_failed",
+      "recovery_action": "send_nudge",
+      "attempts": 1191,
+      "successes": 285,
+      "recovery_rate": 0.2392947103
+    },
+    {
+      "failure_code": "network_error",
+      "recovery_action": "nudge_with_discount",
+      "attempts": 2107,
+      "successes": 536,
+      "recovery_rate": 0.2543901281
+    },
+    {
+      "failure_code": "network_error",
+      "recovery_action": "reschedule_mandate",
+      "attempts": 1,
+      "successes": 0,
+      "recovery_rate": 0.0
+    },
+    {
+      "failure_code": "network_error",
+      "recovery_action": "retry_payment",
+      "attempts": 2009,
+      "successes": 968,
+      "recovery_rate": 0.4818317571
+    },
+    {
+      "failure_code": "network_error",
+      "recovery_action": "send_nudge",
+      "attempts": 2115,
+      "successes": 487,
+      "recovery_rate": 0.2302600473
+    }
+  ],
+  "numeric_correlation": {
+    "amount_paise": {
+      "amount_paise": 1.0,
+      "attempt_count": 0.00366061,
+      "days_overdue": 0.036594,
+      "diagnosis_confidence": 0.00174057,
+      "frustration_score": -0.00102493,
+      "previous_recovery_attempts": 0.00121468,
+      "hour_of_day_utc": 0.00043614,
+      "recovery_success": -0.04567709
+    },
+    "attempt_count": {
+      "amount_paise": 0.00366061,
+      "attempt_count": 1.0,
+      "days_overdue": -0.00644175,
+      "diagnosis_confidence": 0.00387336,
+      "frustration_score": 0.5127081,
+      "previous_recovery_attempts": -0.00659618,
+      "hour_of_day_utc": 0.00505226,
+      "recovery_success": -0.13659022
+    },
+    "days_overdue": {
+      "amount_paise": 0.036594,
+      "attempt_count": -0.00644175,
+      "days_overdue": 1.0,
+      "diagnosis_confidence": -0.00415003,
+      "frustration_score": 0.0029336,
+      "previous_recovery_attempts": -0.01896608,
+      "hour_of_day_utc": -0.02470838,
+      "recovery_success": -0.04970674
+    },
+    "diagnosis_confidence": {
+      "amount_paise": 0.00174057,
+      "attempt_count": 0.00387336,
+      "days_overdue": -0.00415003,
+      "diagnosis_confidence": 1.0,
+      "frustration_score": 0.00190132,
+      "previous_recovery_attempts": -0.00894457,
+      "hour_of_day_utc": -0.00126974,
+      "recovery_success": 0.00241061
+    },
+    "frustration_score": {
+      "amount_paise": -0.00102493,
+      "attempt_count": 0.5127081,
+      "days_overdue": 0.0029336,
+      "diagnosis_confidence": 0.00190132,
+      "frustration_score": 1.0,
+      "previous_recovery_attempts": -0.0030914,
+      "hour_of_day_utc": 0.00244612,
+      "recovery_success": -0.16878429
+    },
+    "previous_recovery_attempts": {
+      "amount_paise": 0.00121468,
+      "attempt_count": -0.00659618,
+      "days_overdue": -0.01896608,
+      "diagnosis_confidence": -0.00894457,
+      "frustration_score": -0.0030914,
+      "previous_recovery_attempts": 1.0,
+      "hour_of_day_utc": -0.00879616,
+      "recovery_success": -0.00580385
+    },
+    "hour_of_day_utc": {
+      "amount_paise": 0.00043614,
+      "attempt_count": 0.00505226,
+      "days_overdue": -0.02470838,
+      "diagnosis_confidence": -0.00126974,
+      "frustration_score": 0.00244612,
+      "previous_recovery_attempts": -0.00879616,
+      "hour_of_day_utc": 1.0,
+      "recovery_success": -0.00894223
+    },
+    "recovery_success": {
+      "amount_paise": -0.04567709,
+      "attempt_count": -0.13659022,
+      "days_overdue": -0.04970674,
+      "diagnosis_confidence": 0.00241061,
+      "frustration_score": -0.16878429,
+      "previous_recovery_attempts": -0.00580385,
+      "hour_of_day_utc": -0.00894223,
+      "recovery_success": 1.0
+    }
+  },
+  "figures": [
+    "stage3_01_amount_target.png",
+    "stage3_02_action_failure.png",
+    "stage3_03_quality_retry.png",
+    "stage3_04_numeric_correlation.png"
+  ]
+}

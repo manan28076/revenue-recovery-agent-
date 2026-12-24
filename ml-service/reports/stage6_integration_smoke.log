@@ -1,0 +1,6 @@
+FastAPI ready on local loopback.
+Actual Python/Node HTTP scores: [{"action":"retry_payment","probability":0.30870058800551275},{"action":"send_nudge","probability":0.2228740801343592},{"action":"nudge_with_discount","probability":0.26258794067004515}]
+Actual Express → FastAPI → ENV → simulated audit: {"action":"retry_payment","probability":0.19383706785845128,"ENV_paise":18584,"outcome":"pending"}
+Simulated outcome changes, decision-time probability and evidence unchanged.
+Fraud, disabled external link route, unavailable ML service: all safely deferred.
+INTEGRATION SMOKE PASSED (actual HTTP, in-memory DB only).

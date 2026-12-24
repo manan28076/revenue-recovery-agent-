@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
+import {API_BASE,apiFetch} from "../api";
 
 const EXAMPLE_QUESTIONS = [
   "How much did we recover from checkout drops?",
@@ -24,7 +24,7 @@ export function AskPanel() {
 
   async function fetchCacheStats() {
     try {
-      const res = await fetch(`${API_BASE}/api/cache-stats`);
+      const res = await apiFetch(`${API_BASE}/api/cache-stats`);
       if (res.ok) setCacheStats(await res.json());
     } catch (e) {
       console.error(e);
@@ -44,7 +44,7 @@ export function AskPanel() {
     setQuestion("");
 
     try {
-      const res = await fetch(`${API_BASE}/api/ask`, {
+      const res = await apiFetch(`${API_BASE}/api/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: askedQuestion }),

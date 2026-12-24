@@ -1,0 +1,4 @@
+dummy: 35,036 training rows, 4,198 customers; 4 grouped folds
+Candidate 1/1 {'strategy': 'prior'}: OOF log loss=0.567879, Brier=0.190028, elapsed=0.88s
+Selected candidate 1 by minimum pooled training OOF log loss; fitting on all training rows
+Saved dummy_v1.joblib; final full-train fit 0.188s; 100-probe serialization verification passed

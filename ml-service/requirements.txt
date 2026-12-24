@@ -1,0 +1,21 @@
+# Stages 2–7 dependencies, tested with Python 3.12.
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+pytest==9.2.0
+scikit-learn==1.8.0
+joblib==1.5.3
+# FastAPI dependencies pinned below for the integration stage.
+# CPU-only package where supported; standard XGBoost elsewhere.
+xgboost-cpu==3.5.0; platform_system == "Linux" and platform_machine == "x86_64"
+xgboost==3.5.0; platform_system != "Linux" or platform_machine != "x86_64"
+
+# Stage 6 local inference API, pinned and tested.
+fastapi==0.141.1
+pydantic==2.13.4
+uvicorn==0.52.1
+httpx==0.28.1
+starlette==1.6.0

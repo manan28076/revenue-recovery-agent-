@@ -1,0 +1,65 @@
+{
+  "load": {
+    "unique_jobs": 180,
+    "clients": 16,
+    "worker_processes": 2,
+    "worker_concurrency": 4,
+    "card_decline": 144,
+    "fraud": 36,
+    "admission_elapsed_ms": 2320.509419,
+    "completion_elapsed_ms": 17735.611840999998,
+    "completed_per_second": 10.149071913261436,
+    "client_admission_latency": {
+      "samples": 180,
+      "p50_ms": 179.10538199999974,
+      "p95_ms": 399.6598020000001,
+      "p99_ms": 619.4358929999999,
+      "max_ms": 643.0748599999997,
+      "mean_ms": 202.22115548333335
+    },
+    "terminal_failed": 0,
+    "reservations": 125,
+    "budget_spent_paise": 100000,
+    "actual_amount_recovered_paise": 0
+  },
+  "recorded": {
+    "http_admission": {
+      "kind": "http",
+      "label": "POST /api/simulation-jobs",
+      "samples": 181,
+      "successes": 181,
+      "failures": 0,
+      "meanMs": 101.06392265193367,
+      "p50Ms": 94.48,
+      "p95Ms": 179.02,
+      "maxMs": 230.64
+    },
+    "ml": {
+      "kind": "ml",
+      "label": "predict",
+      "samples": 144,
+      "successes": 144,
+      "failures": 0,
+      "meanMs": 647.477847222222,
+      "p50Ms": 593.5999999999999,
+      "p95Ms": 1071.954,
+      "maxMs": 1303.38
+    },
+    "queue_wait": {
+      "samples": 180,
+      "meanMs": 7156.188888888889,
+      "p50Ms": 6823.5,
+      "p95Ms": 13980.699999999997,
+      "maxMs": 14880
+    },
+    "completed_end_to_end": {
+      "samples": 180,
+      "meanMs": 7849.833333333333,
+      "p50Ms": 7386,
+      "p95Ms": 14825.4,
+      "maxMs": 15324
+    },
+    "worker_heartbeats": 2,
+    "api_dropped": 0
+  }
+}

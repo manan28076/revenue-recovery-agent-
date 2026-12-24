@@ -1,96 +1,168 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
+import {API_BASE,getSecret} from "../api";
+const STORAGE_KEY = "active_simulation_intent_v2";
+type Intent={key:string;failureCode:string;jobId?:string};
+type FailedJob={transactionId:string;attemptCount:number;maxAttempts:number;lastError:string|null;updatedAt:string};
+const failureLabels:Record<string,string>={ml_unavailable:"ML service unavailable",ml_invalid:"Invalid ML response",circuit_open:"ML circuit open",database_unavailable:"Database unavailable",lease_expired:"Worker lease expired",internal_error:"Internal processing failure",legacy_unresolved:"Legacy request requires review"};
 
-function getSecret() {
-  return localStorage.getItem("ADMIN_API_SECRET") || import.meta.env.VITE_ADMIN_API_SECRET || "demo_secret_123";
+const validId=(id:unknown):id is string=>typeof id==="string" && /^sim_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id);
+
+function storedIntent():Intent|null{
+  try{
+    const v=JSON.parse(sessionStorage.getItem(STORAGE_KEY)??"null");
+    return v && typeof v.key==="string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v.key) &&
+      ["checkout_abandoned","insufficient_funds","card_declined","invoice_overdue","fraud_suspected"].includes(v.failureCode) &&
+      (v.jobId===undefined||validId(v.jobId))?v:null;
+  }catch{return null;}
+}
+function rememberIntent(intent:Intent|null){
+  if(intent)sessionStorage.setItem(STORAGE_KEY,JSON.stringify(intent));else sessionStorage.removeItem(STORAGE_KEY);
+}
+function sleep(ms:number,signal:AbortSignal){
+  return new Promise<void>((resolve,reject)=>{
+    if(signal.aborted){reject(new Error("Status check stopped."));return;}
+    const timer=setTimeout(()=>{signal.removeEventListener("abort",abort);resolve();},ms);
+    const abort=()=>{clearTimeout(timer);reject(new Error("Status check stopped."));};
+    signal.addEventListener("abort",abort,{once:true});
+  });
 }
 
 interface DemoSimulatorProps {
   onRefresh: () => void;
   onComplete?: () => void;
+  pollIntervalMs?: number;
+  pollLimit?: number;
 }
 
-export function DemoSimulator({ onRefresh, onComplete }: DemoSimulatorProps) {
+export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollLimit=80 }: DemoSimulatorProps) {
   const [running, setRunning] = useState(false);
-  const [step, setStep] = useState<string | null>(null);
-  const [errorDetails, setErrorDetails] = useState<string | null>(null);
-  const [activeTxn, setActiveTxn] = useState<string | null>(null);
-  const [failureType, setFailureType] = useState("checkout_abandoned");
-
-  async function handleSimulateFlow() {
-    if (running) return;
-    setRunning(true);
-    setErrorDetails(null);
-    setStep("1/3: Ingesting payment failure event...");
-
-    try {
-      const res = await fetch(`${API_BASE}/api/simulate-failure`, {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${getSecret()}`
-        },
-        body: JSON.stringify({ failureCode: failureType }),
+  const [intent,setIntent]=useState<Intent|null>(storedIntent);
+  const jobId=intent?.jobId??null;
+  const [step,setStep]=useState<string|null>(()=>storedIntent()?"A previous simulation request can be resumed.":null);
+  const [errorDetails,setErrorDetails]=useState<string|null>(null);
+  const [activeTxn,setActiveTxn]=useState<string|null>(null);
+  const [failureType,setFailureType]=useState(()=>storedIntent()?.failureCode??"checkout_abandoned");
+  const active=useRef<AbortController|null>(null);
+  const [failedJobs,setFailedJobs]=useState<FailedJob[]|null>(null);
+  const [historyError,setHistoryError]=useState<string|null>(null);
+  const [loadingHistory,setLoadingHistory]=useState(false);
+  const historyController=useRef<AbortController|null>(null);
+  useEffect(()=>()=>historyController.current?.abort(),[]);
+  async function loadFailedJobs(){
+    if(historyController.current)return;
+    const ctrl=new AbortController();historyController.current=ctrl;setLoadingHistory(true);setHistoryError(null);
+    const timeout=setTimeout(()=>ctrl.abort(),10000);
+    try{
+      const response=await fetch(API_BASE+"/api/simulation-jobs/failed",{headers:{Authorization:"Bearer "+getSecret()},cache:"no-store",redirect:"error",signal:ctrl.signal});
+      if(!response.ok)throw new Error("Failed-job history unavailable.");
+      const body=await response.json();
+      if(!Array.isArray(body.jobs))throw new Error("Invalid failed-job history.");
+      setFailedJobs(body.jobs.filter((j:any)=>validId(j.transactionId)&&Number.isInteger(j.attemptCount)&&Number.isInteger(j.maxAttempts)));
+    }catch(err){setHistoryError((err as Error).message||"History unavailable.");}
+    finally{clearTimeout(timeout);historyController.current=null;setLoadingHistory(false);}
+  }
+  useEffect(()=>()=>{const controller=active.current;active.current=null;controller?.abort();},[]);
+  function track(value:Intent|null){
+    rememberIntent(value);setIntent(value);
+    if(value?.jobId)setActiveTxn(value.jobId);
+  }
+  function finish(body:any,id:string){
+    const audit=body.result?.auditEntry;
+    if(body.jobId!==id||body.transactionId!==id||body.result?.transactionId!==id||audit?.transaction_id!==id||audit?.execution_mode!=="simulation")
+      throw new Error("Unexpected simulation result.");
+    const predicted=(audit.predicted_recovery_amount??0)/100;
+    setStep(audit.outcome==="pending"
+      ? `Simulation complete: ${audit.action_taken}. Predicted value: ₹${predicted.toLocaleString("en-IN")} (unconfirmed estimate; no payment or message sent).`
+      : `Simulation complete: ${audit.outcome} · ${audit.action_taken}.`);
+    track(null);onRefresh();onComplete?.();
+  }
+  async function poll(id:string,signal:AbortSignal){
+    for(let attempt=0;attempt<pollLimit;attempt++){
+      const res=await fetch(API_BASE+"/api/simulation-jobs/"+encodeURIComponent(id),{
+        headers:{Authorization:"Bearer "+getSecret()},signal,cache:"no-store",redirect:"error"
       });
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(res.status === 404 ? "Backend API not found on :4000" : `API error ${res.status}: ${text}`);
+      if(!res.ok)throw new Error(res.status===404?"Job not found or expired; inspect the simulation audit before submitting another.":"Job status unavailable; check again.");
+      const body=await res.json();
+      if(body.jobId!==id || body.transactionId!==id)throw new Error("Unexpected job identity.");
+      if(body.status==="queued")setStep("Queued — waiting for the background worker.");
+      else if(body.status==="processing")setStep("Processing — running the ML recovery simulation.");
+      else if(body.status==="retry_wait"){
+        const attempt=Number.isInteger(body.attemptCount)?body.attemptCount:0;
+        const max=Number.isInteger(body.maxAttempts)?body.maxAttempts:0;
+        const next=new Date(body.nextAttemptAt);
+        setStep(`Retry scheduled (attempt ${attempt} of ${max} finished). ${Number.isFinite(next.getTime())?"Next eligible at "+next.toLocaleTimeString()+".":""}`);
+      }else if(body.status==="failed"){
+        track(null);
+        setStep("Simulation job failed.");
+        setErrorDetails(`The worker could not finish${Number.isInteger(body.attemptCount)?" after "+body.attemptCount+" attempt(s)":""}. No external payment action was performed.`);
+        return;
+      }else if(body.status==="completed"){
+        finish(body,id);
+        return;
+      }else if(body.status==="submission_unconfirmed"){
+        throw new Error("Queue record missing. Retry the same submission.");
+      }else throw new Error("Unrecognized simulation job state.");
+      if(attempt+1<pollLimit)await sleep(pollIntervalMs,signal);
+    }
+    throw new Error("Status check timed out. The background job may still be running; check it again.");
+  }
+  async function handleSimulateFlow(checkOnly=false) {
+    if(active.current)return;
+    const controller=new AbortController();
+    active.current=controller;
+    const timer=setTimeout(()=>controller.abort(),Math.max(15000,pollIntervalMs*pollLimit+10000));
+    setRunning(true);setErrorDetails(null);
+    let current=intent;
+    try{
+      if(!current){
+        current={key:crypto.randomUUID(),failureCode:failureType};
+        // Persist before issuing POST. If storage is unavailable, do not submit.
+        track(current);
       }
-      const data = await res.json();
-      const txnId = data.transactionId;
-      const rootCause: string = data.auditEntry?.root_cause;
-      const actionTaken: string = data.auditEntry?.action_taken;
-      const outcome: string = data.auditEntry?.outcome;
-      const diagnosisConfidence: number = data.auditEntry?.diagnosis_confidence ?? 0;
-      const predictedRecoveryAmount: number = data.auditEntry?.predicted_recovery_amount ?? 0;
-
-      setActiveTxn(txnId);
-      setStep(`2/3: AI Diagnosed: ${rootCause} (Diagnosis confidence: ${(diagnosisConfidence * 100).toFixed(0)}%) → Strategy: ${actionTaken}`);
-
-      await new Promise((r) => setTimeout(r, 1200));
-      onRefresh();
-
-      await new Promise((r) => setTimeout(r, 800));
-      if (outcome === "pending") {
-        setStep(`3/3 Complete: ${txnId} - recovery link sent, awaiting payment. Predicted value: ₹${(predictedRecoveryAmount / 100).toLocaleString("en-IN")} (UNCONFIRMED - open this row and fire a webhook to confirm it for real)`);
-      } else if (outcome === "escalated") {
-        setStep(`3/3 Complete: ${txnId} escalated to human follow-up (Risk/Safety threshold applied)`);
-      } else if (outcome === "skipped") {
-        setStep(`3/3 Complete: ${txnId} - no action taken (Outcome: skipped)`);
-      } else {
-        setStep(`3/3 Complete: ${txnId} processed → Outcome: ${outcome}`);
+      if(!checkOnly||!current.jobId){
+        setStep("Submitting synthetic failure event...");
+        const res=await fetch(API_BASE+"/api/simulation-jobs",{
+          method:"POST",redirect:"error",headers:{"Content-Type":"application/json",Authorization:"Bearer "+getSecret(),"Idempotency-Key":current.key},
+          body:JSON.stringify({failureCode:current.failureCode}),signal:controller.signal
+        });
+        const body=await res.json();
+        if(validId(body.jobId)){
+          if(current.jobId&&current.jobId!==body.jobId)throw new Error("Unexpected job identity.");
+          current={...current,jobId:body.jobId};track(current);
+        }
+        if(res.status===200&&body.status==="completed"&&current.jobId){finish(body,current.jobId);return;}
+        if(res.status===200&&body.status==="failed"&&current.jobId&&body.transactionId===current.jobId){
+          track(null);setStep("Simulation job failed.");setErrorDetails("This original request has reached a terminal failure. No external payment action was performed.");return;
+        }
+        if(res.status!==202||!["queued","processing","retry_wait"].includes(body.status)||!current.jobId||body.transactionId!==current.jobId)
+          throw new Error(body.error||"Submission unavailable. Retry the same submission.");
+        setStep("Queued — waiting for the background worker.");
       }
-      onRefresh();
-      if (onComplete) onComplete();
-    } catch (err) {
-      console.error(err);
-      const errMsg = (err as Error).message || "Unknown error";
-      setErrorDetails(errMsg);
-      setStep("Simulation failed");
-    } finally {
-      setRunning(false);
+      if(current.jobId)await poll(current.jobId,controller.signal);
+    }catch(err){
+      if(active.current===controller){
+        setErrorDetails((err as Error).message||"Status check unavailable.");
+        setStep("Request not confirmed — retry the same submission or check status.");
+      }
+    }finally{
+      clearTimeout(timer);
+      if(active.current===controller){active.current=null;setRunning(false);}
     }
   }
 
+  const state=running?"running":errorDetails?"error":step?.startsWith("Simulation complete")?"success":"idle";
   return (
-    <div style={styles.card}>
-      <div style={styles.header}>
-        <span style={styles.badge}>Live Interactive Demo</span>
-        <h3 style={styles.title}>Autonomous AI Recovery Pipeline</h3>
-      </div>
-      <p style={styles.desc}>
-        Simulate a payment failure and trace how the AI agent autonomously classifies root causes, enforces stopping rules, and executes recovery.
-      </p>
-
-      <div style={styles.controls}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-          <label style={{ fontSize: "0.75rem", color: "var(--paper-muted)" }}>Payment Failure Scenario</label>
+    <section className="panel simulator">
+      <div className="section-heading"><div><h2>Recovery simulator</h2><p>Submit a synthetic failure to the background ML worker.</p></div><span className="scope-tag">Sandbox</span></div>
+      <div className="sim-controls">
+        <div className="sim-field">
+          <label htmlFor="failure-scenario">Payment Failure Scenario</label>
           <select
+            id="failure-scenario"
             value={failureType}
             onChange={(e) => setFailureType(e.target.value)}
-            disabled={running}
-            style={styles.select}
+            disabled={running||!!intent}
           >
             <option value="checkout_abandoned">Checkout Abandoned (UPI)</option>
             <option value="insufficient_funds">Insufficient Funds (Card)</option>
@@ -100,101 +172,34 @@ export function DemoSimulator({ onRefresh, onComplete }: DemoSimulatorProps) {
           </select>
         </div>
 
-        <button onClick={handleSimulateFlow} disabled={running} style={{ ...styles.button, marginTop: "16px" }}>
-          {running ? "Running AI Pipeline..." : "⚡ Run Live Recovery Simulation"}
+        <button onClick={()=>void handleSimulateFlow(false)} disabled={running} className="primary">
+          {running ? "Checking job..." : intent ? "Retry same submission" : "Run recovery simulation"}
         </button>
+        {jobId&&!running&&<button onClick={()=>void handleSimulateFlow(true)}>Check job status</button>}
+        {intent&&!running&&<button onClick={()=>{track(null);setStep("Tracking cleared. A running job is not cancelled.");setErrorDetails(null);}} >Clear tracking</button>}
+      </div>
+
+      <div className="sim-history">
+        <button className="quiet-button" disabled={loadingHistory} onClick={()=>void loadFailedJobs()}>
+          {loadingHistory?"Loading failed jobs...":failedJobs?"Refresh failed jobs":"View failed jobs"}
+        </button>
+        {historyError&&<p role="alert" style={{color:"var(--ledger-red)",fontSize:"0.8rem"}}>{historyError}</p>}
+        {failedJobs&&<div style={{marginTop:"10px",maxHeight:"220px",overflow:"auto"}}>
+          {failedJobs.length===0?<p style={{fontSize:"0.85rem",color:"var(--paper-muted)"}}>No terminal failed jobs.</p>:<table style={{width:"100%",fontSize:"0.8rem",textAlign:"left",color:"var(--paper)"}}>
+            <thead><tr><th>Job ID</th><th>Attempts</th><th>Last failure</th></tr></thead>
+            <tbody>{failedJobs.map(job=><tr key={job.transactionId}><td style={{fontFamily:"var(--font-mono)",wordBreak:"break-all"}}>{job.transactionId}</td><td>{job.attemptCount}/{job.maxAttempts}</td><td>{failureLabels[job.lastError??""]??"Unknown failure"}</td></tr>)}</tbody>
+          </table>}
+        </div>}
       </div>
 
       {step && (
-        <div style={{ ...styles.statusBox, borderLeftColor: errorDetails ? "var(--ledger-red)" : "var(--ledger-green)" }}>
-          <span style={{ ...styles.statusText, color: errorDetails ? "var(--ledger-red)" : "var(--paper)" }}>
+        <div role="status" aria-live="polite" className={"sim-status "+state}>
+          <span className="sim-status-text">
             {step} {errorDetails ? `(${errorDetails})` : ""}
           </span>
-          {activeTxn && !errorDetails && <span style={styles.txnTag}>Txn ID: {activeTxn}</span>}
+          {(jobId||activeTxn) && <span className="sim-job-id">Job ID: {jobId||activeTxn}</span>}
         </div>
       )}
-    </div>
+    </section>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  card: {
-    background: "var(--ink-surface)",
-    border: "1px solid var(--ink-border)",
-    padding: "20px 22px",
-    marginTop: "24px",
-    marginBottom: "12px",
-  },
-  header: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    marginBottom: "6px",
-  },
-  badge: {
-    background: "rgba(198, 138, 53, 0.15)",
-    color: "var(--ledger-amber)",
-    border: "1px solid var(--ledger-amber)",
-    fontSize: "0.7rem",
-    fontFamily: "var(--font-mono)",
-    fontWeight: 600,
-    padding: "2px 8px",
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-  },
-  title: {
-    margin: 0,
-    fontSize: "1.1rem",
-    fontFamily: "var(--font-display)",
-    color: "var(--paper)",
-    fontWeight: 500,
-  },
-  desc: {
-    margin: "0 0 16px 0",
-    fontSize: "0.88rem",
-    color: "var(--paper-muted)",
-  },
-  controls: {
-    display: "flex",
-    gap: "12px",
-    flexWrap: "wrap",
-    alignItems: "center",
-  },
-  select: {
-    background: "var(--ink-bg)",
-    color: "var(--paper)",
-    border: "1px solid var(--ink-border)",
-    padding: "8px 12px",
-    fontSize: "0.85rem",
-    fontFamily: "var(--font-body)",
-    outline: "none",
-  },
-  button: {
-    background: "var(--ledger-green)",
-    color: "var(--paper)",
-    border: "none",
-    padding: "9px 18px",
-    fontSize: "0.85rem",
-    fontFamily: "var(--font-body)",
-    fontWeight: 500,
-    cursor: "pointer",
-  },
-  statusBox: {
-    marginTop: "14px",
-    padding: "10px 14px",
-    background: "var(--ink-bg)",
-    borderLeft: "3px solid var(--ledger-green)",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  statusText: {
-    fontSize: "0.82rem",
-    fontFamily: "var(--font-mono)",
-  },
-  txnTag: {
-    fontSize: "0.78rem",
-    color: "var(--paper-muted)",
-    fontFamily: "var(--font-mono)",
-  },
-};

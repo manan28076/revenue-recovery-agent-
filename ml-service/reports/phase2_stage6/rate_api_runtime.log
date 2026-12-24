@@ -1,0 +1,6 @@
+Simulation API running on http://127.0.0.1:53875
+{"level":"info","event":"simulation_http","observedAt":"2026-12-24T02:03:14.030Z","kind":"http","label":"other","outcome":"success","durationMs":19.25,"statusCode":200,"requestId":"8f7f7d03-c38a-44dc-b512-f634a70145bc"}
+{"level":"info","event":"simulation_http","observedAt":"2026-12-24T02:03:14.064Z","kind":"http","label":"other","outcome":"success","durationMs":1.61,"statusCode":200,"requestId":"1b5c480d-d30f-48a0-bf19-c498b53fe96a"}
+{"level":"info","event":"simulation_http","observedAt":"2026-12-24T02:03:15.214Z","kind":"http","label":"other","outcome":"client_error","durationMs":41.31,"statusCode":409,"requestId":"0035d883-415a-4952-b591-d7289d808931"}
+{"level":"info","event":"simulation_http","observedAt":"2026-12-24T02:03:15.226Z","kind":"http","label":"other","outcome":"client_error","durationMs":1.13,"statusCode":409,"requestId":"6e38acac-4843-47ea-a0c5-7567b6e34145"}
+{"level":"info","event":"simulation_http","observedAt":"2026-12-24T02:03:15.240Z","kind":"http","label":"other","outcome":"success","durationMs":2.44,"statusCode":200,"requestId":"ae7a93bf-df38-4753-81bd-a25be4df35bc"}

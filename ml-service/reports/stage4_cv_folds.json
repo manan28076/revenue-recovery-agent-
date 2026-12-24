@@ -1,0 +1,35 @@
+{
+  "method": "StratifiedGroupKFold on training labels; group=customer_id",
+  "seed": 20261229,
+  "n_folds": 4,
+  "train_rows": 35036,
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "assignments_sha256": "cca750e89fc97f52c96129282e65a6790da2845582d6c1b6ff39b4242904ddec",
+  "customer_overlap": 0,
+  "folds": [
+    {
+      "fold": 0,
+      "rows": 8751,
+      "customers": 1049,
+      "positive_count": 2232
+    },
+    {
+      "fold": 1,
+      "rows": 8766,
+      "customers": 1044,
+      "positive_count": 2237
+    },
+    {
+      "fold": 2,
+      "rows": 8760,
+      "customers": 1052,
+      "positive_count": 2236
+    },
+    {
+      "fold": 3,
+      "rows": 8759,
+      "customers": 1053,
+      "positive_count": 2233
+    }
+  ]
+}

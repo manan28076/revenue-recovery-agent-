@@ -1,0 +1,63 @@
+{
+  "scope": "unchanged frozen synthetic holdouts, no fitting or selection",
+  "model_artifact_sha256": "67e5d59165f1e1c6658dc1f4a5e833ddd8f6426cf1880fdafbe2149b9cee529e",
+  "total_recomputed_predictions": 47440,
+  "datasets": {
+    "standard_test": {
+      "rows": 7440,
+      "maximum_absolute_probability_difference": 1.1102230246251565e-16,
+      "metrics": {
+        "roc_auc": 0.7045467131963139,
+        "average_precision": 0.46280448000233565,
+        "log_loss": 0.5241554125694502,
+        "brier_score": 0.173879287987398,
+        "ece_10_equal_width_bins": 0.006559402167901713
+      }
+    },
+    "lower_recovery": {
+      "rows": 10000,
+      "maximum_absolute_probability_difference": 1.1102230246251565e-16,
+      "metrics": {
+        "roc_auc": 0.7140433145426618,
+        "average_precision": 0.3356867023881122,
+        "log_loss": 0.438538298743025,
+        "brier_score": 0.13750382840925673,
+        "ece_10_equal_width_bins": 0.08917143674372502
+      }
+    },
+    "higher_failure_mix": {
+      "rows": 10000,
+      "maximum_absolute_probability_difference": 1.1102230246251565e-16,
+      "metrics": {
+        "roc_auc": 0.7104096945011739,
+        "average_precision": 0.4298449614809567,
+        "log_loss": 0.5119561663682735,
+        "brier_score": 0.16945153506959126,
+        "ece_10_equal_width_bins": 0.009081753470555651
+      }
+    },
+    "changed_behavior": {
+      "rows": 10000,
+      "maximum_absolute_probability_difference": 1.1102230246251565e-16,
+      "metrics": {
+        "roc_auc": 0.6964839464434325,
+        "average_precision": 0.4616591187582994,
+        "log_loss": 0.5560444005483615,
+        "brier_score": 0.18843622432957555,
+        "ece_10_equal_width_bins": 0.0340861467802829
+      }
+    },
+    "reduced_discount": {
+      "rows": 10000,
+      "maximum_absolute_probability_difference": 1.1102230246251565e-16,
+      "metrics": {
+        "roc_auc": 0.68593860011906,
+        "average_precision": 0.37976603674061243,
+        "log_loss": 0.48792803712671695,
+        "brier_score": 0.15792690062781325,
+        "ece_10_equal_width_bins": 0.045542404039217776
+      }
+    }
+  },
+  "passed": true
+}

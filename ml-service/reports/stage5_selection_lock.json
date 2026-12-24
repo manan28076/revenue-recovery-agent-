@@ -1,0 +1,91 @@
+{
+  "model_version": "recovery-probability-v1.0.0",
+  "family": "xgboost",
+  "calibration_method": "platt",
+  "selected_candidate": "xgboost__platt",
+  "artifact": "recovery_probability_v1.joblib",
+  "artifact_sha256": "67e5d59165f1e1c6658dc1f4a5e833ddd8f6426cf1880fdafbe2149b9cee529e",
+  "dataset_version": "synthetic-v1.0.0",
+  "preprocessing_version": "preprocess-v1.0.0",
+  "raw_features": [
+    "amount_paise",
+    "attempt_count",
+    "days_overdue",
+    "diagnosis_confidence",
+    "frustration_score",
+    "previous_recovery_attempts",
+    "hour_of_day_utc",
+    "status",
+    "failure_code",
+    "root_cause",
+    "payment_method",
+    "checkout_stage",
+    "is_subscription",
+    "customer_payment_history",
+    "recovery_action",
+    "day_of_week_utc"
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "action_contract": {
+    "retry_payment": {
+      "discount_percent": 0,
+      "expiry_hours": 1,
+      "cost_paise": 800
+    },
+    "send_nudge": {
+      "discount_percent": 0,
+      "expiry_hours": 168,
+      "cost_paise": 1500
+    },
+    "nudge_with_discount": {
+      "discount_percent": 15,
+      "expiry_hours": 168,
+      "cost_paise": 1500
+    },
+    "reschedule_mandate": {
+      "discount_percent": 0,
+      "expiry_hours": 72,
+      "cost_paise": 1000
+    }
+  },
+  "selection_report_sha256": "518f73159aa578ee9b7a4993b122660ccb7911f4d6502cad2747568e6c662f10",
+  "validation_predictions_sha256": "4af0bfa508e570201a898d26b4951a52f93e190a6a8bf9fef316d75b26b7e602",
+  "split_manifest_sha256": "962a8bf9695fa5fafe4879ed12a08795a9d549c084baeea02a2a73a24f19516f",
+  "stage4_source": {
+    "artifact_sha256": "db3dcb7e7b076b9a7c402c01dbf0379b73aa1ac7773d94b69d5345beb798fa74",
+    "oof_sha256": "29cf51632c9e4ec71363d5cadd75ee34b436d10838c3fd5b4aacaea23f3777bc"
+  },
+  "dummy_source": {
+    "artifact_sha256": "6770f29365e4d701fce3e812e0cce829ef17114051bac9e6ffdecd8749c0e7ee",
+    "oof_sha256": "4a8801f7cbb235d5434306c19db03daed4b1f2b14e81f204063cb7f7855a6ba2"
+  },
+  "selected_calibrator": {
+    "method": "platt",
+    "fit_rows": 35036,
+    "calibrated_probability_clip": [
+      1e-06,
+      0.999999
+    ],
+    "slope": 1.0199966092897546,
+    "intercept": 0.023128789808338875,
+    "C": 1000
+  },
+  "dependencies": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3",
+    "xgboost": "3.5.0"
+  },
+  "fit_partition": "train OOF",
+  "selection_partition": "validation",
+  "holdout_evaluated_before_lock": false,
+  "roundtrip_probe_rows": 200,
+  "roundtrip_exact": true,
+  "scope": "Eligible synthetic action outcomes; not a real merchant model. No external actions.",
+  "selection_policy": "Immutable checkpoint. Any post-holdout change requires new evaluation data."
+}

@@ -1,0 +1,168 @@
+{
+  "method": "xgboost_tree_shap_grouped_raw_margin_v1",
+  "units": "uncalibrated_log_odds",
+  "model_version": "recovery-probability-v1.0.0",
+  "artifact_sha256": "67e5d59165f1e1c6658dc1f4a5e833ddd8f6426cf1880fdafbe2149b9cee529e",
+  "scope": "synthetic_validation_diagnostic",
+  "sample_seed": 20261224,
+  "sample_rows": 1024,
+  "validation_rows": 7524,
+  "raw_features": 16,
+  "max_abs_additivity_error": 1.7481870600022376e-06,
+  "importance": [
+    {
+      "feature": "recovery_action",
+      "mean_abs_grouped_shap": 0.29928804685992105,
+      "mean_signed_grouped_shap": -0.045207785905653
+    },
+    {
+      "feature": "frustration_score",
+      "mean_abs_grouped_shap": 0.22085951685977534,
+      "mean_signed_grouped_shap": -0.0275312005124988
+    },
+    {
+      "feature": "attempt_count",
+      "mean_abs_grouped_shap": 0.16879408448080824,
+      "mean_signed_grouped_shap": -0.020576282197495743
+    },
+    {
+      "feature": "failure_code",
+      "mean_abs_grouped_shap": 0.14643553474022042,
+      "mean_signed_grouped_shap": -0.040972598637580404
+    },
+    {
+      "feature": "customer_payment_history",
+      "mean_abs_grouped_shap": 0.14144780621150765,
+      "mean_signed_grouped_shap": -0.02109754012831111
+    },
+    {
+      "feature": "amount_paise",
+      "mean_abs_grouped_shap": 0.12824534702633628,
+      "mean_signed_grouped_shap": -0.017213158705317255
+    },
+    {
+      "feature": "hour_of_day_utc",
+      "mean_abs_grouped_shap": 0.05828369042120585,
+      "mean_signed_grouped_shap": -0.0006728915027167659
+    },
+    {
+      "feature": "status",
+      "mean_abs_grouped_shap": 0.04706299636542255,
+      "mean_signed_grouped_shap": -0.0023791651862374863
+    },
+    {
+      "feature": "previous_recovery_attempts",
+      "mean_abs_grouped_shap": 0.039361518887893965,
+      "mean_signed_grouped_shap": 0.0057688666717368164
+    },
+    {
+      "feature": "diagnosis_confidence",
+      "mean_abs_grouped_shap": 0.03791026502238992,
+      "mean_signed_grouped_shap": -0.000990283020712468
+    },
+    {
+      "feature": "root_cause",
+      "mean_abs_grouped_shap": 0.03688077476250484,
+      "mean_signed_grouped_shap": -0.008373756776645536
+    },
+    {
+      "feature": "days_overdue",
+      "mean_abs_grouped_shap": 0.035771272382589814,
+      "mean_signed_grouped_shap": -0.00873845282376351
+    },
+    {
+      "feature": "checkout_stage",
+      "mean_abs_grouped_shap": 0.02448450093248411,
+      "mean_signed_grouped_shap": -0.0026093292199895757
+    },
+    {
+      "feature": "day_of_week_utc",
+      "mean_abs_grouped_shap": 0.015267875511134399,
+      "mean_signed_grouped_shap": 0.001247204958988668
+    },
+    {
+      "feature": "payment_method",
+      "mean_abs_grouped_shap": 0.012833548743955703,
+      "mean_signed_grouped_shap": -9.477651563472023e-05
+    },
+    {
+      "feature": "is_subscription",
+      "mean_abs_grouped_shap": 0.009854217226369144,
+      "mean_signed_grouped_shap": -0.0008573955667898758
+    }
+  ],
+  "example": {
+    "action": "retry_payment",
+    "base_raw_margin": -1.0784800052642822,
+    "raw_margin": 0.5909937620162964,
+    "raw_probability": 0.6435931324958801,
+    "calibrated_probability": 0.6515684007479613,
+    "contributions": [
+      {
+        "feature": "amount_paise",
+        "value": 0.10163507610559464
+      },
+      {
+        "feature": "attempt_count",
+        "value": 0.008228118531405926
+      },
+      {
+        "feature": "days_overdue",
+        "value": 0.02354227751493454
+      },
+      {
+        "feature": "diagnosis_confidence",
+        "value": 0.06296547502279282
+      },
+      {
+        "feature": "frustration_score",
+        "value": 0.43679592036642134
+      },
+      {
+        "feature": "previous_recovery_attempts",
+        "value": -0.05229099374264479
+      },
+      {
+        "feature": "hour_of_day_utc",
+        "value": -0.08170380303636193
+      },
+      {
+        "feature": "status",
+        "value": 0.0046631270088255405
+      },
+      {
+        "feature": "failure_code",
+        "value": 0.7151025062776171
+      },
+      {
+        "feature": "root_cause",
+        "value": 0.09453634306555614
+      },
+      {
+        "feature": "payment_method",
+        "value": -0.03040545666590333
+      },
+      {
+        "feature": "checkout_stage",
+        "value": 0.02943268246599473
+      },
+      {
+        "feature": "is_subscription",
+        "value": 0.004669048823416233
+      },
+      {
+        "feature": "customer_payment_history",
+        "value": 0.2641397911393142
+      },
+      {
+        "feature": "recovery_action",
+        "value": 0.08822388388216496
+      },
+      {
+        "feature": "day_of_week_utc",
+        "value": -6.034949910826981e-05
+      }
+    ]
+  },
+  "limitation": "Mean absolute sums of transformed-column TreeSHAP within each raw feature. This is not group Shapley recomputation, causal importance, probability-point change, or real-merchant validation. No model refit, selection, or holdout tuning."
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { BaselineComparison } from "../types";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
+import {API_BASE,apiFetch} from "../api";
 
 function formatInr(paise: number): string {
   return `₹${Math.round(paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
@@ -11,7 +11,7 @@ export function BaselineEval() {
   const [notReady, setNotReady] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/baseline-report`)
+    apiFetch(`${API_BASE}/api/baseline-report`)
       .then((res) => {
         if (!res.ok) throw new Error("not ready");
         return res.json();

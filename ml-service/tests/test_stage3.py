@@ -71,12 +71,30 @@ def test_real_split_locked_and_no_customer_overlap(train,val):
     with pytest.raises(ValueError,match="locked"):
         load_partition("test")
 
-def test_locked_split_reproducible_and_no_silent_repartition():
-    before=sha256_file(SPLIT_DIR/"split_assignments.csv")
-    assert create_splits()["assignment_sha256"]==before
-    with pytest.raises(ValueError,match="refuse"):
-        create_splits(seed=123)
-    assert sha256_file(SPLIT_DIR/"split_assignments.csv")==before
+def test_locked_split_reproducible_and_no_silent_repartition(monkeypatch):
+    paths = [SPLIT_DIR/"split_assignments.csv", SPLIT_DIR/"split_manifest.json"]
+    before = {p: sha256_file(p) for p in paths}
+    def reject_write(*args, **kwargs):
+        raise AssertionError("Locked split replay must not write files")
+    with monkeypatch.context() as m:
+        m.setattr(Path, "write_text", reject_write)
+        m.setattr(Path, "write_bytes", reject_write)
+        assert create_splits()["assignment_sha256"] == before[paths[0]]
+        with pytest.raises(ValueError, match="refuse"):
+            create_splits(seed=123)
+    assert {p: sha256_file(p) for p in paths} == before
+
+
+def test_fresh_split_manifest_has_portable_bytes_and_rejects_changed_line_endings(tmp_path):
+    create_splits(out=tmp_path)
+    for name in ("split_assignments.csv", "split_manifest.json"):
+        assert (tmp_path/name).read_bytes() == (SPLIT_DIR/name).read_bytes()
+    p = tmp_path/"split_manifest.json"
+    windows_bytes = p.read_bytes().replace(b"\n", b"\r\n")
+    p.write_bytes(windows_bytes)
+    with pytest.raises(ValueError, match="refuse"):
+        create_splits(out=tmp_path)
+    assert p.read_bytes() == windows_bytes
 
 def test_no_metadata_or_target_in_predictor_frame(train):
     x=feature_frame(train)

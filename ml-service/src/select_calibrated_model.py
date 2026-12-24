@@ -45,7 +45,13 @@ def load_final_model():
         or lock["split_manifest_sha256"] != sha256_file(SPLIT_DIR/"split_manifest.json")):
         raise ValueError("Final model integrity or selection lock mismatch")
     # Only load trusted local joblib artifacts. A hash is not a sandbox.
-    model=joblib.load(FINAL)
+    from .portable_model import FINAL_SHA, load_portable_final_model
+    # The released XGBoost snapshot has a native equivalent. Do not unpickle
+    # its platform-specific booster or bypass portable integrity checks.
+    if lock["artifact_sha256"] == FINAL_SHA:
+        model = load_portable_final_model(lock)
+    else:
+        model = joblib.load(FINAL)
     if model.model_version != MODEL_VERSION or model.calibrator.method != lock["calibration_method"]:
         raise ValueError("Final wrapper metadata mismatch")
     return model,lock

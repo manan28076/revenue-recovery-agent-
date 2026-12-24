@@ -1,0 +1,6 @@
+{
+  "validation_rows": 7524,
+  "native_booster_identical": true,
+  "raw_and_calibrated_predictions_exact": true,
+  "component_sha256": "dafe8fe68fabc13e7a03f3aaa09f6d4ffed5865e9748cf7cb84a166120168309"
+}

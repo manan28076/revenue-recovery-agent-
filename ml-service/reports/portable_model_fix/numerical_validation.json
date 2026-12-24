@@ -1,0 +1,41 @@
+{
+  "scope": "Synthetic frozen inference and in-memory validation-only refits",
+  "reference_environment": "Linux x86_64 Python 3.12.16 xgboost-cpu 3.5.0",
+  "pytest": {
+    "passed": 113,
+    "failed": 0,
+    "warnings": 1,
+    "strict_original_refit_required": true
+  },
+  "refit": {
+    "validation_rows": 7524,
+    "same_environment_max_abs_difference": 0.0,
+    "original_checkpoint_max_abs_difference": 0.0,
+    "fresh_validation": {
+      "log_loss": 0.5234772500636682,
+      "roc_auc": 0.7052909887904155,
+      "brier_score": 0.17396325965710435
+    },
+    "frozen_validation": {
+      "log_loss": 0.5234772500636682,
+      "roc_auc": 0.7052909887904155,
+      "brier_score": 0.17396325965710435
+    },
+    "require_reference_match": true
+  },
+  "strict_holdouts": {
+    "rows": 47440,
+    "max_abs_difference": 1.1102230246251565e-16,
+    "passed": true
+  },
+  "previous_windows_observation": {
+    "passed": 107,
+    "failed": 4,
+    "validation_rows": 7524,
+    "raw_max_abs_difference": 2.98023224e-08,
+    "calibrated_max_abs_difference": 3.0334355e-08,
+    "refit_probe_rows": 200,
+    "refit_max_abs_difference": 0.10003701
+  },
+  "updated_windows_result": "pending user verification"
+}

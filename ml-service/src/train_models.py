@@ -220,6 +220,10 @@ def load_trusted_model(family: str):
         raise ValueError("Model metadata/artifact hash mismatch")
     # Only load locally generated, trusted joblib files. SHA integrity does not
     # make untrusted pickle files safe.
+    if family == "xgboost":
+        from .portable_model import BASE_SHA, load_portable_base_model
+        if meta["artifact_sha256"] == BASE_SHA:
+            return load_portable_base_model(meta), meta
     return joblib.load(path),meta
 
 def main():

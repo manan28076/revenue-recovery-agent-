@@ -10,6 +10,7 @@ from src.config import TARGET, FEATURE_COLUMNS
 from src.preprocess import feature_frame, REPORTS
 from src.split_data import SPLIT_DIR, load_partition, sha256_file
 from src.model_metrics import positive_probability
+from src.model_reproducibility import assert_portable_probabilities
 from src.train_models import load_trusted_model
 from src.select_calibrated_model import (load_final_model, select_and_lock, LOCK, SELECTION, FINAL,
                                           VALIDATION_PREDICTIONS, read_json)
@@ -95,7 +96,7 @@ def test_final_wrapper_probabilities_match_frozen_validation(val):
         result=model.predict_proba(x)
     assert result.shape==(len(val),2)
     np.testing.assert_allclose(result.sum(axis=1),1)
-    np.testing.assert_allclose(result[:,1],expected[lock["selected_candidate"]],rtol=1e-9,atol=1e-10)
+    assert_portable_probabilities(result[:,1], expected[lock["selected_candidate"]])
     with pytest.raises(ValueError):model.predict_proba(x.assign(recovery_success=1))
 
 @pytest.mark.parametrize("family",["logistic_regression","xgboost"])

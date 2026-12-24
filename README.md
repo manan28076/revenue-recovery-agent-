@@ -82,6 +82,8 @@ python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
+For a Windows or cross-platform startup, the frozen v1 model uses the native XGBoost UBJ estimator and separately saved fitted preprocessing/calibration components. This avoids deserializing the original XGBoost memory snapshot while retaining its integrity lock and prediction behavior. See [model portability](docs/MODEL_PORTABILITY.md). Confirm `GET http://127.0.0.1:8001/health` reports `status: ready` before starting the remaining services.
+
 Terminal 2 — durable worker, from repository root:
 
 ```bash

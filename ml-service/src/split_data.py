@@ -87,10 +87,15 @@ def create_splits(raw: Path = RAW, raw_manifest: Path = RAW_MANIFEST,
         "customer_overlap": 0, "transaction_overlap": 0, "fit_partition": "train",
         "test_policy": "Only unlock for final post-selection evaluation. No stage-3 test EDA or transformation.",
         "scope": "Grouped synthetic customer holdout, not temporal prospective or real-world validation."}
-    if meta_path.exists() and json.loads(meta_path.read_text()) != meta:
-        raise ValueError("Existing split manifest differs")
-    assign_path.write_bytes(encoded)
-    meta_path.write_text(json.dumps(meta, indent=2)+"\n")
+    manifest_bytes = (json.dumps(meta, indent=2)+"\n").encode("utf-8")
+    if meta_path.exists() and meta_path.read_bytes() != manifest_bytes:
+        raise ValueError("Existing split manifest differs; refuse to change the locked split")
+    # An identical replay must be read-only. Writing text on Windows can
+    # convert LF to CRLF and invalidate the hashes in the model selection lock.
+    if not assign_path.exists():
+        assign_path.write_bytes(encoded)
+    if not meta_path.exists():
+        meta_path.write_bytes(manifest_bytes)
     return meta
 
 def load_partition(partition: str, *, allow_test: bool = False, raw: Path = RAW,

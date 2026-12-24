@@ -1,0 +1,4 @@
+# Preserve exact byte sequences of frozen model inputs and evaluation evidence.
+ml-service/data/** -text
+ml-service/reports/** -text
+ml-service/artifacts/** -text

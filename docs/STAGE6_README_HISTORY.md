@@ -1,6 +1,6 @@
 # Phase 2 — Stage 6 (local security and deployment readiness)
 
-**Local synthetic simulation only.** All API data is access-controlled, no external payment or LLM credential is accepted by the supported runnable entrypoints, and the real webhook, payment link and external Q&A routes are disabled. The locked Phase 1 ML model is unchanged. Earlier sections are historical; follow this section for current operation. See [Stage 6 report](PHASE_2_STAGE6_REPORT.md).
+**Local synthetic simulation only.** All API data is access-controlled, no external payment or LLM credential is accepted by the supported runnable entrypoints, and the real webhook, payment link and external Q&A routes are disabled. The locked Phase 1 ML model is unchanged. Earlier sections are historical; follow this section for current operation. See [Stage 6 report](reports/PHASE_2_STAGE6_REPORT.md).
 
 ## Verified architecture
 
@@ -93,7 +93,7 @@ The native acceptance creates its own disposable fresh PostgreSQL and Redis proc
 
 # Phase 2 — Stage 5 (observability and monitored load)
 
-**Synthetic local prototype only.** Stage 5 adds measured operational visibility to the v3 durable queue; it does not change the trained model or execute payments. Read [Stage 5 report](PHASE_2_STAGE5_REPORT.md) for the observed load test and fault checks.
+**Synthetic local prototype only.** Stage 5 adds measured operational visibility to the v3 durable queue; it does not change the trained model or execute payments. Read [Stage 5 report](reports/PHASE_2_STAGE5_REPORT.md) for the observed load test and fault checks.
 
 ## Operations tab
 With the local simulation API, Redis, PostgreSQL, FastAPI and `npm run worker:simulation` running, open the dashboard and select **Operations**. Enter the local simulation admin secret. The tab is independent of the recovery report, and polls an authenticated endpoint every five seconds:
@@ -119,7 +119,7 @@ Historical Stage 1–4 fixture gates remain available. No live credentials or re
 
 # Phase 2 — Stage 4 (fault tolerance and durable job recovery)
 
-**Synthetic local prototype only.** Stage 4 supersedes the Stage 3 queue/retry limitations described in the historical sections. Normal application requests now create the PostgreSQL admission and workflow in one transaction; Redis is a disposable delivery mechanism, not the source of retry or terminal state. See [Stage 4 report](PHASE_2_STAGE4_REPORT.md).
+**Synthetic local prototype only.** Stage 4 supersedes the Stage 3 queue/retry limitations described in the historical sections. Normal application requests now create the PostgreSQL admission and workflow in one transaction; Redis is a disposable delivery mechanism, not the source of retry or terminal state. See [Stage 4 report](reports/PHASE_2_STAGE4_REPORT.md).
 
 ## Local worker and API
 Use the example simulation environment, installed locked dependencies and local migration history. Start the local ML service, API and `npm run worker:simulation`. The worker uses queue namespace `recovery-simulation-v3`. Existing v2 queued jobs are not compatible. Never use live credentials or real payment services. On migration, historical committed requests are marked completed; historical unresolved requests are flagged terminal `legacy_unresolved` for review rather than automatically given a new attempt allowance.
@@ -144,7 +144,7 @@ No model retraining or changed evaluation results; all original ML artifacts and
 
 # Phase 2 — Stage 3 (durable idempotency and concurrent budget reservations)
 
-**Local synthetic recovery only.** Stage 3 supersedes the single-worker limitations and pending PostgreSQL verification described in the historical sections below. Actual PostgreSQL 16.11, Redis 7.2.11, Express, BullMQ, and the frozen FastAPI model were tested together on disposable loopback services. See [Stage 3 report](PHASE_2_STAGE3_REPORT.md).
+**Local synthetic recovery only.** Stage 3 supersedes the single-worker limitations and pending PostgreSQL verification described in the historical sections below. Actual PostgreSQL 16.11, Redis 7.2.11, Express, BullMQ, and the frozen FastAPI model were tested together on disposable loopback services. See [Stage 3 report](reports/PHASE_2_STAGE3_REPORT.md).
 
 - POST `/api/simulation-jobs` requires a lowercase UUID v4 `Idempotency-Key`. Same key and normalized input reuse the original synthetic event and job ID; changed input returns 409. The dashboard saves the key and input before sending, then retries the same intent after an ambiguous response.
 - The PostgreSQL request row is the durable admission record. The worker validates the entire event against it. A committed audit is returned from PostgreSQL even if the Redis job has expired.
@@ -162,7 +162,7 @@ The runner starts an isolated temporary PostgreSQL cluster (localhost port 55432
 
 # Phase 2 — Stage 2 (Redis + BullMQ background jobs)
 
-**Real Redis/BullMQ acceptance passed. PostgreSQL acceptance remains pending until the end of Phase 2.** See [Stage 2 report](PHASE_2_STAGE2_REPORT.md) for real results, limitations and reproducibility. Simulation only; no live payments, links, merchant contact or external integrations.
+**Real Redis/BullMQ acceptance passed. PostgreSQL acceptance remains pending until the end of Phase 2.** See [Stage 2 report](reports/PHASE_2_STAGE2_REPORT.md) for real results, limitations and reproducibility. Simulation only; no live payments, links, merchant contact or external integrations.
 
 The dashboard submits a synthetic event to `POST /api/simulation-jobs`, receives HTTP 202, then polls `GET /api/simulation-jobs/:id` until a worker completes or fails. The worker reuses the frozen ML model and Stage 1 transactional persistence. Redis uses append-only persistence; a graceful broker restart preserved queued work in the actual isolation test. One worker instance only until cross-instance budget reservation is implemented.
 
@@ -182,7 +182,7 @@ For later local app verification, the updated Compose file binds development Pos
 
 # Phase 2 — Stage 1 (database reliability)
 
-**Implementation and fixture verification complete; real PostgreSQL acceptance pending.** Read [the Stage 1 report](PHASE_2_STAGE1_REPORT.md). This checkpoint preserves the frozen Phase 1 model and uses simulation only.
+**Implementation and fixture verification complete; real PostgreSQL acceptance pending.** Read [the Stage 1 report](reports/PHASE_2_STAGE1_REPORT.md). This checkpoint preserves the frozen Phase 1 model and uses simulation only.
 
 The local simulation route persists event and audit in one transaction; outcomes and overrides use version-checked writes, and override history commits with the mutation. Migrations introduce database-side integrity safeguards; real SQL execution has not been verified in this environment.
 
@@ -223,7 +223,7 @@ The backend defaults to that local address and 2500 ms inference deadline. It ve
 
 ## Final evaluation and evidence
 
-All seven stages are complete within the **offline simulation scope**. Read [the final report](PHASE_1_FINAL_REPORT.md) and [the stage history](PHASE_1_PROGRESS.md).
+All seven stages are complete within the **offline simulation scope**. Read [the final report](reports/PHASE_1_FINAL_REPORT.md) and [the stage history](reports/PHASE_1_PROGRESS.md).
 
 - Frozen XGBoost + Platt: ROC-AUC 0.7045, log loss 0.5242, Brier 0.1739 on 7,440 synthetic unseen-customer test rows.
 - 50,000 fresh synthetic policy events across five scenarios: standard capped expected net value +34.22% vs guarded retry and +13.38% vs legacy heuristic. These are model-based expectations, not actual recovered revenue. Reduced discount response yields a paired simulated difference interval vs retry spanning zero.

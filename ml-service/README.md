@@ -1,34 +1,34 @@
 # Phase 2 — Stage 6 (local security acceptance)
 
-The frozen ML model and all training/evaluation data and notebooks remain unchanged. The new native gate runs this actual FastAPI service, a durable worker, API, PostgreSQL and Redis on isolated loopback ports. See [Stage 6 report](../PHASE_2_STAGE6_REPORT.md). No live payment or external LLM credentials.
+The frozen ML model and all training/evaluation data and notebooks remain unchanged. The new native gate runs this actual FastAPI service, a durable worker, API, PostgreSQL and Redis on isolated loopback ports. See [Stage 6 report](../docs/reports/PHASE_2_STAGE6_REPORT.md). No live payment or external LLM credentials.
 
 # Phase 2 Stage 5 monitoring and load test
 
-The frozen model, all training/evaluation data and notebooks are unchanged. The API probes this service's local `/health` endpoint and verifies the expected model version/hash. Worker-side inference timing measures actual local HTTP calls. The native test runner is `python -m src.phase2_stage5_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 5 report](../PHASE_2_STAGE5_REPORT.md). No real payments or production capacity is claimed.
+The frozen model, all training/evaluation data and notebooks are unchanged. The API probes this service's local `/health` endpoint and verifies the expected model version/hash. Worker-side inference timing measures actual local HTTP calls. The native test runner is `python -m src.phase2_stage5_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 5 report](../docs/reports/PHASE_2_STAGE5_REPORT.md). No real payments or production capacity is claimed.
 
 ---
 
 # Phase 2 Stage 4 native fault injection
 
-Frozen training data, model artifacts and notebooks unchanged. Run `python -m src.phase2_stage4_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server` inside the active ML environment with Node dependencies installed. The real model is exercised through a local fault proxy; failures are not faked successful inference. See [Stage 4 report](../PHASE_2_STAGE4_REPORT.md).
+Frozen training data, model artifacts and notebooks unchanged. Run `python -m src.phase2_stage4_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server` inside the active ML environment with Node dependencies installed. The real model is exercised through a local fault proxy; failures are not faked successful inference. See [Stage 4 report](../docs/reports/PHASE_2_STAGE4_REPORT.md).
 
 ---
 
 # Phase 2 Stage 3 real database and multi-worker acceptance
 
-No ML artifact, training data, notebook, or holdout metrics changed. With installed Node and Python dependencies, run from this directory: `python -m src.phase2_stage3_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 3 report](../PHASE_2_STAGE3_REPORT.md) for actual results and limits. The earlier Stage 1 PostgreSQL gate now passes in a separate disposable database, and Stage 3 tests real PostgreSQL, Redis and two independent worker processes.
+No ML artifact, training data, notebook, or holdout metrics changed. With installed Node and Python dependencies, run from this directory: `python -m src.phase2_stage3_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 3 report](../docs/reports/PHASE_2_STAGE3_REPORT.md) for actual results and limits. The earlier Stage 1 PostgreSQL gate now passes in a separate disposable database, and Stage 3 tests real PostgreSQL, Redis and two independent worker processes.
 
 ---
 
 # Phase 2 Stage 2 queue acceptance
 
-The frozen model and synthetic holdouts remain unchanged. Run `python -m src.phase2_stage2_verify` with Docker or `python -m src.phase2_stage2_verify --redis-binary /path/to/redis-server` with a native Redis executable. The acceptance now starts real Redis/BullMQ/Express/ML, uses in-memory Prisma only, and tests a graceful Redis AOF restart. See [Stage 2 report](../PHASE_2_STAGE2_REPORT.md). Real PostgreSQL remains pending.
+The frozen model and synthetic holdouts remain unchanged. Run `python -m src.phase2_stage2_verify` with Docker or `python -m src.phase2_stage2_verify --redis-binary /path/to/redis-server` with a native Redis executable. The acceptance now starts real Redis/BullMQ/Express/ML, uses in-memory Prisma only, and tests a graceful Redis AOF restart. See [Stage 2 report](../docs/reports/PHASE_2_STAGE2_REPORT.md). Real PostgreSQL remains pending.
 
 ---
 
 # Phase 2 Stage 1 database test runner
 
-Phase 1 model/data unchanged. See [Stage 1 report](../PHASE_2_STAGE1_REPORT.md). With the local virtual environment active, `python -m src.phase2_stage1_verify` runs the HTTP/fixture smoke; `python -m src.phase2_stage1_verify --postgres` needs Docker and runs the new isolated PostgreSQL schema and acceptance checks. Actual PostgreSQL testing remains blocked in this execution environment.
+Phase 1 model/data unchanged. See [Stage 1 report](../docs/reports/PHASE_2_STAGE1_REPORT.md). With the local virtual environment active, `python -m src.phase2_stage1_verify` runs the HTTP/fixture smoke; `python -m src.phase2_stage1_verify --postgres` needs Docker and runs the new isolated PostgreSQL schema and acceptance checks. Actual PostgreSQL testing remains blocked in this execution environment.
 
 ---
 
@@ -183,4 +183,4 @@ python -m src.stage7_smoke
 python -m src.stage7_latency
 python -m src.build_stage7_notebooks --in-process
 ```
-The benchmark covers 50,000 fresh synthetic contexts, five scenarios, five new worlds per scenario; it uses a latent simulator independent of prediction scores and common random outcome draws. The primary comparison applies the same virtual daily budget and eligibility to every policy. A complete rerun was byte-identical. See the two final notebooks and [the final report](../PHASE_1_FINAL_REPORT.md) for actual values, paired simulation intervals, latency method and limits. Model selection is not repeated. Standalone Jupyter failed to start in this environment; all cells were executed with IPython in-process. 104 Python tests passed. Actual HTTP integration uses in-memory Prisma only; actual PostgreSQL migration and concurrent database reservation are not verified. No actual revenue or production performance claims.
+The benchmark covers 50,000 fresh synthetic contexts, five scenarios, five new worlds per scenario; it uses a latent simulator independent of prediction scores and common random outcome draws. The primary comparison applies the same virtual daily budget and eligibility to every policy. A complete rerun was byte-identical. See the two final notebooks and [the final report](../docs/reports/PHASE_1_FINAL_REPORT.md) for actual values, paired simulation intervals, latency method and limits. Model selection is not repeated. Standalone Jupyter failed to start in this environment; all cells were executed with IPython in-process. 104 Python tests passed. Actual HTTP integration uses in-memory Prisma only; actual PostgreSQL migration and concurrent database reservation are not verified. No actual revenue or production performance claims.

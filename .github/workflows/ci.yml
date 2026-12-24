@@ -2,25 +2,100 @@ name: CI
 
 on:
   push:
-    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  test:
+  node:
+    name: Backend and dashboard
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22.x'
-        cache: 'npm'
-    - run: npm ci
-    - run: npm test
-      env:
-        GEMINI_API_KEY: "dummy_key_for_tests"
-    - run: npx tsc --noEmit
-    - run: cd dashboard && npm ci
-    - run: cd dashboard && npm test
-    - run: cd dashboard && npm run build
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dashboard/package-lock.json
+      - run: npm ci
+      - name: Backend tests (no services or credentials)
+        run: npm test
+      - run: npm run verify:types
+      - run: npm --prefix dashboard ci
+      - run: npm --prefix dashboard test
+      - run: npm --prefix dashboard run build
+      - name: Check recorded demo assets are shipped
+        run: |
+          test -s dashboard/dist/demo.html
+          test -s dashboard/dist/demo-explanation.webp
+
+  services:
+    name: PostgreSQL and Redis integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: recovery
+          POSTGRES_PASSWORD: recovery_dev_pw
+          POSTGRES_DB: revenue_recovery
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U recovery -d revenue_recovery"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7.2.11-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+      - run: npm ci
+      - name: Generate disposable local configuration
+        run: npm run local:setup
+      - run: npm run db:migrate
+      - run: npm run verify:db
+      - run: npm run verify:queue
+
+  ml:
+    name: Python and frozen model
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: ml-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ml-service/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m src.phase2_stage7_model_verify --portable

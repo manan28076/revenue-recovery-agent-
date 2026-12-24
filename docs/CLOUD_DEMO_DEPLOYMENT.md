@@ -144,3 +144,19 @@ operator credentials. If any step fails, keep previous deployments unchanged.
   script syntax checked. Docker and cloud-specific managed networking still
   require real deployment tests. No model retraining, migration SQL changes,
   old deployment changes, or payment operations were performed.
+
+## Hosted checkpoint — 24 December 2026
+
+The maintainer demonstrated the new Render backend at
+https://revenue-recovery-demo-api.onrender.com and the new Vercel dashboard at
+https://revenue-recovery-demo-alpha.vercel.app. The deployment logs showed
+successful migrations, locked synthetic model readiness and
+`combined_simulation_ready`. A subsequent dashboard session completed a
+synthetic decision and displayed its TreeSHAP explanation
+([recorded screenshot](../dashboard/public/demo-explanation.webp)).
+The historical native checkpoint above describes the pre-deployment test
+environment. Continuous uptime, external validation, cloud load and the complete
+hosted test matrix have not been independently verified. No real payment
+operations are supported. Keep the operator credential private and issue viewer
+access only deliberately. Free-tier resource expiration and cold starts still
+apply.

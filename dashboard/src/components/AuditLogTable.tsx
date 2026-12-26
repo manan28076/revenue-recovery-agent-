@@ -1,3 +1,4 @@
+import {Icon} from "./Icon";
 import {DecisionExplanation} from "./DecisionExplanation";
 import React, { useEffect, useMemo, useState } from "react";
 import type { AuditLogRow } from "../types";
@@ -79,7 +80,7 @@ function DetailRow({ row, onRefresh, canMutate }: { row: AuditLogRow; onRefresh?
       });
       if (!res.ok) {
         const text = await res.text();
-        throw new Error(res.status === 404 ? "Backend API not running on :4000" : `HTTP ${res.status}: ${text}`);
+        throw new Error(res.status === 404 ? "Override endpoint unavailable." : `HTTP ${res.status}: ${text}`);
       }
       setActionStatus(label);
       setOverrideReason("");
@@ -98,6 +99,7 @@ function DetailRow({ row, onRefresh, canMutate }: { row: AuditLogRow; onRefresh?
     <tr className="detail-row">
       <td colSpan={8}>
         <div className="detail-content">
+          <div className="detail-identity"><div><span className="detail-label">Decision details</span><span className="mono">{row.transactionId}</span></div><span className={"outcome-pill "+row.outcome}><i/>{humanizeOutcome(row.outcome)}</span></div>
           <div className="detail-block">
             <span className="detail-label">Why this diagnosis</span>
             <p>{row.classifierReasoning}</p>
@@ -115,9 +117,7 @@ function DetailRow({ row, onRefresh, canMutate }: { row: AuditLogRow; onRefresh?
             <span className="detail-label">Why this action</span>
             <p>{row.strategyReasoning}</p>
             {row.expectedRecoveryValue != null && row.interventionCost != null && row.expectedNetValue != null && (
-              <p style={{ fontSize: "0.78rem", color: "var(--paper-muted)" }}>
-                Expected recovery value: {formatInr(row.expectedRecoveryValue)} · Intervention cost: {formatInr(row.interventionCost)} · Expected net value: {formatInr(row.expectedNetValue)}
-              </p>
+              <div className="decision-equation"><div><small>Expected recovery value</small><strong>{formatInr(row.expectedRecoveryValue)}</strong></div><span>−</span><div><small>Intervention cost</small><strong>{formatInr(row.interventionCost)}</strong></div><span>=</span><div><small>Expected net value</small><strong>{formatInr(row.expectedNetValue)}</strong></div></div>
             )}
           </div>
           <div className="detail-block">
@@ -254,36 +254,37 @@ function DetailRow({ row, onRefresh, canMutate }: { row: AuditLogRow; onRefresh?
 
 const btnStyle: React.CSSProperties = {fontSize:"0.8rem"};
 const PAGE_SIZE=10;
-export function AuditLogTable({ rows, onRefresh,canMutate=false }: { rows: AuditLogRow[]; onRefresh?: () => void;canMutate?:boolean }) {
-  const [expanded,setExpanded]=useState<string|null>(null);
-  const [query,setQuery]=useState("");
-  const [outcome,setOutcome]=useState("all");
+export function AuditLogTable({ rows, onRefresh,canMutate=false,initialOutcome="all",initialTransaction="",reviewMode=false }: { rows: AuditLogRow[]; onRefresh?: () => void;canMutate?:boolean;initialOutcome?:string;initialTransaction?:string;reviewMode?:boolean }) {
+  const [expanded,setExpanded]=useState<string|null>(initialTransaction||null);
+  const [query,setQuery]=useState(initialTransaction);
+  const [exactTransaction,setExactTransaction]=useState(initialTransaction);
+  const [outcome,setOutcome]=useState(initialOutcome);
   const [page,setPage]=useState(0);
   const filtered=useMemo(()=>rows.filter(r=>{
     const needle=query.trim().toLowerCase();
-    return (outcome==="all"||r.outcome===outcome)&&(!needle||[r.transactionId,r.rootCause,humanizeRootCause(r.rootCause),r.actionTaken,humanizeAction(r.actionTaken),humanizeOutcome(r.outcome)].some(v=>v.toLowerCase().includes(needle)));
-  }),[rows,query,outcome]);
+    return (outcome==="all"||r.outcome===outcome)&&(exactTransaction?r.transactionId===exactTransaction:!needle||[r.transactionId,r.rootCause,humanizeRootCause(r.rootCause),r.actionTaken,humanizeAction(r.actionTaken),humanizeOutcome(r.outcome)].some(v=>v.toLowerCase().includes(needle)));
+  }),[rows,query,outcome,exactTransaction]);
   const pageCount=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
   const currentPage=Math.min(page,pageCount-1);
   const visible=filtered.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE);
   useEffect(()=>{if(page>=pageCount)setPage(pageCount-1);},[page,pageCount]);
   const reset=()=>{setPage(0);setExpanded(null);};
   return <section className="audit-table-wrap panel">
-    <div className="section-heading"><div><h2>Decision records</h2><p>Selected-action probabilities are ML estimates, not actual recovery rates.</p></div><span className="record-count">{rows.length.toLocaleString("en-IN")} records</span></div>
-    <div className="table-tools"><label>Search decisions<input type="search" placeholder="Transaction ID, reason or action" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label>Outcome<select value={outcome} onChange={e=>{setOutcome(e.target.value);reset();}}><option value="all">All outcomes</option>{["pending","recovered","failed","escalated","skipped"].map(v=><option key={v} value={v}>{humanizeOutcome(v)}</option>)}</select></label>{(query||outcome!=="all")&&<button onClick={()=>{setQuery("");setOutcome("all");reset();}}>Clear filters</button>}</div>
-    <div className="table-container"><table className="audit-table"><thead><tr><th aria-label="Expand"></th><th>Transaction</th><th>Root cause</th><th>Selected action</th><th className="num-cell">Recovery probability</th><th className="num-cell">Expected net value</th><th className="num-cell">Recovered / predicted</th><th>Outcome</th></tr></thead>
+    <div className="section-heading"><div><h2>{reviewMode?"Review queue":"Decision records"}</h2><p>{reviewMode?"Inspect escalated or failed cases before recording an override.":"Selected-action probabilities are ML estimates, not actual recovery rates."}</p></div><span className="record-count">{rows.length.toLocaleString("en-IN")} records</span></div>
+    <div className="table-tools"><label>Search decisions<div className="search-field"><Icon name="search" size={16}/><input type="search" placeholder="Transaction ID, reason or action" value={query} onChange={e=>{setQuery(e.target.value);setExactTransaction("");reset();}}/></div></label><label>Outcome<select value={outcome} onChange={e=>{setOutcome(e.target.value);reset();}}><option value="all">All outcomes</option>{["pending","recovered","failed","escalated","skipped"].map(v=><option key={v} value={v}>{humanizeOutcome(v)}</option>)}</select></label>{(query||outcome!=="all")&&<button onClick={()=>{setQuery("");setExactTransaction("");setOutcome("all");reset();}}>Clear filters</button>}</div>
+    <p className="table-scroll-hint">Scroll horizontally to see all decision fields.</p><div className="table-container" role="region" aria-label="Decision records table" tabIndex={0}><table className="audit-table"><thead><tr><th aria-label="Expand"></th><th>Transaction</th><th>Root cause</th><th>Selected action</th><th className="num-cell">Recovery probability</th><th className="num-cell">Expected net value</th><th className="num-cell">Recovered / predicted</th><th>Outcome</th></tr></thead>
       <tbody>{visible.map(r=>{
         const isOpen=expanded===r.transactionId;
         return <React.Fragment key={r.transactionId}><tr className={"audit-row"+(isOpen?" expanded":"")} onClick={()=>setExpanded(isOpen?null:r.transactionId)}>
           <td className="expand-arrow"><button type="button" aria-label={isOpen?"Collapse decision details":"Expand decision details"} aria-expanded={isOpen} onClick={e=>{e.stopPropagation();setExpanded(isOpen?null:r.transactionId);}}>{isOpen?"−":"+"}</button></td>
-          <td className="txn-cell"><span className="mono">{r.transactionId}</span><small>{r.executionMode==="simulation"?"Simulation":r.executionMode??"Legacy"} · {formatInr(r.paymentEvent.amount)}</small></td>
+          <td className="txn-cell"><span className="mono" title={r.transactionId}>{r.transactionId}</span><small>{r.executionMode==="simulation"?"Simulation":r.executionMode??"Legacy"} · {formatInr(r.paymentEvent.amount)}</small></td>
           <td>{humanizeRootCause(r.rootCause)}</td><td>{humanizeAction(r.actionTaken)}</td>
-          <td className="num-cell">{r.recoveryProbability==null?"—":(r.recoveryProbability*100).toFixed(0)+"%"+(r.probabilitySource==="ml_synthetic"?"":" (legacy)")}</td>
+          <td className="num-cell"><div className="probability-cell">{r.recoveryProbability==null?"—":<><span>{(r.recoveryProbability*100).toFixed(0)+"%"+(r.probabilitySource==="ml_synthetic"?"":" (legacy)")}</span><span className="probability-track" aria-hidden="true"><i style={{width:Math.max(0,Math.min(100,r.recoveryProbability*100))+"%"}}/></span></>}</div></td>
           <td className="num-cell">{r.expectedNetValue==null?"—":formatInr(r.expectedNetValue)}</td>
           <td className="num-cell">{r.outcome==="recovered"?formatInr(r.amountRecovered):r.outcome==="pending"?"~"+formatInr(r.predictedRecoveryAmount):"—"}</td>
           <td><span className={"outcome-pill "+r.outcome}><i/>{humanizeOutcome(r.outcome)}</span></td>
         </tr>{isOpen&&<DetailRow row={r} onRefresh={onRefresh} canMutate={canMutate}/>}</React.Fragment>;
-      })}{visible.length===0&&<tr><td colSpan={8} className="empty-state">{rows.length?"No decisions match these filters.":"No synthetic decisions yet."}</td></tr>}</tbody></table></div>
+      })}{visible.length===0&&<tr><td colSpan={8} className="empty-state">{rows.length?"No decisions match these filters.":reviewMode?<div className="empty-review"><span><Icon name="check" size={24}/></span><strong>Review queue is clear</strong><p>Escalated and failed cases will appear here.</p></div>:"No synthetic decisions yet."}</td></tr>}</tbody></table></div>
     <div className="table-footer"><span>{filtered.length?currentPage*PAGE_SIZE+1:0}–{Math.min((currentPage+1)*PAGE_SIZE,filtered.length)} of {filtered.length} decisions</span><div><button disabled={currentPage===0} onClick={()=>{setExpanded(null);setPage(currentPage-1);}}>Previous</button><span>Page {currentPage+1} of {pageCount}</span><button disabled={currentPage+1>=pageCount} onClick={()=>{setExpanded(null);setPage(currentPage+1);}}>Next</button></div></div>
   </section>;
 }

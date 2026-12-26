@@ -107,3 +107,39 @@ describe("redesigned recovery workspace",()=>{
    expect(screen.queryByText("Viewer · read-only")).not.toBeInTheDocument();
  });
 });
+
+describe("redesign navigation and visual data",()=>{
+  it("drills into the exact recent decision and retains viewer restrictions",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(
+      path==="/api/session"?{role:"viewer"}:path==="/api/report"?report:path.startsWith("/api/override-history/")?[]:rows
+    )));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","viewer-test");
+    render(<App/>);
+    await screen.findByText("Viewer · read-only");
+    fireEvent.click(screen.getByRole("button",{name:/^txn_1$/}));
+    expect(screen.getByRole("searchbox",{name:"Search decisions"})).toHaveValue("txn_1");
+    expect(screen.getAllByRole("button",{name:"Collapse decision details"})).toHaveLength(1);
+    expect(screen.queryByText("txn_10",{exact:true})).not.toBeInTheDocument();
+    expect(screen.getByRole("button",{name:"Simulate paid outcome"})).toBeDisabled();
+  });
+  it("filters audit records from the actual outcome chart",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(path==="/api/session"?{role:"viewer"}:path==="/api/report"?report:rows)));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","viewer-test");
+    render(<App/>);
+    await screen.findByText("Viewer · read-only");
+    fireEvent.click(screen.getByTitle("Inspect Pending confirmation decisions"));
+    expect(screen.getByLabelText("Outcome")).toHaveValue("pending");
+    expect(screen.queryByText("txn_11",{exact:true})).not.toBeInTheDocument();
+  });
+  it("keeps the operator simulator available once and presents audit navigation without repeated controls",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(path==="/api/session"?{role:"operator"}:path==="/api/report"?report:rows)));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","operator-test");
+    render(<App/>);
+    await screen.findByText("Operator access");
+    expect(screen.getAllByRole("button",{name:"Run recovery simulation"})).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Audit trail"}));
+    expect(screen.queryByRole("button",{name:"Run recovery simulation"})).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Open simulator"}));
+    expect(screen.getByRole("button",{name:"Run recovery simulation"})).toBeEnabled();
+  });
+});

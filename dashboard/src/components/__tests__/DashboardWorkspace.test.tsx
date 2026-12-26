@@ -8,6 +8,10 @@ const report={scope:"synthetic_simulation",total_events:12,total_amount_at_risk:
 const rows:AuditLogRow[]=Array.from({length:12},(_,i)=>({transactionId:"txn_"+i,rootCause:i===11?"insufficient_funds":"card_decline",diagnosisConfidence:.9,recoveryProbability:.5,probabilitySource:"ml_synthetic",classifierReasoning:"test",actionTaken:"retry_payment",strategyReasoning:"test",outcome:i===11?"failed":"pending",amountRecovered:0,predictedRecoveryAmount:1000,recoverySource:null,expectedRecoveryValue:500,interventionCost:0,expectedNetValue:500,recoveryLinkUrl:null,aiSource:null,executionMode:"simulation",paymentEvent:{transactionId:"txn_"+i,amount:1000,currency:"INR",status:"failed",failureCode:"card_declined",isRealRazorpayObject:false}}));
 afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.useRealTimers();sessionStorage.clear();});
 describe("redesigned recovery workspace",()=>{
+ it("links reviewers to the public walkthrough before sign-in",()=>{
+   render(<App/>);
+   expect(screen.getByRole("link",{name:/View recorded walkthrough/})).toHaveAttribute("href","/demo.html");
+ });
  it("paginates, searches human-readable causes, and filters actual rows",()=>{
    render(<AuditLogTable rows={rows}/>);
    expect(screen.getAllByRole("button",{name:"Expand decision details"})).toHaveLength(10);

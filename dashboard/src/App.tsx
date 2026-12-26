@@ -128,6 +128,7 @@ export default function App() {
       {error&&<p role="alert" className="notice error">{error}</p>}
       <div className="access-options"><div><Icon name="shield"/><div><strong>Operator</strong><small>Run simulations and review decisions</small></div></div><div><Icon name="audit"/><div><strong>Viewer</strong><small>Inspect reports and evidence (read-only)</small></div></div></div>
       <p className="login-note"><Icon name="lock" size={14}/> Access tokens stay in this browser session.</p>
+      <a className="walkthrough-link" href="/demo.html"><Icon name="audit" size={17}/><span>View recorded walkthrough <small>No access token required</small></span><Icon name="arrow" size={17}/></a>
     </div></main>
   </div>;
 

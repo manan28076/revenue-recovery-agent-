@@ -8,6 +8,10 @@ const report={scope:"synthetic_simulation",total_events:12,total_amount_at_risk:
 const rows:AuditLogRow[]=Array.from({length:12},(_,i)=>({transactionId:"txn_"+i,rootCause:i===11?"insufficient_funds":"card_decline",diagnosisConfidence:.9,recoveryProbability:.5,probabilitySource:"ml_synthetic",classifierReasoning:"test",actionTaken:"retry_payment",strategyReasoning:"test",outcome:i===11?"failed":"pending",amountRecovered:0,predictedRecoveryAmount:1000,recoverySource:null,expectedRecoveryValue:500,interventionCost:0,expectedNetValue:500,recoveryLinkUrl:null,aiSource:null,executionMode:"simulation",paymentEvent:{transactionId:"txn_"+i,amount:1000,currency:"INR",status:"failed",failureCode:"card_declined",isRealRazorpayObject:false}}));
 afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.useRealTimers();sessionStorage.clear();});
 describe("redesigned recovery workspace",()=>{
+ it("links reviewers to the public walkthrough before sign-in",()=>{
+   render(<App/>);
+   expect(screen.getByRole("link",{name:/View recorded walkthrough/})).toHaveAttribute("href","/demo.html");
+ });
  it("paginates, searches human-readable causes, and filters actual rows",()=>{
    render(<AuditLogTable rows={rows}/>);
    expect(screen.getAllByRole("button",{name:"Expand decision details"})).toHaveLength(10);
@@ -106,4 +110,40 @@ describe("redesigned recovery workspace",()=>{
    expect(sessionStorage.getItem("SIMULATION_ACCESS_TOKEN")).toBeNull();
    expect(screen.queryByText("Viewer · read-only")).not.toBeInTheDocument();
  });
+});
+
+describe("redesign navigation and visual data",()=>{
+  it("drills into the exact recent decision and retains viewer restrictions",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(
+      path==="/api/session"?{role:"viewer"}:path==="/api/report"?report:path.startsWith("/api/override-history/")?[]:rows
+    )));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","viewer-test");
+    render(<App/>);
+    await screen.findByText("Viewer · read-only");
+    fireEvent.click(screen.getByRole("button",{name:/^txn_1$/}));
+    expect(screen.getByRole("searchbox",{name:"Search decisions"})).toHaveValue("txn_1");
+    expect(screen.getAllByRole("button",{name:"Collapse decision details"})).toHaveLength(1);
+    expect(screen.queryByText("txn_10",{exact:true})).not.toBeInTheDocument();
+    expect(screen.getByRole("button",{name:"Simulate paid outcome"})).toBeDisabled();
+  });
+  it("filters audit records from the actual outcome chart",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(path==="/api/session"?{role:"viewer"}:path==="/api/report"?report:rows)));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","viewer-test");
+    render(<App/>);
+    await screen.findByText("Viewer · read-only");
+    fireEvent.click(screen.getByTitle("Inspect Pending confirmation decisions"));
+    expect(screen.getByLabelText("Outcome")).toHaveValue("pending");
+    expect(screen.queryByText("txn_11",{exact:true})).not.toBeInTheDocument();
+  });
+  it("keeps the operator simulator available once and presents audit navigation without repeated controls",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async(path:string)=>Response.json(path==="/api/session"?{role:"operator"}:path==="/api/report"?report:rows)));
+    sessionStorage.setItem("SIMULATION_ACCESS_TOKEN","operator-test");
+    render(<App/>);
+    await screen.findByText("Operator access");
+    expect(screen.getAllByRole("button",{name:"Run recovery simulation"})).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Audit trail"}));
+    expect(screen.queryByRole("button",{name:"Run recovery simulation"})).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Open simulator"}));
+    expect(screen.getByRole("button",{name:"Run recovery simulation"})).toBeEnabled();
+  });
 });

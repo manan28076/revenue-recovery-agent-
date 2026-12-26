@@ -3,70 +3,329 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A recorded synthetic recovery decision and TreeSHAP explanation; no sign-in required.">
-  <title>Revenue Recovery Engine — Recorded demo</title>
+  <meta name="description" content="Explore a recorded synthetic payment recovery decision: risk screening, ML probability, expected net value, and a real TreeSHAP explanation. No sign-in required.">
+  <title>How Recovery Works | Recorded decision walkthrough</title>
   <style>
-    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d38;background:#f2f6f6;line-height:1.6}
-    *{box-sizing:border-box}
-    body{margin:0}
-    header{background:#112d36;color:#f4fbfa;padding:24px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    header strong{letter-spacing:.02em;font-size:1.15rem}
-    a{color:#006b60;font-weight:650;text-underline-offset:3px}
-    header a{color:#e4fffa}
-    main{max-width:1120px;margin:0 auto;padding:48px 24px}
-    h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 18px}
-    h2{font-size:1.35rem;margin:0 0 10px}
-    p{margin:0 0 16px;color:#49636b}
-    .summary{max-width:760px}
-    .notice{display:inline-block;background:#dcece8;color:#21564f;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:650;margin:0 0 22px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0}
-    .metric,.panel{background:white;border:1px solid #dbe6e4;border-radius:12px;padding:20px}
-    dl{margin:0}
-    dt{color:#49636b;font-size:.88rem}
-    dd{margin:4px 0 0;font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
-    .panel{margin:18px 0}
-    .flow{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0}
-    .flow li{flex:1 1 190px;padding:14px;border-left:3px solid #16877c;background:#f1f7f6}
-    figure{margin:16px 0 0}
-    img{display:block;width:100%;height:auto;border:1px solid #dbe6e4;border-radius:8px}
-    figcaption{font-size:.88rem;color:#49636b;margin-top:12px}
-    footer{border-top:1px solid #dbe6e4;padding-top:20px;margin-top:32px;font-size:.9rem}
-    @media(max-width:550px){main{padding-top:30px}.metric,.panel{padding:16px}.grid{grid-template-columns:1fr 1fr}dd{font-size:1.35rem}}
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1b283a; background: #f5f7fa; font-synthesis: none; text-rendering: optimizeLegibility;
+      --navy:#172a48; --accent:#3159c4; --accent-dark:#2546a0; --text:#1b283a;
+      --muted:#627189; --border:#dfe5ee; --surface:#fff; --green:#167658; --green-bg:#e9f6ef;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; font-size:15px; line-height:1.65; }
+    h1,h2,h3,p,dl,figure,ol { margin:0; }
+    h1,h2,h3 { line-height:1.2; letter-spacing:-.035em; }
+    h1 { font-size:clamp(2rem, 4vw, 3.1rem); font-weight:720; max-width:850px; }
+    h2 { font-size:clamp(1.45rem, 2.25vw, 1.9rem); font-weight:680; }
+    h3 { font-size:1.02rem; letter-spacing:-.015em; font-weight:650; }
+    p { color:var(--muted); }
+    a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
+    a:hover { color:var(--accent-dark); }
+    a:focus-visible, summary:focus-visible { outline:3px solid #9bb4ff; outline-offset:3px; border-radius:4px; }
+    .skip { position:fixed; top:-100px; left:16px; z-index:100; background:white; color:var(--accent); padding:10px 16px; }
+    .skip:focus { top:12px; }
+    .header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--border); }
+    .header-inner { max-width:1280px; margin:auto; min-height:68px; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; color:var(--text); }
+    .brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:9px; color:white; background:var(--accent); font-size:23px; font-weight:600; line-height:1; box-shadow:0 3px 8px #3159c42b; }
+    .brand strong,.brand small { display:block; line-height:1.25; }
+    .brand strong { font-size:1.1rem; letter-spacing:-.035em; }
+    .brand small { font-size:.7rem; color:var(--muted); margin-top:3px; }
+    .header-actions { display:flex; align-items:center; gap:17px; }
+    .header-actions a { font-size:.82rem; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:10px 15px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:7px; font-size:.83rem; font-weight:650; text-decoration:none; }
+    .button:hover { background:var(--accent-dark); color:#fff; border-color:var(--accent-dark); }
+    .button.secondary { background:white; border-color:#d4deef; color:var(--accent); }
+    .button.secondary:hover { background:#f0f4fc; }
+    .layout { max-width:1280px; margin:auto; padding:30px 28px 55px; display:grid; grid-template-columns:200px minmax(0,1fr); gap:34px; }
+    .toc { align-self:start; position:sticky; top:100px; padding:12px 0 12px 0; }
+    .toc h2 { font-size:.77rem; font-weight:680; text-transform:uppercase; letter-spacing:.075em; color:#758398; margin:0 0 14px 9px; }
+    .toc ol { list-style:none; padding:0; display:grid; gap:3px; border-left:1px solid #dce3ed; }
+    .toc a { display:block; border-left:2px solid transparent; margin-left:-1px; padding:9px 12px; color:#526278; text-decoration:none; font-size:.83rem; line-height:1.4; }
+    .toc a:hover,.toc a:focus { color:var(--accent); background:#eaf0fc; border-color:var(--accent); }
+    .article { min-width:0; }
+    .hero { padding:6px 0 24px; }
+    .meta { display:flex; align-items:center; flex-wrap:wrap; gap:10px; color:#738096; font-size:.78rem; margin:0 0 15px; }
+    .meta-label { display:inline-flex; gap:7px; align-items:center; color:#425f9c; font-weight:650; }
+    .meta-label::before { content:""; width:7px; height:7px; background:var(--accent); border-radius:50%; }
+    .lede { font-size:1rem; max-width:780px; margin-top:15px; }
+    .decision-banner { background:var(--navy); color:#fff; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(165px,.6fr); gap:18px; align-items:center; padding:23px 26px; border-radius:11px; margin-top:23px; }
+    .decision-banner p { color:#adbfdb; font-size:.8rem; }
+    .decision-banner .label { color:#b5c7e6; font-size:.75rem; font-weight:620; }
+    .decision-banner h2 { color:#fff; letter-spacing:-.025em; font-size:1.36rem; margin:5px 0 7px; }
+    .banner-value { text-align:right; border-left:1px solid #415575; padding-left:22px; }
+    .banner-value strong { display:block; font-size:clamp(1.7rem,3.4vw,2.6rem); letter-spacing:-.05em; line-height:1.18; font-variant-numeric:tabular-nums; margin-top:4px; }
+    .banner-value small { display:block; color:#adbfdb; font-size:.73rem; }
+    .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+    .fact { padding:15px 16px; border:1px solid var(--border); background:white; border-radius:8px; }
+    .fact dt { color:#536176; font-size:.76rem; font-weight:550; line-height:1.4; }
+    .fact dd { margin:5px 0 0; color:var(--text); font-size:1.4rem; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+    .fact small { color:var(--muted); display:block; font-size:.73rem; margin-top:3px; }
+    section { background:#fff; padding:25px; border:1px solid var(--border); border-radius:11px; margin:0 0 17px; scroll-margin-top:12px; }
+    section>p { margin-top:10px; }
+    .section-heading { display:flex; align-items:flex-start; gap:12px; margin-bottom:15px; }
+    .section-heading p { margin-top:7px; }
+    .scenario { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; align-items:stretch; margin-top:18px; }
+    .scenario-input { background:#f6f8fb; border:1px solid var(--border); border-radius:8px; padding:16px; }
+    .scenario-input h3 { margin-bottom:12px; }
+    .scenario-input dl { display:grid; gap:9px; }
+    .scenario-input dl>div { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:9px; font-size:.82rem; }
+    .scenario-input dl>div:last-child { border:0; padding:0; }
+    .scenario-input dt { color:var(--muted); }
+    .scenario-input dd { margin:0; font-weight:650; text-align:right; }
+    .scenario-desc { display:flex; flex-direction:column; justify-content:center; gap:9px; padding:10px 0; }
+    .scenario-desc p { font-size:.88rem; }
+    .flow { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:0; margin-top:19px; }
+    .flow li { position:relative; min-width:0; padding:13px 12px; border:1px solid #dce5f3; background:#f7f9fd; border-radius:8px; }
+    .flow li:not(:last-child)::after { content:"→"; position:absolute; z-index:1; top:18px; right:-13px; color:#7e94bd; background:white; border-radius:50%; width:15px; text-align:center; font-size:.82rem; line-height:1; }
+    .flow li:last-child { border-color:#cfdcf7; background:#eef3ff; }
+    .flow strong { display:block; font-size:.85rem; line-height:1.35; }
+    .flow span { display:block; color:var(--muted); font-size:.72rem; margin-top:8px; line-height:1.45; }
+    .math-formula { margin:16px 0; padding:13px 16px; border-left:3px solid var(--accent); background:#f2f5fd; color:#314b8b; font-weight:650; border-radius:0 7px 7px 0; font-size:.87rem; overflow-wrap:anywhere; }
+    .equation { display:grid; grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr) 19px minmax(0,1fr); align-items:center; gap:8px; margin:12px 0; }
+    .term { min-width:0; padding:13px; background:#f6f8fb; border:1px solid var(--border); border-radius:8px; }
+    .term dt { color:var(--muted); font-size:.73rem; line-height:1.35; }
+    .term dd { margin:6px 0 0; color:var(--text); font-size:clamp(1.03rem,2vw,1.35rem); font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .term.result { background:#edf3ff; border-color:#d1ddf8; }
+    .term.result dd { color:#2649ac; }
+    .operator { text-align:center; color:#7c8ba5; font-weight:600; font-size:1.25rem; line-height:1; }
+    .calc-label { font-size:.81rem; font-weight:650; color:#34435a; margin-top:18px; }
+    .footnote { font-size:.76rem; color:#68778a; margin-top:12px; }
+    .callout { margin-top:18px; padding:14px 16px; border:1px solid #dce5f3; background:#f8faff; border-radius:8px; }
+    .callout strong { color:#344a75; font-size:.86rem; display:block; margin-bottom:4px; }
+    .callout p { font-size:.82rem; }
+    .chart { border:1px solid var(--border); border-radius:8px; background:#f9fafc; padding:17px; margin-top:16px; }
+    .chart h3 { margin-bottom:4px; }
+    .chart>p { font-size:.78rem; margin-bottom:15px; }
+    .chart-key { display:flex; align-items:center; justify-content:flex-end; gap:17px; font-size:.71rem; color:#65738a; margin:8px 0 12px; }
+    .chart-key i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
+    .chart-key .positive { background:#168e73; }
+    .chart-key .negative { background:#c9786b; }
+    .chart-row { display:grid; grid-template-columns:minmax(108px,1fr) minmax(70px,2fr) 66px; align-items:center; gap:12px; padding:6px 0; font-size:.79rem; }
+    .chart-row span { overflow-wrap:anywhere; }
+    .chart-row strong { text-align:right; font-variant-numeric:tabular-nums; font-size:.78rem; }
+    .track { height:10px; background:#e9edf4; border-radius:3px; position:relative; }
+    .track::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:#8d9bad; }
+    .track b { position:absolute; top:0; height:100%; border-radius:3px; }
+    .track b.positive { left:50%; background:#168e73; }
+    .track b.negative { right:50%; background:#c9786b; }
+    .evidence-details { margin-top:17px; border:1px solid var(--border); border-radius:8px; }
+    .evidence-details summary { padding:13px 15px; cursor:pointer; color:var(--accent); font-size:.83rem; font-weight:650; }
+    .evidence-details figure { padding:0 13px 13px; }
+    .evidence-details img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:7px; }
+    .evidence-details figcaption { color:var(--muted); font-size:.75rem; margin-top:9px; }
+    .metric-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:15px; }
+    .metric-grid .fact { background:#f6f8fb; }
+    .metric-grid .fact dd { font-size:1.45rem; }
+    .benchmark { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:18px; background:#f0f5ff; border:1px solid #d5e0f8; padding:18px; border-radius:9px; margin-top:16px; }
+    .benchmark strong { font-size:2.2rem; color:var(--accent-dark); letter-spacing:-.055em; line-height:1.1; display:block; font-variant-numeric:tabular-nums; }
+    .benchmark span { color:#425f9c; font-size:.77rem; font-weight:600; display:block; margin-top:7px; }
+    .benchmark p { font-size:.82rem; color:#566783; }
+    .architecture { margin-top:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .architecture div { border:1px solid var(--border); border-radius:8px; background:#f8fafc; padding:14px; min-width:0; }
+    .architecture strong { display:block; font-size:.85rem; }
+    .architecture p { font-size:.75rem; margin-top:6px; }
+    .limitation { border-left:3px solid #cf9a42; background:#fffaf0; border-radius:0 7px 7px 0; padding:13px 15px; margin-top:16px; font-size:.82rem; }
+    .limitation strong { color:#805512; display:block; margin-bottom:5px; }
+    .limitation p { color:#746344; }
+    .footer-cta { background:var(--navy); color:#fff; border:0; border-radius:11px; padding:24px; display:flex; gap:20px; align-items:center; justify-content:space-between; }
+    .footer-cta h2 { font-size:1.35rem; }
+    .footer-cta p { font-size:.82rem; margin-top:6px; color:#afbed7; }
+    .footer-cta .button { background:#426ad3; border-color:#718ee0; flex:none; }
+    .footer-cta .button:hover { background:#3159c4; }
+    .source-links { display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; padding:14px 0 0; font-size:.79rem; color:#6f7c91; }
+    .source-links a { font-weight:600; }
+    .public-note { margin-top:16px; font-size:.76rem; color:#768398; }
+    @media (max-width:900px) {
+      .layout { grid-template-columns:1fr; gap:18px; max-width:790px; padding:22px 20px 40px; }
+      .toc { position:static; padding:0; }
+      .toc h2 { margin:0 0 9px; }
+      .toc ol { display:flex; flex-wrap:wrap; gap:6px; border:0; }
+      .toc a { margin:0; border:1px solid var(--border); background:white; border-radius:5px; padding:6px 9px; font-size:.74rem; }
+      .toc a:hover,.toc a:focus { border-color:#c9d7f5; }
+    }
+    @media (max-width:620px) {
+      body { font-size:14px; }
+      .header-inner { padding:11px 15px; min-height:62px; gap:10px; }
+      .header-actions { gap:8px; }.header-actions .source { display:none; }.header-actions .button { padding:8px 10px; font-size:.75rem; }
+      .layout { padding:18px 13px 30px; }
+      .hero { padding:1px 0 18px; } h1 { font-size:2.1rem; }
+      section { padding:17px 15px; margin-bottom:12px; }
+      .decision-banner { grid-template-columns:1fr; padding:18px; gap:15px; }
+      .banner-value { text-align:left; border:0; border-top:1px solid #415575; padding:13px 0 0; }
+      .facts,.metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .fact { padding:12px; }.fact dd,.metric-grid .fact dd { font-size:1.24rem; }
+      .scenario,.benchmark { grid-template-columns:1fr; gap:10px; }
+      .flow { grid-template-columns:repeat(2,minmax(0,1fr)); }.flow li:nth-child(2)::after { display:none; }
+      .equation { grid-template-columns:minmax(0,1fr) 11px minmax(0,1fr) 11px minmax(0,1fr); gap:3px; }
+      .term { padding:9px 6px; }.term dt { font-size:.65rem; }.term dd { font-size:1rem; }
+      .chart { padding:12px 10px; }.chart-row { grid-template-columns:minmax(78px,1.05fr) minmax(35px,1.4fr) 52px; gap:7px; font-size:.71rem; }
+      .chart-row strong { font-size:.71rem; }.chart-key { gap:10px; }
+      .architecture { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .footer-cta { flex-direction:column; align-items:flex-start; gap:12px; padding:19px; }
+    }
+    @media (max-width:360px) { .brand small { display:none; }.term dd { font-size:.89rem; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
-  <header><strong>Recovery · Revenue intelligence</strong><a href="/">Open live workspace</a></header>
-  <main>
-    <span class="notice">Recorded synthetic run · 24 December 2026</span>
-    <h1>Why recover a failed payment with a discounted reminder?</h1>
-    <p class="summary">This no-sign-in walkthrough shows an actual recorded model decision from the hosted demo. It is a static example, not a live API request, and does not send reminders or process payments.</p>
-    <div class="grid">
-      <dl class="metric"><dt>Original amount</dt><dd>₹3,999</dd></dl>
-      <dl class="metric"><dt>Calibrated probability</dt><dd>43.72%</dd></dl>
-      <dl class="metric"><dt>Expected recovery</dt><dd>₹1,485.94</dd></dl>
-      <dl class="metric"><dt>Expected net value</dt><dd>₹1,470.94</dd></dl>
+  <a class="skip" href="#main">Skip to walkthrough</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">↗</span><span><strong>Recovery</strong><small>Payment intelligence</small></span></a>
+      <div class="header-actions">
+        <a class="source" href="https://github.com/manan28076/revenue-recovery-agent-">Source code</a>
+        <a class="button" href="/">Open workspace <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <section class="panel">
-      <h2>Decision: proposed discounted reminder</h2>
-      <p>The checkout was abandoned. Deterministic diagnosis identified the failure type; the frozen model estimated the recovery probability for eligible actions. The policy compared estimated recovery value minus the intervention cost, selecting the highest eligible expected net value. Here the intervention cost was ₹15.</p>
-      <ol class="flow">
-        <li><strong>Diagnose</strong><br>Checkout abandoned</li>
-        <li><strong>Estimate</strong><br>XGBoost + Platt calibration</li>
-        <li><strong>Decide</strong><br>Expected net value</li>
-        <li><strong>Explain</strong><br>Exact TreeSHAP</li>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Walkthrough sections">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#main">Case overview</a></li>
+        <li><a href="#decision">Recovery decision</a></li>
+        <li><a href="#economics">Expected net value</a></li>
+        <li><a href="#explanation">Explainable ML</a></li>
+        <li><a href="#validation">Model validation</a></li>
+        <li><a href="#architecture">System design</a></li>
       </ol>
-    </section>
-    <section class="panel">
-      <h2>Prediction explanation</h2>
-      <p>Candidate action increased the raw model score; frustration score decreased it. These signed attributions describe model output in log-odds and are not causal effects.</p>
-      <figure>
-        <img src="./demo-explanation.webp" width="1452" height="800" alt="Recorded TreeSHAP plot: candidate action is the strongest positive contribution, frustration score the largest negative contribution. Calibrated probability 43.72 percent and raw probability 43.28 percent.">
-        <figcaption>Actual hosted dashboard screenshot from the recorded synthetic run. No access token or real customer data is shown.</figcaption>
-      </figure>
-    </section>
-    <footer>
-      <p>All amounts are synthetic estimates; no real funds were recovered. A viewer or operator token is required for the interactive workspace. <a href="https://github.com/manan28076/revenue-recovery-agent-">View source and evaluation evidence</a>.</p>
-    </footer>
-  </main>
+    </nav>
+    <main class="article" id="main">
+      <div class="hero">
+        <div class="meta"><span class="meta-label">Recorded synthetic run</span><span aria-hidden="true">·</span><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>No sign-in required</span></div>
+        <h1>How a failed payment becomes an explainable recovery decision</h1>
+        <p class="lede">A payment of ₹3,999 was abandoned at checkout. Instead of automatically retrying, the engine evaluated eligible actions using a frozen ML model, compared their expected net values, and recorded a proposed discounted reminder.</p>
+        <div class="decision-banner">
+          <div><span class="label">Selected action · proposed, not executed</span><h2>Discounted reminder</h2><p>Risk-screened decision from the recorded demo. No reminder or payment was actually sent.</p></div>
+          <div class="banner-value"><span class="label">Expected net value</span><strong>₹1,470.94</strong><small>Estimate after intervention cost</small></div>
+        </div>
+        <div class="facts">
+          <dl class="fact"><dt>Original payment</dt><dd>₹3,999</dd><small>Abandoned checkout</small></dl>
+          <dl class="fact"><dt>Calibrated recovery probability</dt><dd>43.72%</dd><small>For the selected action</small></dl>
+          <dl class="fact"><dt>Actual funds recovered</dt><dd>₹0</dd><small>Simulation only</small></dl>
+        </div>
+      </div>
+
+      <section id="decision">
+        <h2>1. From failure to decision</h2>
+        <p>Blindly retrying every failure ignores its reason, the likelihood of success and the cost of intervention. Recovery treats it as a constrained decision problem.</p>
+        <div class="scenario">
+          <div class="scenario-input">
+            <h3>Recorded case</h3>
+            <dl>
+              <div><dt>Payment amount</dt><dd>₹3,999</dd></div>
+              <div><dt>Failure diagnosis</dt><dd>Checkout abandoned</dd></div>
+              <div><dt>Decision mode</dt><dd>Synthetic</dd></div>
+              <div><dt>Policy outcome</dt><dd>Discounted reminder proposed</dd></div>
+            </dl>
+          </div>
+          <div class="scenario-desc">
+            <h3>Why this action?</h3>
+            <p>The model estimated recovery probability for eligible candidate actions, not just for the transaction overall. The policy selected the highest positive expected net value among those actions.</p>
+            <p>The decision, prediction and monetary calculation are stored for review rather than triggering a real payment.</p>
+          </div>
+        </div>
+        <ol class="flow" aria-label="Recovery decision workflow">
+          <li><strong>1 · Diagnose</strong><span>Deterministic rules identify the failure reason.</span></li>
+          <li><strong>2 · Screen</strong><span>Exclude unsafe or unsupported recovery actions.</span></li>
+          <li><strong>3 · Score</strong><span>XGBoost with Platt calibration estimates each eligible action's probability.</span></li>
+          <li><strong>4 · Select &amp; audit</strong><span>Maximize positive expected net value under budget constraints.</span></li>
+        </ol>
+      </section>
+
+      <section id="economics">
+        <h2>2. Follow the money</h2>
+        <p>The expected net value (ENV) is an estimate at decision time, not a guarantee of payment. Here is how the policy's monetary calculation works for the recorded case.</p>
+        <div class="math-formula">ENV = recovery probability × recoverable amount − intervention cost</div>
+        <p class="calc-label">Discount-adjusted amount if recovery succeeds</p>
+        <div class="equation">
+          <dl class="term"><dt>Original payment</dt><dd>₹3,999.00</dd></dl><span class="operator" aria-hidden="true">−</span>
+          <dl class="term"><dt>15% discount</dt><dd>₹599.85</dd></dl><span class="operator" aria-hidden="true">=</span>
+          <dl class="term result"><dt>Recoverable amount</dt><dd>₹3,399.15</dd></dl>
+        </div>
+        <p class="calc-label">Probability-weighted recovery</p>
+        <div class="equation">
+          <dl class="term"><dt>Recoverable amount</dt><dd>₹3,399.15</dd></dl><span class="operator" aria-hidden="true">×</span>
+          <dl class="term"><dt>Calibrated probability</dt><dd>43.72%</dd></dl><span class="operator" aria-hidden="true">≈</span>
+          <dl class="term result"><dt>Recorded expected recovery</dt><dd>₹1,485.94</dd></dl>
+        </div>
+        <p class="calc-label">Net value after intervention cost</p>
+        <div class="equation">
+          <dl class="term"><dt>Expected recovery</dt><dd>₹1,485.94</dd></dl><span class="operator" aria-hidden="true">−</span>
+          <dl class="term"><dt>Intervention cost</dt><dd>₹15.00</dd></dl><span class="operator" aria-hidden="true">=</span>
+          <dl class="term result"><dt>Expected net value</dt><dd>₹1,470.94</dd></dl>
+        </div>
+        <p class="footnote">The original probability is used at full precision and the expected recovery is rounded to paise; multiplying the displayed 43.72% produces a small rounding difference. The 15% discount is the policy's specified discounted-reminder rate, not an additional cost subtracted twice.</p>
+        <div class="callout"><strong>Why a positive ENV is not enough on its own</strong><p>Suspected fraud, the retry ceiling, low diagnosis confidence, unsupported contexts and unavailable or exhausted virtual budgets can lead to escalation or no action. No actual intervention cost or money was incurred in this simulation.</p></div>
+      </section>
+
+      <section id="explanation">
+        <h2>3. Why the model predicted this probability</h2>
+        <p>The selected XGBoost model uses 16 decision-time features. Platt calibration turns its raw probability into the recovery probability used by the policy. Exact TreeSHAP exposes which features moved the original model's raw score.</p>
+        <div class="metric-grid">
+          <dl class="fact"><dt>Raw model probability</dt><dd>43.28%</dd></dl>
+          <dl class="fact"><dt>Calibrated probability</dt><dd>43.72%</dd></dl>
+          <dl class="fact"><dt>Model base → final log-odds</dt><dd style="font-size:1.05rem">−1.0785 → −0.2704</dd></dl>
+        </div>
+        <div class="chart" aria-label="Five largest absolute signed TreeSHAP contributions in raw log-odds">
+          <h3>Largest feature contributions</h3>
+          <p>Actual recorded values for the selected action; five of the 16 features shown.</p>
+          <div class="chart-key"><span><i class="negative"></i> Decreases score</span><span><i class="positive"></i> Increases score</span></div>
+          <div class="chart-row"><span>Candidate action</span><div class="track" aria-hidden="true"><b class="positive" style="width:50%"></b></div><strong>+0.3522</strong></div>
+          <div class="chart-row"><span>Frustration score</span><div class="track" aria-hidden="true"><b class="negative" style="width:34.65%"></b></div><strong>−0.2441</strong></div>
+          <div class="chart-row"><span>Payment status</span><div class="track" aria-hidden="true"><b class="positive" style="width:25.80%"></b></div><strong>+0.1817</strong></div>
+          <div class="chart-row"><span>Hour of day (UTC)</span><div class="track" aria-hidden="true"><b class="positive" style="width:24.23%"></b></div><strong>+0.1707</strong></div>
+          <div class="chart-row"><span>Payment amount</span><div class="track" aria-hidden="true"><b class="positive" style="width:16.69%"></b></div><strong>+0.1176</strong></div>
+        </div>
+        <p class="footnote">Candidate action made the strongest positive contribution; frustration score made the strongest negative contribution. These are contributions to uncalibrated log-odds, not percentage-point changes, causal effects, or evidence that a reminder will succeed.</p>
+        <details class="evidence-details">
+          <summary>View original recorded TreeSHAP dashboard screenshot</summary>
+          <figure>
+            <img src="./demo-explanation.webp" width="1452" height="800" loading="lazy" alt="Original recorded TreeSHAP explanation showing all 16 features; calibrated probability 43.72 percent, raw probability 43.28 percent, base raw log-odds minus 1.0785, final raw log-odds minus 0.2704.">
+            <figcaption>Original hosted dashboard screenshot from the 24 December synthetic run. No access token or real customer information is shown. The screenshot is preserved as historical evidence, not a representation of the new dashboard layout.</figcaption>
+          </figure>
+        </details>
+      </section>
+
+      <section id="validation">
+        <h2>4. How was the model validated?</h2>
+        <p>The selected candidate was frozen before evaluating the held-out data. Training and evaluation use generated synthetic data with customer-group splits to prevent overlap between partitions.</p>
+        <div class="metric-grid">
+          <dl class="fact"><dt>Generated labeled examples</dt><dd>90,000</dd><small>Standard and shifted scenarios</small></dl>
+          <dl class="fact"><dt>Standard held-out rows</dt><dd>7,440</dd><small>Frozen evaluation</small></dl>
+          <dl class="fact"><dt>ROC-AUC</dt><dd>0.7045</dd><small>Standard synthetic test</small></dl>
+          <dl class="fact"><dt>Log loss</dt><dd>0.5242</dd><small>Standard synthetic test</small></dl>
+          <dl class="fact"><dt>Brier score</dt><dd>0.1739</dd><small>Standard synthetic test</small></dl>
+          <dl class="fact"><dt>Fresh policy simulation events</dt><dd>50,000</dd><small>Five simulated scenarios</small></dl>
+        </div>
+        <div class="benchmark"><div><strong>+34.22%</strong><span>Expected net value vs guarded retry</span></div><p>In the standard synthetic policy scenario, the locked ML policy had higher expected net value than guarded retry under common constraints. This is a simulated benchmark, not actual recovered revenue.</p></div>
+        <div class="limitation"><strong>Important evaluation limits</strong><p>The model is an economic probability estimator, not a high-accuracy binary classifier (standard F1 at 0.5 threshold: 0.2263). A reduced-discount scenario's paired simulation interval crosses zero. There is no independent real-merchant validation, production calibration or proven real revenue uplift.</p></div>
+        <div class="source-links"><a href="https://github.com/manan28076/revenue-recovery-agent-/blob/deployment-readiness/docs/MODEL_CARD.md">Read the frozen model card</a><a href="https://github.com/manan28076/revenue-recovery-agent-/blob/deployment-readiness/docs/reports/PHASE_2_FINAL_REPORT.md">View final verification report</a></div>
+      </section>
+
+      <section id="architecture">
+        <h2>5. What makes this an engineering project?</h2>
+        <p>The frontend is only the interface. Behind it, a durable, asynchronous backend admits synthetic jobs, scores outcomes, and records decisions with the context necessary for audits.</p>
+        <div class="architecture">
+          <div><strong>Express API</strong><p>Validates access and admits jobs using idempotency keys.</p></div>
+          <div><strong>PostgreSQL</strong><p>Persists durable workflow state, decisions, and virtual spend reservations.</p></div>
+          <div><strong>Redis &amp; BullMQ</strong><p>Dispatches background jobs with bounded retries and reconciliation.</p></div>
+          <div><strong>FastAPI + XGBoost</strong><p>Returns frozen, calibrated action-specific probability estimates.</p></div>
+          <div><strong>Recovery policy</strong><p>Applies eligibility, expected-value and virtual-budget constraints.</p></div>
+          <div><strong>Audit &amp; operations</strong><p>Records explainability, human overrides, service checks and measured telemetry.</p></div>
+        </div>
+        <div class="source-links"><a href="https://github.com/manan28076/revenue-recovery-agent-/blob/deployment-readiness/docs/ARCHITECTURE.md">Architecture and API details</a><a href="https://github.com/manan28076/revenue-recovery-agent-">Repository and CI</a></div>
+      </section>
+
+      <div class="footer-cta">
+        <div><h2>Explore the interactive workspace</h2><p>Use a viewer token to inspect decisions and model evidence, or an operator token to run synthetic jobs. Request access from the maintainer.</p></div>
+        <a class="button" href="/">Open live workspace <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="public-note">This walkthrough is a static record of a synthetic model decision. It requires no account or API access, processes no real payments and sends no messages. All proposed recovery amounts and costs are synthetic.</p>
+    </main>
+  </div>
 </body>
 </html>

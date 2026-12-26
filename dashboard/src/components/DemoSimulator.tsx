@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import {Icon} from "./Icon";
 import {API_BASE,getSecret} from "../api";
 const STORAGE_KEY = "active_simulation_intent_v2";
 type Intent={key:string;failureCode:string;jobId?:string};
@@ -33,10 +34,13 @@ interface DemoSimulatorProps {
   onComplete?: () => void;
   pollIntervalMs?: number;
   pollLimit?: number;
+  compact?: boolean;
+  onOpen?: () => void;
 }
 
-export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollLimit=80 }: DemoSimulatorProps) {
+export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollLimit=80, compact=false, onOpen }: DemoSimulatorProps) {
   const [running, setRunning] = useState(false);
+  const [phase,setPhase]=useState<"idle"|"submitting"|"queued"|"processing"|"retry_wait"|"completed"|"failed"|"uncertain">("idle");
   const [intent,setIntent]=useState<Intent|null>(storedIntent);
   const jobId=intent?.jobId??null;
   const [step,setStep]=useState<string|null>(()=>storedIntent()?"A previous simulation request can be resumed.":null);
@@ -75,7 +79,7 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
     setStep(audit.outcome==="pending"
       ? `Simulation complete: ${audit.action_taken}. Predicted value: ₹${predicted.toLocaleString("en-IN")} (unconfirmed estimate; no payment or message sent).`
       : `Simulation complete: ${audit.outcome} · ${audit.action_taken}.`);
-    track(null);onRefresh();onComplete?.();
+    setPhase("completed");track(null);onRefresh();onComplete?.();
   }
   async function poll(id:string,signal:AbortSignal){
     for(let attempt=0;attempt<pollLimit;attempt++){
@@ -85,16 +89,17 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
       if(!res.ok)throw new Error(res.status===404?"Job not found or expired; inspect the simulation audit before submitting another.":"Job status unavailable; check again.");
       const body=await res.json();
       if(body.jobId!==id || body.transactionId!==id)throw new Error("Unexpected job identity.");
-      if(body.status==="queued")setStep("Queued — waiting for the background worker.");
-      else if(body.status==="processing")setStep("Processing — running the ML recovery simulation.");
+      if(body.status==="queued"){setPhase("queued");setStep("Queued — waiting for the background worker.");}
+      else if(body.status==="processing"){setPhase("processing");setStep("Processing — running the ML recovery simulation.");}
       else if(body.status==="retry_wait"){
+        setPhase("retry_wait");
         const attempt=Number.isInteger(body.attemptCount)?body.attemptCount:0;
         const max=Number.isInteger(body.maxAttempts)?body.maxAttempts:0;
         const next=new Date(body.nextAttemptAt);
         setStep(`Retry scheduled (attempt ${attempt} of ${max} finished). ${Number.isFinite(next.getTime())?"Next eligible at "+next.toLocaleTimeString()+".":""}`);
       }else if(body.status==="failed"){
         track(null);
-        setStep("Simulation job failed.");
+        setPhase("failed");setStep("Simulation job failed.");
         setErrorDetails(`The worker could not finish${Number.isInteger(body.attemptCount)?" after "+body.attemptCount+" attempt(s)":""}. No external payment action was performed.`);
         return;
       }else if(body.status==="completed"){
@@ -121,7 +126,7 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
         track(current);
       }
       if(!checkOnly||!current.jobId){
-        setStep("Submitting synthetic failure event...");
+        setPhase("submitting");setStep("Submitting synthetic failure event...");
         const res=await fetch(API_BASE+"/api/simulation-jobs",{
           method:"POST",redirect:"error",headers:{"Content-Type":"application/json",Authorization:"Bearer "+getSecret(),"Idempotency-Key":current.key},
           body:JSON.stringify({failureCode:current.failureCode}),signal:controller.signal
@@ -133,16 +138,17 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
         }
         if(res.status===200&&body.status==="completed"&&current.jobId){finish(body,current.jobId);return;}
         if(res.status===200&&body.status==="failed"&&current.jobId&&body.transactionId===current.jobId){
-          track(null);setStep("Simulation job failed.");setErrorDetails("This original request has reached a terminal failure. No external payment action was performed.");return;
+          track(null);setPhase("failed");setStep("Simulation job failed.");setErrorDetails("This original request has reached a terminal failure. No external payment action was performed.");return;
         }
         if(res.status!==202||!["queued","processing","retry_wait"].includes(body.status)||!current.jobId||body.transactionId!==current.jobId)
           throw new Error(body.error||"Submission unavailable. Retry the same submission.");
-        setStep("Queued — waiting for the background worker.");
+        setPhase(body.status==="processing"?"processing":body.status==="retry_wait"?"retry_wait":"queued");
+        setStep(body.status==="processing"?"Processing — running the ML recovery simulation.":body.status==="retry_wait"?"Retry scheduled by the worker.":"Queued — waiting for the background worker.");
       }
       if(current.jobId)await poll(current.jobId,controller.signal);
     }catch(err){
       if(active.current===controller){
-        setErrorDetails((err as Error).message||"Status check unavailable.");
+        setPhase("uncertain");setErrorDetails((err as Error).message||"Status check unavailable.");
         setStep("Request not confirmed — retry the same submission or check status.");
       }
     }finally{
@@ -153,9 +159,9 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
 
   const state=running?"running":errorDetails?"error":step?.startsWith("Simulation complete")?"success":"idle";
   return (
-    <section className="panel simulator">
-      <div className="section-heading"><div><h2>Recovery simulator</h2><p>Submit a synthetic failure to the background ML worker.</p></div><span className="scope-tag">Sandbox</span></div>
-      <div className="sim-controls">
+    <section className={"panel simulator"+(compact?" simulator-compact":"")}>
+      <div className="section-heading"><div className="sim-heading"><span className="sim-heading-icon"><Icon name="play" size={20}/></span><div><h2>Recovery simulator</h2><p>{compact?"Run another synthetic failure from Overview.":"Submit a synthetic failure to the background ML worker."}</p></div></div>{compact?<button className="text-button" onClick={onOpen}>Open simulator <Icon name="arrow" size={16}/></button>:<span className="scope-tag">Sandbox</span>}</div>
+      {!compact&&<><div className="sim-controls">
         <div className="sim-field">
           <label htmlFor="failure-scenario">Payment Failure Scenario</label>
           <select
@@ -176,7 +182,7 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
           {running ? "Checking job..." : intent ? "Retry same submission" : "Run recovery simulation"}
         </button>
         {jobId&&!running&&<button onClick={()=>void handleSimulateFlow(true)}>Check job status</button>}
-        {intent&&!running&&<button onClick={()=>{track(null);setStep("Tracking cleared. A running job is not cancelled.");setErrorDetails(null);}} >Clear tracking</button>}
+        {intent&&!running&&<button onClick={()=>{track(null);setPhase("idle");setStep("Tracking cleared. A running job is not cancelled.");setErrorDetails(null);}} >Clear tracking</button>}
       </div>
 
       <div className="sim-history">
@@ -192,6 +198,8 @@ export function DemoSimulator({ onRefresh, onComplete, pollIntervalMs=750, pollL
         </div>}
       </div>
 
+      </>}
+      {phase!=="idle"&&<div className="job-progress" aria-label="Simulation job lifecycle">{(["submitting","queued","processing","completed"] as const).map((stage,index)=>{const labels=["Submit","Queue","Worker","Complete"];const current=phase==="retry_wait"?"processing":phase;const stages=["submitting","queued","processing","completed"];const currentIndex=stages.indexOf(current);const tone=currentIndex<0?"unknown":index<currentIndex||phase==="completed"?"done":index===currentIndex?"active":"waiting";return <div className={"job-stage "+tone} key={stage}><span>{tone==="done"?<Icon name="check" size={15}/>:tone==="active"&&running?<span className="spinner small"/>:index+1}</span><strong>{labels[index]}</strong></div>;})}</div>}
       {step && (
         <div role="status" aria-live="polite" className={"sim-status "+state}>
           <span className="sim-status-text">

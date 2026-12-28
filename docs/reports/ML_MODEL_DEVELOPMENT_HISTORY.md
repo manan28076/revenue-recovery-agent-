@@ -186,7 +186,7 @@ Stage 1 gate: **Source analysis and offline baseline complete.** Full external-s
 
 ## Created files
 
-- `ml-service/src/config.py`, `generate_data.py`, `validate_data.py`, `build_stage2_notebook.py`: reusable simulation, feature contract, checks and notebook.
+- `ml-service/src/config.py`, `generate_data.py`, `validate_data.py`, `build_data_generation_notebook.py`: reusable simulation, feature contract, checks and notebook.
 - `ml-service/notebooks/01_data_generation.ipynb`: actual executed code cells with captured tables and chart.
 - `ml-service/data/raw/transactions.csv` and four `scenario_*.csv` files: seeded synthetic records.
 - `ml-service/DATA_DICTIONARY.md`, `README.md`, `requirements.txt`, `.gitignore`: setup, full field definitions, assumptions and dependencies.
@@ -249,11 +249,11 @@ The 16 predictors have four explicitly nullable columns; observed null counts in
 
 ## New files and executed verification
 
-- `ml-service/src/split_data.py`, `eda.py`, `preprocess.py`, `build_stage3_notebooks.py`
+- `ml-service/src/split_data.py`, `eda.py`, `preprocess.py`, `build_preprocessing_notebooks.py`
 - `ml-service/data/processed/split_assignments.csv`, `split_manifest.json`
 - `ml-service/artifacts/preprocessor.joblib`, `reports/preprocessing_manifest.json`, `reports/stage3_eda_summary.json`, four chart PNG files
 - `ml-service/notebooks/02_eda.ipynb` (5 executed code cells, 4 captured figures), `03_preprocessing.ipynb` (3 executed code cells with actual tables and transform checks); both valid nbformat notebooks, no error cells. Used socket-free in-process IPython (standalone Jupyter kernel was blocked in Stage 2); normal standalone kernel execution not verified.
-- `ml-service/tests/test_stage3.py`: 25 additional executed tests; **37/37 cumulative** tests passed (12 Stage 2 + 25 Stage 3). A pre-existing environment pytest plugin deprecation warning did not affect results. Includes split determinism/label independence, no group/transaction leakage, lock checks, strict features, validation non-refitting, optional missingness, unknown categories, fold cloning and serialized artifact reload.
+- `ml-service/tests/test_preprocessing.py`: 25 additional executed tests; **37/37 cumulative** tests passed (12 Stage 2 + 25 Stage 3). A pre-existing environment pytest plugin deprecation warning did not affect results. Includes split determinism/label independence, no group/transaction leakage, lock checks, strict features, validation non-refitting, optional missingness, unknown categories, fold cloning and serialized artifact reload.
 - Updated README, data dictionary and pinned scikit-learn 1.8.0 / joblib 1.5.3. Original backend/frontend and all 99 original archive contents unchanged. No external payments, customer communications, financial service calls or database changes.
 
 **Stage 3 gate:** split, EDA, and train-only preprocessing verified for synthetic population. Ready for Stage 4 model training after approval.
@@ -286,7 +286,7 @@ The 16 predictors have four explicitly nullable columns; observed null counts in
 
 ## Files and execution
 
-- Training and metrics modules: `ml-service/src/train_models.py`, `model_metrics.py`, `evaluate_models.py`, `build_stage4_notebooks.py`. Training notebook 04 includes dummy and logistic regression; 05 covers XGBoost tuning and descriptive gain importance; 06 includes validation metrics, four charts and subgroup tables.
+- Training and metrics modules: `ml-service/src/train_models.py`, `model_metrics.py`, `evaluate_models.py`, `build_training_notebooks.py`. Training notebook 04 includes dummy and logistic regression; 05 covers XGBoost tuning and descriptive gain importance; 06 includes validation metrics, four charts and subgroup tables.
 - All three notebooks executed and saved with real outputs via the established in-process IPython method. No normal standalone Jupyter kernel run was verified here. All notebooks validated with nbformat.
 - `reports/stage4_*_training.json`, CV manifest, OOF/validation predictions, model artifacts, four figures and real execution logs are included. Dataset hashes and split unchanged.
 - **55/55 cumulative pytest tests passed** (37 prior tests + 18 Stage 4 tests); includes known-value metrics, invalid probabilities, grouped CV integrity, artifact and OOF alignment, independent model refits, native XGBoost roundtrip, reproduction of validation predictions/subgroups and final-test workflow guard. A pre-existing pytest deprecation warning is not a test failure.
@@ -333,7 +333,7 @@ The 16 predictors have four explicitly nullable columns; observed null counts in
 
 ## New files and verification
 
-- `src/calibration.py`, `select_calibrated_model.py`, `evaluate_holdouts.py`, `build_stage5_notebooks.py`. Final full model and reports include version/contract/dependencies and checksums. Saved locked validation predictions, all five holdout files, JSON report with full metrics/uncertainty/subgroups, and five PNG charts.
+- `src/calibration.py`, `select_calibrated_model.py`, `evaluate_holdouts.py`, `build_calibration_notebooks.py`. Final full model and reports include version/contract/dependencies and checksums. Saved locked validation predictions, all five holdout files, JSON report with full metrics/uncertainty/subgroups, and five PNG charts.
 - `07_probability_calibration.ipynb` and `08_final_test_robustness.ipynb` actually executed in-process IPython, with actual tables and figures from the already completed selection and holdout scripts. Standalone Jupyter kernel not verified. Rerun guards reuse saved results. The actual calibration and holdout first-run executions are captured in separate logs. Notebook outputs not invented.
 - **77/77 cumulative tests passed** (55 earlier + 22 Stage 5 checks). Includes fit/monotonicity, probability validation, bin boundaries, bootstrap determinism, exact model selection and hash lock, no refit after selection, tamper rejection, validation prediction reproduction, independent calibration refits from OOF, holdout prediction metrics and disjoint groups. One pre-existing pytest plugin deprecation warning.
 - No existing backend/frontend files altered. No external API calls, real payments or customer communication. No claim of revenue lift. Stage 6 and 7 remain outstanding.
@@ -368,6 +368,6 @@ The 16 predictors have four explicitly nullable columns; observed null counts in
 - 104 Python, 71 Node, 3 dashboard tests passed, total 178. TypeScript noEmit, Prisma schema validation, dashboard build passed, with nonblocking dependency/bundle warnings. Extended actual HTTP smoke: admin validation, invalid schema, concurrent inference, immutable decision snapshot, duplicate mocked webhook, bad signature, conflicting transitions, unavailable inference and disabled links passed. No live database; actual database migration, concurrent persistence and cross-instance budget reservation remain unverified.
 - Actual warm local HTTP latency: 120 single requests p50 23.61 ms, p95 34.43 ms; 40 batches of 32 p50 27.07 ms, p95 33.67 ms. 160 timed requests, 1,400 contexts, 0 errors. Serial FastAPI only, not end-to-end production load.
 - Executed two final notebooks (09 policy benchmark, 10 integration latency), with recorded actual benchmark/logs and charts; standalone Jupyter kernel startup failed in this environment, so cells executed via real in-process IPython. All previous frozen datasets, model and notebook artifacts preserved.
-- Final report: PHASE_1_FINAL_REPORT.md. Stage 7 scripts and logs included. No actual payments, live credentials, external API calls or customer contact. Synthetic simulator uses fixed reference histories rather than policy-driven trajectories, excludes human labor/outcomes, and shares training simulator family. Real-world generalization and causal revenue lift remain unestablished.
+- Final report: ML_MODEL_TRAINING_REPORT.md. Stage 7 scripts and logs included. No actual payments, live credentials, external API calls or customer contact. Synthetic simulator uses fixed reference histories rather than policy-driven trajectories, excludes human labor/outcomes, and shares training simulator family. Real-world generalization and causal revenue lift remain unestablished.
 
 **Phase 1 final gate:** all seven stages complete within offline simulation scope; real database and deployment verification explicitly remain outside the verified checkpoint.

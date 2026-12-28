@@ -94,7 +94,7 @@ Machine-specific test results, not an SLA or production capacity estimate. Regre
 | Phase 1 — ML system | Project/contract audit; synthetic data; leakage-resistant preprocessing; model training; calibration & final holdouts; typed Python/Node inference integration; policy benchmark and notebooks |
 | Phase 2 — durable application | PostgreSQL transactional integrity; queue worker; concurrency/idempotency and atomic budget; fault recovery/leases/circuit; monitoring and load; local security and setup; final integration, honest reporting and portfolio documentation |
 
-See all historical reports and `PHASE_1_PROGRESS.md`. The final ZIP contains ten executed Jupyter notebooks, data, trusted model artifacts, code, migrations, prior evidence and new final verification logs. Installed packages, caches, generated credentials and environment files are excluded.
+See all historical reports and `ML_MODEL_DEVELOPMENT_HISTORY.md`. The final ZIP contains ten executed Jupyter notebooks, data, trusted model artifacts, code, migrations, prior evidence and new final verification logs. Installed packages, caches, generated credentials and environment files are excluded.
 
 ## Remaining limitations and conscious decisions
 

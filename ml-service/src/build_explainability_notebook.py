@@ -1,7 +1,7 @@
 """Build and execute the Phase 3 Stage 1 model explainability notebook."""
 from pathlib import Path
 import nbformat
-from .build_stage2_notebook import execute_in_process
+from .build_data_generation_notebook import execute_in_process
 ROOT=Path(__file__).resolve().parents[1]
 M=nbformat.v4.new_markdown_cell
 C=nbformat.v4.new_code_cell
@@ -55,7 +55,7 @@ print(evidence["limitation"])"""),
     ],metadata={"kernelspec":{"name":"python3","language":"python","display_name":"Python 3"},"language_info":{"name":"python"}})
     execute_in_process(nb)
     nb.metadata["phase3_stage1_execution"]={"mode":"ipython_in_process","note":"Python code cells executed, with real frozen model output and recorded global diagnostics."}
-    path=ROOT/"notebooks"/"11_phase3_stage1_model_explainability.ipynb"
+    path=ROOT/"notebooks"/"11_model_explainability.ipynb"
     nbformat.write(nb,path)
     print("Executed notebook:",path.name)
 if __name__=="__main__":main()

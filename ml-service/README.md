@@ -1,34 +1,34 @@
 # Phase 2 — Stage 6 (local security acceptance)
 
-The frozen ML model and all training/evaluation data and notebooks remain unchanged. The new native gate runs this actual FastAPI service, a durable worker, API, PostgreSQL and Redis on isolated loopback ports. See [Stage 6 report](../docs/reports/PHASE_2_STAGE6_REPORT.md). No live payment or external LLM credentials.
+The frozen ML model and all training/evaluation data and notebooks remain unchanged. The new native gate runs this actual FastAPI service, a durable worker, API, PostgreSQL and Redis on isolated loopback ports. See [Stage 6 report](../docs/reports/LOCAL_SECURITY_REPORT.md). No live payment or external LLM credentials.
 
 # Phase 2 Stage 5 monitoring and load test
 
-The frozen model, all training/evaluation data and notebooks are unchanged. The API probes this service's local `/health` endpoint and verifies the expected model version/hash. Worker-side inference timing measures actual local HTTP calls. The native test runner is `python -m src.phase2_stage5_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 5 report](../docs/reports/PHASE_2_STAGE5_REPORT.md). No real payments or production capacity is claimed.
+The frozen model, all training/evaluation data and notebooks are unchanged. The API probes this service's local `/health` endpoint and verifies the expected model version/hash. Worker-side inference timing measures actual local HTTP calls. The native test runner is `python -m src.verify_operations_load --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 5 report](../docs/reports/OBSERVABILITY_AND_LOAD_REPORT.md). No real payments or production capacity is claimed.
 
 ---
 
 # Phase 2 Stage 4 native fault injection
 
-Frozen training data, model artifacts and notebooks unchanged. Run `python -m src.phase2_stage4_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server` inside the active ML environment with Node dependencies installed. The real model is exercised through a local fault proxy; failures are not faked successful inference. See [Stage 4 report](../docs/reports/PHASE_2_STAGE4_REPORT.md).
+Frozen training data, model artifacts and notebooks unchanged. Run `python -m src.verify_fault_recovery --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server` inside the active ML environment with Node dependencies installed. The real model is exercised through a local fault proxy; failures are not faked successful inference. See [Stage 4 report](../docs/reports/FAULT_RECOVERY_REPORT.md).
 
 ---
 
 # Phase 2 Stage 3 real database and multi-worker acceptance
 
-No ML artifact, training data, notebook, or holdout metrics changed. With installed Node and Python dependencies, run from this directory: `python -m src.phase2_stage3_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 3 report](../docs/reports/PHASE_2_STAGE3_REPORT.md) for actual results and limits. The earlier Stage 1 PostgreSQL gate now passes in a separate disposable database, and Stage 3 tests real PostgreSQL, Redis and two independent worker processes.
+No ML artifact, training data, notebook, or holdout metrics changed. With installed Node and Python dependencies, run from this directory: `python -m src.verify_idempotency_budget --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server`. See [Stage 3 report](../docs/reports/IDEMPOTENCY_AND_BUDGET_REPORT.md) for actual results and limits. The earlier Stage 1 PostgreSQL gate now passes in a separate disposable database, and Stage 3 tests real PostgreSQL, Redis and two independent worker processes.
 
 ---
 
 # Phase 2 Stage 2 queue acceptance
 
-The frozen model and synthetic holdouts remain unchanged. Run `python -m src.phase2_stage2_verify` with Docker or `python -m src.phase2_stage2_verify --redis-binary /path/to/redis-server` with a native Redis executable. The acceptance now starts real Redis/BullMQ/Express/ML, uses in-memory Prisma only, and tests a graceful Redis AOF restart. See [Stage 2 report](../docs/reports/PHASE_2_STAGE2_REPORT.md). Real PostgreSQL remains pending.
+The frozen model and synthetic holdouts remain unchanged. Run `python -m src.verify_redis_queue` with Docker or `python -m src.verify_redis_queue --redis-binary /path/to/redis-server` with a native Redis executable. The acceptance now starts real Redis/BullMQ/Express/ML, uses in-memory Prisma only, and tests a graceful Redis AOF restart. See [Stage 2 report](../docs/reports/ASYNC_QUEUE_REPORT.md). Real PostgreSQL remains pending.
 
 ---
 
 # Phase 2 Stage 1 database test runner
 
-Phase 1 model/data unchanged. See [Stage 1 report](../docs/reports/PHASE_2_STAGE1_REPORT.md). With the local virtual environment active, `python -m src.phase2_stage1_verify` runs the HTTP/fixture smoke; `python -m src.phase2_stage1_verify --postgres` needs Docker and runs the new isolated PostgreSQL schema and acceptance checks. Actual PostgreSQL testing remains blocked in this execution environment.
+Phase 1 model/data unchanged. See [Stage 1 report](../docs/reports/DATABASE_PERSISTENCE_REPORT.md). With the local virtual environment active, `python -m src.verify_postgres_persistence` runs the HTTP/fixture smoke; `python -m src.verify_postgres_persistence --postgres` needs Docker and runs the new isolated PostgreSQL schema and acceptance checks. Actual PostgreSQL testing remains blocked in this execution environment.
 
 ---
 
@@ -53,17 +53,17 @@ python -m pip install -r requirements.txt
 ```bash
 python -m src.generate_data
 python -m pytest -q
-python -m src.build_stage2_notebook
+python -m src.build_data_generation_notebook
 ```
 
-The notebook builder creates and executes `notebooks/01_data_generation.ipynb` using the Python kernel. It can be opened in Jupyter or VS Code for individual cell execution; the notebook sources import the same reusable generator (no duplicate algorithms). If standalone Jupyter kernel sockets are unavailable (as in the execution sandbox used for this checkpoint), use the socket-free **actual IPython cell execution** mode: `python -m src.build_stage2_notebook --in-process`. The executed notebook records that mode in metadata and contains real captured tables and a PNG chart. This is not a standalone kernel-run verification. To create an unexecuted notebook: `python -m src.build_stage2_notebook --no-execute`. To run a small development dataset in a separate directory: `python -m src.generate_data --standard-only --rows 1200 --output-dir /tmp/recovery-dev-data --reports-dir /tmp/recovery-dev-reports`. Do not overwrite the canonical data with development subsets.
+The notebook builder creates and executes `notebooks/01_data_generation.ipynb` using the Python kernel. It can be opened in Jupyter or VS Code for individual cell execution; the notebook sources import the same reusable generator (no duplicate algorithms). If standalone Jupyter kernel sockets are unavailable (as in the execution sandbox used for this checkpoint), use the socket-free **actual IPython cell execution** mode: `python -m src.build_data_generation_notebook --in-process`. The executed notebook records that mode in metadata and contains real captured tables and a PNG chart. This is not a standalone kernel-run verification. To create an unexecuted notebook: `python -m src.build_data_generation_notebook --no-execute`. To run a small development dataset in a separate directory: `python -m src.generate_data --standard-only --rows 1200 --output-dir /tmp/recovery-dev-data --reports-dir /tmp/recovery-dev-reports`. Do not overwrite the canonical data with development subsets.
 
 ## Layout
 
 - `src/config.py`: version, model inputs, supported actions, eligibility and scenarios.
 - `src/generate_data.py`: point-in-time simulation, randomized action assignment, sampled outcomes, versioned CSV artifacts.
 - `src/validate_data.py`: schema, temporal, label, action and history validations.
-- `src/build_stage2_notebook.py`: reproducible Jupyter notebook generation/execution.
+- `src/build_data_generation_notebook.py`: reproducible Jupyter notebook generation/execution.
 - `notebooks/01_data_generation.ipynb`: dataset generation notebook.
 - `data/raw/transactions.csv`: standard synthetic development dataset (50,000 eligible events).
 - `data/raw/scenario_*.csv`: four independently seeded 10,000-event robustness holdouts.
@@ -82,18 +82,18 @@ python -m src.eda
 python -m src.preprocess
 python -m pytest -q
 # Normal standalone Jupyter kernel, if available:
-python -m src.build_stage3_notebooks eda
-python -m src.build_stage3_notebooks preprocessing
+python -m src.build_preprocessing_notebooks eda
+python -m src.build_preprocessing_notebooks preprocessing
 # Socket-free IPython cell execution alternative:
-python -m src.build_stage3_notebooks eda --in-process
-python -m src.build_stage3_notebooks preprocessing --in-process
+python -m src.build_preprocessing_notebooks eda --in-process
+python -m src.build_preprocessing_notebooks preprocessing --in-process
 ```
 
 - `data/processed/split_assignments.csv` and `split_manifest.json`: immutable seeded customer-group 70/15/15 split of standard dataset; no label information consulted. Rows: 35,036 / 7,524 / 7,440. Do not regenerate with a new seed or change split after seeing outcomes.
 - `src/split_data.py`: verify raw and assignment hashes; customer/transaction coverage and zero overlap. Public functions reject final test access unless explicit allow_test=True. This is a workflow guard, not data encryption.
 - `src/eda.py`, `notebooks/02_eda.ipynb`, `reports/stage3_eda_summary.json` and four PNG charts: training-only EDA.
 - `src/preprocess.py`, `notebooks/03_preprocessing.ipynb`, `artifacts/preprocessor.joblib`, `reports/preprocessing_manifest.json`: exact 16 inputs to 55 transformed features. Numeric log/scaling, imputation and explicit missing indicators, deterministic categorical domains and hour-cycle encoding. Fit on train; transform validation without refitting. Unknown and invalid values rejected explicitly. Optional fields absent at inference must map to null before supplying the complete DataFrame. Eligibility and OOD handling still need the Phase 1 Node/API adapter.
-- `tests/test_stage3.py`: grouped-split, schema, leakage control, finite transformation, unknown/optional inputs, training statistics and serialization tests.
+- `tests/test_preprocessing.py`: grouped-split, schema, leakage control, finite transformation, unknown/optional inputs, training statistics and serialization tests.
 - The notebooks contain actual captured output from socket-free in-process IPython execution. Standalone Jupyter startup was not independently verified.
 
 Do not load the reference preprocessor and fit a classifier on transformed train data for cross-validation; instead use a fresh `make_preprocessor()` in a scikit-learn Pipeline for every train fold. Keep feature selection based on the contract and training data. Use customer groups in CV, use train-only out-of-fold predictions if calibrating with CV, validate selected candidates on the validation partition, and evaluate the terminal test + robustness datasets only after fixing the final model/calibration. No final-test or robustness transformations or detailed EDA in Stage 3. Stage 2 already inspected whole-dataset counts for generation integrity; final holdout is not a cryptographically blind data set. Grouped evaluation tests synthetic unseen customers, not chronological drift or real merchants.
@@ -105,9 +105,9 @@ python -m src.train_models all
 python -m src.evaluate_models
 python -m pytest -q
 # Alternatively, train and evaluate by executing the notebook builders:
-python -m src.build_stage4_notebooks logistic --in-process
-python -m src.build_stage4_notebooks xgboost --in-process
-python -m src.build_stage4_notebooks evaluation --in-process
+python -m src.build_training_notebooks logistic --in-process
+python -m src.build_training_notebooks xgboost --in-process
+python -m src.build_training_notebooks evaluation --in-process
 ```
 
 Omit `--in-process` where a normal standalone Jupyter kernel is available. The three delivered notebooks contain actual in-process IPython outputs. The code can be opened in local Jupyter; normal standalone execution was not verified in this sandbox. Re-executing training replaces the corresponding local model artifacts and metadata; run evaluation again afterward.
@@ -136,8 +136,8 @@ Logistic regression selects C=0.1. XGBoost selects depth 5, 150 trees, learning 
 ```bash
 python -m src.select_calibrated_model
 python -m src.evaluate_holdouts
-python -m src.build_stage5_notebooks calibration --in-process
-python -m src.build_stage5_notebooks holdouts --in-process
+python -m src.build_calibration_notebooks calibration --in-process
+python -m src.build_calibration_notebooks holdouts --in-process
 python -m pytest -q
 ```
 
@@ -162,7 +162,7 @@ API is a loopback-only simulation service, not a deployed merchant system. The l
 ```bash
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 # In another shell, from this directory:
-python -m src.stage6_smoke
+python -m src.ml_inference_smoke
 python -m pytest -q
 ```
 
@@ -172,15 +172,15 @@ Node integration files are `backend/services/mlProbabilityClient.ts`, `backend/a
 
 Audit schema now stores probability source, model version, decision timestamp, candidate evidence and simulation mode; recovery probability nullable where no automated decision is selected. Record new prediction once, use existing audit on repeat execution, do not recompute based on webhook/override/import or fabricate missing probabilities. Legacy imports have unknown provenance unless explicitly labelled. New demo pipeline creates simulated pending outcomes with no external link. Demo outcome updates clear pending expected amount, keep original probability and candidate evidence, and mark `demo_confirmed` rather than real funds. Disabled external link and unsupported 10% override endpoints return 409. Dashboard labels simulation/legacy and model version; admin mutation requires configured local secret. Existing legacy classifier and provider retained for explicit offline comparison, not ML outage fallback.
 
-Actual evidence: 99 Python tests (22 new), 68 Node tests (20 new), 3 dashboard tests, TypeScript typecheck, Prisma generate & validate, dashboard production build all passed. `src.stage6_smoke` executed real two-service HTTP with in-memory Prisma delegates, tested confirmed outcome preserving probability, fraud, disabled external link route and ML outage. Direct fixture scores for retry, reminder, discount: 0.3087005880, 0.2228740801, 0.2625879407. Logs `reports/stage6_*.log`. Dashboard build reports a chunk-size warning; Python pytest plugin and npm environment config warnings do not fail tests. No actual DB migration, user credentials, payment links, external LLM requests or production deployment verified. Use Stage 7 for final policy simulation benchmark and broader tests, not the historical biased Monte Carlo.
+Actual evidence: 99 Python tests (22 new), 68 Node tests (20 new), 3 dashboard tests, TypeScript typecheck, Prisma generate & validate, dashboard production build all passed. `src.ml_inference_smoke` executed real two-service HTTP with in-memory Prisma delegates, tested confirmed outcome preserving probability, fraud, disabled external link route and ML outage. Direct fixture scores for retry, reminder, discount: 0.3087005880, 0.2228740801, 0.2625879407. Logs `reports/stage6_*.log`. Dashboard build reports a chunk-size warning; Python pytest plugin and npm environment config warnings do not fail tests. No actual DB migration, user credentials, payment links, external LLM requests or production deployment verified. Use Stage 7 for final policy simulation benchmark and broader tests, not the historical biased Monte Carlo.
 
 ## Stage 7 — final offline policy benchmark and testing
 
 The frozen model is compared to the guarded retry and legacy offline heuristic using the actual TypeScript ENV strategy. Run from this directory with the virtual environment active:
 ```bash
-python -m src.stage7_policy_benchmark
-python -m src.stage7_smoke
-python -m src.stage7_latency
-python -m src.build_stage7_notebooks --in-process
+python -m src.benchmark_recovery_policy
+python -m src.legacy_integration_smoke
+python -m src.benchmark_inference_latency
+python -m src.build_benchmark_notebooks --in-process
 ```
-The benchmark covers 50,000 fresh synthetic contexts, five scenarios, five new worlds per scenario; it uses a latent simulator independent of prediction scores and common random outcome draws. The primary comparison applies the same virtual daily budget and eligibility to every policy. A complete rerun was byte-identical. See the two final notebooks and [the final report](../docs/reports/PHASE_1_FINAL_REPORT.md) for actual values, paired simulation intervals, latency method and limits. Model selection is not repeated. Standalone Jupyter failed to start in this environment; all cells were executed with IPython in-process. 104 Python tests passed. Actual HTTP integration uses in-memory Prisma only; actual PostgreSQL migration and concurrent database reservation are not verified. No actual revenue or production performance claims.
+The benchmark covers 50,000 fresh synthetic contexts, five scenarios, five new worlds per scenario; it uses a latent simulator independent of prediction scores and common random outcome draws. The primary comparison applies the same virtual daily budget and eligibility to every policy. A complete rerun was byte-identical. See the two final notebooks and [the final report](../docs/reports/ML_MODEL_TRAINING_REPORT.md) for actual values, paired simulation intervals, latency method and limits. Model selection is not repeated. Standalone Jupyter failed to start in this environment; all cells were executed with IPython in-process. 104 Python tests passed. Actual HTTP integration uses in-memory Prisma only; actual PostgreSQL migration and concurrent database reservation are not verified. No actual revenue or production performance claims.

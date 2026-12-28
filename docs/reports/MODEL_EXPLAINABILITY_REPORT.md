@@ -12,7 +12,7 @@ The previous Phase 1/2 application and redesigned dashboard are the starting che
 - Model score client records the exact feature-only request it sent. It contains no transaction/customer identifiers or real payment credentials. The strategy persists this snapshot with immutable probability evidence in its existing JSON column. No database migration is needed. The existing audit, decision, budget and workflow commit remains authoritative.
 - `GET /api/model-explanation/:transactionId` is a protected read endpoint for both local roles. Only synthetic decision records are eligible. It uses the stored request, not reconstructed features or client-supplied values. It validates frozen model version and hash, candidate set and calibrated probabilities, feature coverage, finite numeric values and grouped additive consistency. Deadline and loopback-only destination restrictions apply; the path has a bounded telemetry label.
 - The redesigned dashboard's expandable audit details include an on-demand **Explain prediction** control, action selector, calibrated and raw probabilities, raw base/final log-odds, and signed feature bars. No fallback fabricated explanation. Older records without the exact prediction snapshot, fraud/unscored cases, and unavailable service conditions have explicit messages. The audit-list response removes the full request snapshot and instead includes an availability flag.
-- Offline global diagnostic, reproducible plotting script, JSON and chart. New executed Jupyter notebook: `ml-service/notebooks/11_phase3_stage1_model_explainability.ipynb`. Its code cells execute actual model calculations and show data-driven global evidence. The notebook was executed through IPython in-process, not a separate Jupyter kernel.
+- Offline global diagnostic, reproducible plotting script, JSON and chart. New executed Jupyter notebook: `ml-service/notebooks/11_model_explainability.ipynb`. Its code cells execute actual model calculations and show data-driven global evidence. The notebook was executed through IPython in-process, not a separate Jupyter kernel.
 
 ## Offline results
 
@@ -62,8 +62,8 @@ Use README local setup and generated local roles. Run any non-fraud ML-scored sy
 From `ml-service` with the existing pinned venv:
 
 ```bash
-python -m src.phase3_stage1_explain
-python -m src.build_phase3_stage1_notebook
+python -m src.global_model_explanation
+python -m src.build_explainability_notebook
 python -m pytest -q
 ```
 

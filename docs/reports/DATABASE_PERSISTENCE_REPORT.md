@@ -28,7 +28,7 @@ Synthetic simulation only. Preserve the exact Phase 1 frozen XGBoost + Platt mod
 190 automated tests passed. The 12 new fixture tests use copy-on-write semantics to check application transaction boundaries; fixture rollback and compare-and-set are not evidence of actual SQL semantics. Actual HTTP smoke includes revision advancement, duplicate outcome, conflicting transition, preserved ML evidence, simulated human override and history recording; database delegates are mocked. Phase 1 benchmark metrics remain historical synthetic results; no retraining or metric changes. No changes to frozen data/model artifacts.
 
 ## PostgreSQL acceptance test prepared (not executed)
-`backend/scripts/phase2Stage1Postgres.ts` uses actual Prisma, PostgreSQL, Express and FastAPI. It asserts:
+`backend/scripts/verifyPostgresPersistence.ts` uses actual Prisma, PostgreSQL, Express and FastAPI. It asserts:
 - migrated schema and empty test database; actual model evidence persists and is retrieved through a separate Prisma client,
 - invalid probability rejected by the database and event+audit insertion rolled back,
 - eight duplicate INSERT attempts result in one event/audit pair, orphan override rejected,
@@ -48,8 +48,8 @@ npx tsc --noEmit
 ```
 From ml-service with Python virtual environment active:
 ```bash
-python -m src.phase2_stage1_verify
-python -m src.phase2_stage1_verify --postgres
+python -m src.verify_postgres_persistence
+python -m src.verify_postgres_persistence --postgres
 ```
 The first uses actual local Express and ML API with fixture database; the second starts the new disposable database, runs the real migrations and checks, then removes it even on failure. The second command returned exit 2 in this workspace because Docker was unavailable. Do not apply the migrations to an existing database without comparing and reconciling its schema and backing it up. Do not use legacy live payment or real-data workflows.
 
@@ -57,7 +57,7 @@ The first uses actual local Express and ML API with fixture database; the second
 - `prisma/migrations/`: Phase 1 baseline and Stage 1 additive SQL migrations.
 - `backend/db/simulationPersistence.ts`: transaction and versioned mutation layer.
 - `backend/services/__tests__/simulationPersistence.test.ts`: 12 new fixture tests.
-- `compose.stage1-test.yml`, `backend/scripts/phase2Stage1Postgres.ts`, `ml-service/src/phase2_stage1_verify.py`: isolated PostgreSQL acceptance harness.
+- `compose.postgres-test.yml`, `backend/scripts/verifyPostgresPersistence.ts`, `ml-service/src/verify_postgres_persistence.py`: isolated PostgreSQL acceptance harness.
 - `ml-service/reports/phase2_stage1/`: actual checks and blocked database attempt.
 
 **Stage 1 gate: code and fixture verification complete; actual migrated PostgreSQL acceptance incomplete.** Do not carry a false "database verified" status into Stage 2. Global daily cap is still estimated before persistence; cross-instance budget reservations, request-level idempotency and queue concurrency belong to later stages. No production readiness claim.

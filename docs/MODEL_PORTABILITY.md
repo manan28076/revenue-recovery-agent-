@@ -100,7 +100,7 @@ Windows build. All local refits are in memory only, with no artifact replacement
 
 The portable verification CLI runs the original locked checkpoint against all
 47,440 previously frozen holdout rows with the same float32 tolerance and
-explicit metric limits. Run `python -m src.phase2_stage7_model_verify --portable`
+explicit metric limits. Run `python -m src.verify_frozen_model --portable`
  from ml-service; by default this does not write or overwrite evidence. Without
 the flag, the original stricter verification is still available. All
 holdout results are synthetic and are not used for fresh-model selection.

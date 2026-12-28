@@ -2,7 +2,7 @@ import json
 import numpy as np
 import pytest
 from src.config import SCENARIOS
-from src.stage7_policy_benchmark import make_world,evaluate_choices,REPORTS,REGIMES,POLICIES,DAILY_CAP,N_WORLDS,N_DRAWS,N_EVENTS
+from src.benchmark_recovery_policy import make_world,evaluate_choices,REPORTS,REGIMES,POLICIES,DAILY_CAP,N_WORLDS,N_DRAWS,N_EVENTS
 from src.select_calibrated_model import LOCK,sha256_file
 
 def test_fresh_world_reproducible_and_blocked_included():

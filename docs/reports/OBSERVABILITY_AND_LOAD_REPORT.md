@@ -76,7 +76,7 @@ Fault-injection suite is separate from the healthy-load counts. Intentional fail
 ## Reproduce
 From `ml-service` with the locked Node dependencies installed and ML Python environment active:
 ```bash
-python -m src.phase2_stage5_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_operations_load --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 This test starts its own disposable cluster at free loopback port 55432, native Redis, actual FastAPI, workers and loopback fault proxy, runs the load test and stops all temporary services. Requires non-root PostgreSQL user. Never use real data, existing clusters or external credentials.
 The two raw measured JSON results and actual output logs are in `ml-service/reports/phase2_stage5/`.

@@ -78,7 +78,7 @@ def ts_decisions(public):
     with tempfile.TemporaryDirectory() as tmp:
         inp=Path(tmp)/"input.json";out=Path(tmp)/"output.json"
         inp.write_text(json.dumps(public,allow_nan=False))
-        subprocess.run(["node","--import","tsx","backend/scripts/stage7PolicyBridge.ts",str(inp),str(out)],
+        subprocess.run(["node","--import","tsx","backend/scripts/offlinePolicyBridge.ts",str(inp),str(out)],
                        cwd=ROOT.parent,env={**os.environ,"GEMINI_API_KEY":"fixture-only"},check=True,timeout=120)
         return json.loads(out.read_text())
 

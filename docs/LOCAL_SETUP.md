@@ -86,9 +86,9 @@ From the activated Python 3.12 environment in ml-service:
 
 ```bash
 python -m pytest -q
-python -m src.phase2_stage7_model_verify --portable
-python -m src.phase2_stage6_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server --dashboard-e2e
+python -m src.verify_frozen_model --portable
+python -m src.verify_local_security --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server --dashboard-e2e
 ```
 
-Native verifier starts only a disposable fresh local cluster, Redis, FastAPI, API and background worker. Dashboard integration uses actual localhost HTTP with a React DOM test environment; it is not Chromium visual QA. For historical reliability gates, run `src.phase2_stage2_verify --redis-binary ...` and `src.phase2_stage3_verify`, `src.phase2_stage4_verify`, `src.phase2_stage5_verify` (each with PostgreSQL/Redis binaries). Set `SIMULATION_TEST_REPORT_DIR` to an isolated folder for each rerun so recorded stage evidence is not overwritten. The Stage 3 runner also checks Stage 1 against a fresh database.
+Native verifier starts only a disposable fresh local cluster, Redis, FastAPI, API and background worker. Dashboard integration uses actual localhost HTTP with a React DOM test environment; it is not Chromium visual QA. For historical reliability gates, run `src.verify_redis_queue --redis-binary ...` and `src.verify_idempotency_budget`, `src.verify_fault_recovery`, `src.verify_operations_load` (each with PostgreSQL/Redis binaries). Set `SIMULATION_TEST_REPORT_DIR` to an isolated folder for each rerun so recorded stage evidence is not overwritten. The Stage 3 runner also checks Stage 1 against a fresh database.
 

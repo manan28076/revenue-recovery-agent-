@@ -50,7 +50,7 @@ def main():
          "RAZORPAY_KEY_ID":"","RAZORPAY_KEY_SECRET":"","RAZORPAY_WEBHOOK_SECRET":"synthetic-only",
          "ADMIN_API_SECRET":"simulation-only","DATABASE_URL":DB_URL,"SIMULATION_QUEUE_ENABLED":"false","SIMULATION_LEGACY_FIXTURE_MODE":"true"}
     if not args.postgres:
-        run_node("backend/scripts/stage7Smoke.ts",env,"fixture")
+        run_node("backend/scripts/verifyLegacyIntegrationSmoke.ts",env,"fixture")
         return
     if not shutil.which("docker"):
         print("BLOCKED: Docker executable not available. Real PostgreSQL acceptance NOT RUN.",file=sys.stderr)
@@ -60,12 +60,12 @@ def main():
         s.settimeout(.5)
         if s.connect_ex(("127.0.0.1",55432))==0:
             raise RuntimeError("Port 55432 already in use. Refusing to touch an existing database.")
-    compose=["docker","compose","-p","recovery_stage1_"+uuid.uuid4().hex[:12],"-f",str(REPO/"compose.stage1-test.yml")]
+    compose=["docker","compose","-p","recovery_stage1_"+uuid.uuid4().hex[:12],"-f",str(REPO/"compose.postgres-test.yml")]
     try:
         subprocess.run(compose+["up","-d","--wait"],check=True,timeout=180)
         prisma=REPO/"node_modules"/"prisma"/"build"/"index.js"
         subprocess.run(["node",str(prisma),"migrate","deploy"],cwd=REPO,env=env,check=True,timeout=90)
-        run_node("backend/scripts/phase2Stage1Postgres.ts",{**env,"PHASE2_DISPOSABLE_POSTGRES":"yes"},"postgres")
+        run_node("backend/scripts/verifyPostgresPersistence.ts",{**env,"PHASE2_DISPOSABLE_POSTGRES":"yes"},"postgres")
     finally:
         # Random project name and tmpfs: cleanup only our own disposable database.
         subprocess.run(compose+["down","--volumes"],check=True,timeout=60)

@@ -44,7 +44,7 @@ The system includes durable admission, idempotency, bounded retries, reconciliat
 | Fresh synthetic policy events | 50,000 |
 | Standard expected net value lift vs guarded retry | +34.22% |
 
-The policy benchmark uses synthetic outcomes, not real merchant results; the reduced-discount scenario's paired interval spans zero. See the [model card](docs/MODEL_CARD.md) and [final verification](docs/reports/PHASE_2_FINAL_REPORT.md).
+The policy benchmark uses synthetic outcomes, not real merchant results; the reduced-discount scenario's paired interval spans zero. See the [model card](docs/MODEL_CARD.md) and [final verification](docs/reports/BACKEND_INTEGRATION_REPORT.md).
 
 ## Run locally
 

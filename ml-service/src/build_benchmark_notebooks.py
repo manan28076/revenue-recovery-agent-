@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
-from .build_stage2_notebook import execute_in_process
+from .build_data_generation_notebook import execute_in_process
 
 ROOT = Path(__file__).resolve().parents[1]
 M = nbformat.v4.new_markdown_cell
@@ -21,7 +21,7 @@ assert (reports / 'stage7_policy_benchmark.json').is_file()
 def policy():
     return [
         M("""# Revenue Recovery ML — Offline policy benchmark
-**Phase 1 / Stage 7.** The frozen probability model is used by the actual TypeScript policy. Compare guarded retry, the legacy heuristic, and ML ENV under identical eligibility, costs and chronological daily caps. Fresh synthetic events and latent simulator probabilities—not the predicted scores—determine expected outcomes. Common event uniforms provide paired Monte Carlo comparisons. Run `python -m src.stage7_policy_benchmark` from ml-service to regenerate the evidence; this notebook reads the recorded result rather than refitting or tuning."""),
+**Phase 1 / Stage 7.** The frozen probability model is used by the actual TypeScript policy. Compare guarded retry, the legacy heuristic, and ML ENV under identical eligibility, costs and chronological daily caps. Fresh synthetic events and latent simulator probabilities—not the predicted scores—determine expected outcomes. Common event uniforms provide paired Monte Carlo comparisons. Run `python -m src.benchmark_recovery_policy` from ml-service to regenerate the evidence; this notebook reads the recorded result rather than refitting or tuning."""),
         C(START + """r = json.loads((reports / 'stage7_policy_benchmark.json').read_text())
 print('Frozen model SHA-256:', r['artifact_sha256'])
 print('Events:', r['incoming_total'], '| Worlds:', len(r['worlds']))
@@ -64,7 +64,7 @@ The reduced-discount-response scenario changes success probabilities for a fixed
 def latency():
     return [
         M("""# Revenue Recovery ML — Local integration and latency evidence
-**Phase 1 / Stage 7.** Read actual test logs and timed local HTTP results. Reproduce with `python -m src.stage7_smoke`, `python -m src.stage7_latency`, and `python -m pytest -q` from ml-service. Node and dashboard commands are in the final report. These are offline simulation services."""),
+**Phase 1 / Stage 7.** Read actual test logs and timed local HTTP results. Reproduce with `python -m src.legacy_integration_smoke`, `python -m src.benchmark_inference_latency`, and `python -m pytest -q` from ml-service. Node and dashboard commands are in the final report. These are offline simulation services."""),
         C(START + """lat = json.loads((reports / 'stage7_latency.json').read_text())
 print(lat['measurement'])
 print(lat['hardware'])

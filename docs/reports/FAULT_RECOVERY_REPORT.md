@@ -58,7 +58,7 @@ Raw logs are under `ml-service/reports/phase2_stage4/`. Test and migration scrip
 ## Reproduce
 From `ml-service` after installing locked dependencies and activating its Python virtual environment:
 ```bash
-python -m src.phase2_stage4_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_fault_recovery --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 The verifier starts isolated PostgreSQL and Redis, invokes real FastAPI, runs fault injection and populated migration acceptance and stops disposable services. Non-root PostgreSQL user and free port 55432 required. For local simulation use `npm run worker:simulation` (v3 reliable worker) plus the existing API and ML service per README. Never use live credentials.
 

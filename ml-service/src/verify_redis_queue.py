@@ -63,7 +63,7 @@ def run_acceptance(port):
                             if r.status==200:break
                     except OSError:time.sleep(.15)
                 else:raise RuntimeError("FastAPI did not become ready.")
-                subprocess.run(["node","--import","tsx","backend/scripts/phase2Stage2Redis.ts"],cwd=REPO,
+                subprocess.run(["node","--import","tsx","backend/scripts/verifyRedisQueue.ts"],cwd=REPO,
                                env=env,check=True,timeout=120)
             finally:
                 ml.terminate()
@@ -76,7 +76,7 @@ def verify_broker_restart(port,restart):
          "SIMULATION_QUEUE_NAME":"stage2_restart_"+uuid.uuid4().hex[:12],
          "STAGE2_RESTART_JOB_ID":"sim_"+str(uuid.uuid4()),
          "SIMULATION_QUEUE_TIMEOUT_MS":"3000"}
-    script=["node","--import","tsx","backend/scripts/phase2Stage2RedisRestart.ts"]
+    script=["node","--import","tsx","backend/scripts/verifyRedisRestart.ts"]
     subprocess.run(script+["enqueue"],cwd=REPO,env=env,check=True,timeout=20)
     restart()
     wait_redis(port)
@@ -118,7 +118,7 @@ def main():
     if ping_redis(56379):raise RuntimeError("Port 56379 already in use; refusing to touch existing Redis.")
     with socket.socket() as s:
         s.bind(("127.0.0.1",56379))
-    compose=["docker","compose","-p","recovery_stage2_"+uuid.uuid4().hex[:12],"-f",str(REPO/"compose.stage2-test.yml")]
+    compose=["docker","compose","-p","recovery_stage2_"+uuid.uuid4().hex[:12],"-f",str(REPO/"compose.redis-test.yml")]
     try:
         subprocess.run(compose+["up","-d","--wait"],check=True,timeout=180)
         wait_redis(56379)

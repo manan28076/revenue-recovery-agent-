@@ -23,7 +23,7 @@ def main():
                 except OSError:time.sleep(.15)
             else:raise RuntimeError("Uvicorn did not become ready")
             print("FastAPI ready on local loopback.",flush=True)
-            subprocess.run(["node","--import","tsx","backend/scripts/stage7Smoke.ts"],cwd=ROOT.parent,
+            subprocess.run(["node","--import","tsx","backend/scripts/verifyLegacyIntegrationSmoke.ts"],cwd=ROOT.parent,
                            env={**os.environ,"ML_SERVICE_URL":url,"ML_TIMEOUT_MS":"2500","GEMINI_API_KEY":"fixture-only"},
                            check=True,timeout=40)
         finally:

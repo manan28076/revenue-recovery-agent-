@@ -73,17 +73,17 @@ npm --prefix dashboard run build
 From ml-service with its virtual environment active:
 ```bash
 python -m pytest -q
-python -m src.stage7_policy_benchmark
-python -m src.stage7_smoke
-python -m src.stage7_latency
-python -m src.build_stage7_notebooks --in-process
+python -m src.benchmark_recovery_policy
+python -m src.legacy_integration_smoke
+python -m src.benchmark_inference_latency
+python -m src.build_benchmark_notebooks --in-process
 ```
 The last command reads recorded artifacts and runs all notebook cells in IPython. Standalone Jupyter kernel startup failed in this environment; the in-process execution records real outputs and its mode. All ten notebooks are included and can be opened in Jupyter/VS Code. Latency reruns will naturally differ.
 
 ## Primary evidence and future boundaries
 - `ml-service/notebooks/01_data_generation.ipynb` through `10_integration_latency.ipynb`: executed data, analysis, training, selection, final test, policy and integration notebooks.
 - `ml-service/reports/stage7_policy_benchmark.json`, `stage7_latency.json`, plots and verification logs: actual measured results.
-- `PHASE_1_PROGRESS.md`: full stage history.
+- `ML_MODEL_DEVELOPMENT_HISTORY.md`: full stage history.
 - No live payments, customer contact, merchant data, genuine recovery figures, deployment, or production reliability claim. The budget is applied within a batch; durable cross-process atomic reservation and exactly-once behavior are not established. Future research requires genuinely independent labelled data, prospective policy evaluation and real database concurrency validation.
 
 ## Resume-safe wording

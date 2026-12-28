@@ -1,6 +1,6 @@
 # Phase 2 — Stage 6 (local security and deployment readiness)
 
-**Local synthetic simulation only.** All API data is access-controlled, no external payment or LLM credential is accepted by the supported runnable entrypoints, and the real webhook, payment link and external Q&A routes are disabled. The locked Phase 1 ML model is unchanged. Earlier sections are historical; follow this section for current operation. See [Stage 6 report](reports/PHASE_2_STAGE6_REPORT.md).
+**Local synthetic simulation only.** All API data is access-controlled, no external payment or LLM credential is accepted by the supported runnable entrypoints, and the real webhook, payment link and external Q&A routes are disabled. The locked Phase 1 ML model is unchanged. Earlier sections are historical; follow this section for current operation. See [Stage 6 report](reports/LOCAL_SECURITY_REPORT.md).
 
 ## Verified architecture
 
@@ -84,7 +84,7 @@ From `ml-service`, in the virtual environment:
 
 ```bash
 python -m pytest -q
-python -m src.phase2_stage6_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_local_security --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 
 The native acceptance creates its own disposable fresh PostgreSQL and Redis processes on free loopback ports, runs migrations, starts the actual ML API, a separate API CLI and a separate worker, verifies access boundaries and a real synthetic workflow, and cleans up. It uses new random test tokens; no live credentials or existing data. Evidence is written under `ml-service/reports/phase2_stage6/`. Compose is an optional local setup, not a cloud deployment; the native acceptance is the runtime verification.
@@ -93,7 +93,7 @@ The native acceptance creates its own disposable fresh PostgreSQL and Redis proc
 
 # Phase 2 — Stage 5 (observability and monitored load)
 
-**Synthetic local prototype only.** Stage 5 adds measured operational visibility to the v3 durable queue; it does not change the trained model or execute payments. Read [Stage 5 report](reports/PHASE_2_STAGE5_REPORT.md) for the observed load test and fault checks.
+**Synthetic local prototype only.** Stage 5 adds measured operational visibility to the v3 durable queue; it does not change the trained model or execute payments. Read [Stage 5 report](reports/OBSERVABILITY_AND_LOAD_REPORT.md) for the observed load test and fault checks.
 
 ## Operations tab
 With the local simulation API, Redis, PostgreSQL, FastAPI and `npm run worker:simulation` running, open the dashboard and select **Operations**. Enter the local simulation admin secret. The tab is independent of the recovery report, and polls an authenticated endpoint every five seconds:
@@ -108,7 +108,7 @@ With the local simulation API, Redis, PostgreSQL, FastAPI and `npm run worker:si
 With dependencies installed from lockfiles and the ML virtual environment active, run from `ml-service`:
 
 ```bash
-python -m src.phase2_stage5_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_operations_load --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 
 The verifier creates a new isolated local PostgreSQL cluster (requires free loopback port 55432), fresh Redis, FastAPI locked model and two independent workers. It submits 180 deterministic synthetic scenarios with 16 concurrent submitters, measures client admission and durable workflow durations, compares the actual ledger against cap, checks telemetry correlation and deliberately exercises local service outages/restoration. The PostgreSQL shutdown test applies only to the runner's disposable cluster. Never point it at an existing database. The observed load metrics JSON and acceptance logs are in `ml-service/reports/phase2_stage5/`. Results vary by hardware and concurrency and are not real revenue or production capacity claims.
@@ -119,7 +119,7 @@ Historical Stage 1–4 fixture gates remain available. No live credentials or re
 
 # Phase 2 — Stage 4 (fault tolerance and durable job recovery)
 
-**Synthetic local prototype only.** Stage 4 supersedes the Stage 3 queue/retry limitations described in the historical sections. Normal application requests now create the PostgreSQL admission and workflow in one transaction; Redis is a disposable delivery mechanism, not the source of retry or terminal state. See [Stage 4 report](reports/PHASE_2_STAGE4_REPORT.md).
+**Synthetic local prototype only.** Stage 4 supersedes the Stage 3 queue/retry limitations described in the historical sections. Normal application requests now create the PostgreSQL admission and workflow in one transaction; Redis is a disposable delivery mechanism, not the source of retry or terminal state. See [Stage 4 report](reports/FAULT_RECOVERY_REPORT.md).
 
 ## Local worker and API
 Use the example simulation environment, installed locked dependencies and local migration history. Start the local ML service, API and `npm run worker:simulation`. The worker uses queue namespace `recovery-simulation-v3`. Existing v2 queued jobs are not compatible. Never use live credentials or real payment services. On migration, historical committed requests are marked completed; historical unresolved requests are flagged terminal `legacy_unresolved` for review rather than automatically given a new attempt allowance.
@@ -134,7 +134,7 @@ Use the example simulation environment, installed locked dependencies and local 
 ## Reproduce
 From `ml-service` with the Python environment active and locked Node dependencies installed:
 ```bash
-python -m src.phase2_stage4_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_fault_recovery --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 The native verifier starts an isolated temporary PostgreSQL cluster (free loopback port 55432), a real FastAPI model, a loopback fault proxy, Redis, and separate worker processes. It deliberately stops disposable brokers and workers, injects synthetic failures, checks state from PostgreSQL and removes temporary services. It also tests a populated Stage 3 migration. Never point these tests at existing data. Stage 3 and Stage 2 regression runners are retained explicitly as historical fixture modes.
 
@@ -144,7 +144,7 @@ No model retraining or changed evaluation results; all original ML artifacts and
 
 # Phase 2 — Stage 3 (durable idempotency and concurrent budget reservations)
 
-**Local synthetic recovery only.** Stage 3 supersedes the single-worker limitations and pending PostgreSQL verification described in the historical sections below. Actual PostgreSQL 16.11, Redis 7.2.11, Express, BullMQ, and the frozen FastAPI model were tested together on disposable loopback services. See [Stage 3 report](reports/PHASE_2_STAGE3_REPORT.md).
+**Local synthetic recovery only.** Stage 3 supersedes the single-worker limitations and pending PostgreSQL verification described in the historical sections below. Actual PostgreSQL 16.11, Redis 7.2.11, Express, BullMQ, and the frozen FastAPI model were tested together on disposable loopback services. See [Stage 3 report](reports/IDEMPOTENCY_AND_BUDGET_REPORT.md).
 
 - POST `/api/simulation-jobs` requires a lowercase UUID v4 `Idempotency-Key`. Same key and normalized input reuse the original synthetic event and job ID; changed input returns 409. The dashboard saves the key and input before sending, then retries the same intent after an ambiguous response.
 - The PostgreSQL request row is the durable admission record. The worker validates the entire event against it. A committed audit is returned from PostgreSQL even if the Redis job has expired.
@@ -153,7 +153,7 @@ No model retraining or changed evaluation results; all original ML artifacts and
 - To reproduce actual Stage 1 and Stage 3 tests with native executables, install dependencies from the lockfiles, activate the ML virtual environment and run from `ml-service`:
 
 ```bash
-python -m src.phase2_stage3_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_idempotency_budget --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 
 The runner starts an isolated temporary PostgreSQL cluster (localhost port 55432), Redis process and ML service, applies migrations into two new disposable databases and stops services afterward. Requires a non-root PostgreSQL user and a free port; do not use an existing database. The previous Stage 2 acceptance runner remains the Redis-only fixture regression. Automatic retries/backoff/circuit breaker and an automatic re-publisher for interrupted admissions are not yet implemented. The dashboard can explicitly retry the same submission. No live payment interaction.
@@ -162,16 +162,16 @@ The runner starts an isolated temporary PostgreSQL cluster (localhost port 55432
 
 # Phase 2 — Stage 2 (Redis + BullMQ background jobs)
 
-**Real Redis/BullMQ acceptance passed. PostgreSQL acceptance remains pending until the end of Phase 2.** See [Stage 2 report](reports/PHASE_2_STAGE2_REPORT.md) for real results, limitations and reproducibility. Simulation only; no live payments, links, merchant contact or external integrations.
+**Real Redis/BullMQ acceptance passed. PostgreSQL acceptance remains pending until the end of Phase 2.** See [Stage 2 report](reports/ASYNC_QUEUE_REPORT.md) for real results, limitations and reproducibility. Simulation only; no live payments, links, merchant contact or external integrations.
 
 The dashboard submits a synthetic event to `POST /api/simulation-jobs`, receives HTTP 202, then polls `GET /api/simulation-jobs/:id` until a worker completes or fails. The worker reuses the frozen ML model and Stage 1 transactional persistence. Redis uses append-only persistence; a graceful broker restart preserved queued work in the actual isolation test. One worker instance only until cross-instance budget reservation is implemented.
 
 For the isolated actual Redis/ML test (no PostgreSQL required), from ml-service with the Python virtual environment active:
 
 ```bash
-python -m src.phase2_stage2_verify
+python -m src.verify_redis_queue
 # Or use a local redis-server executable
-python -m src.phase2_stage2_verify --redis-binary /path/to/redis-server
+python -m src.verify_redis_queue --redis-binary /path/to/redis-server
 ```
 
 The first uses Docker and the ephemeral Compose acceptance configuration; the second starts a dedicated local Redis process. This checkpoint's actual native Redis acceptance passed; PostgreSQL delegates were fixtures. Prior Phase 1 model and all ML evidence are unchanged.
@@ -182,15 +182,15 @@ For later local app verification, the updated Compose file binds development Pos
 
 # Phase 2 — Stage 1 (database reliability)
 
-**Implementation and fixture verification complete; real PostgreSQL acceptance pending.** Read [the Stage 1 report](reports/PHASE_2_STAGE1_REPORT.md). This checkpoint preserves the frozen Phase 1 model and uses simulation only.
+**Implementation and fixture verification complete; real PostgreSQL acceptance pending.** Read [the Stage 1 report](reports/DATABASE_PERSISTENCE_REPORT.md). This checkpoint preserves the frozen Phase 1 model and uses simulation only.
 
 The local simulation route persists event and audit in one transaction; outcomes and overrides use version-checked writes, and override history commits with the mutation. Migrations introduce database-side integrity safeguards; real SQL execution has not been verified in this environment.
 
 With Node dependencies installed and the ml-service Python environment active, run from ml-service:
 
 ```bash
-python -m src.phase2_stage1_verify
-python -m src.phase2_stage1_verify --postgres
+python -m src.verify_postgres_persistence
+python -m src.verify_postgres_persistence --postgres
 ```
 
 The first verifies real loopback HTTP using in-memory Prisma fixtures. The second requires Docker Compose and uses only a fresh disposable PostgreSQL database, bound to loopback port 55432. Do not target an existing database with these migrations. No live payment activity. Stage 1 remains open until the actual PostgreSQL acceptance passes.
@@ -207,7 +207,7 @@ From the project root, install the Node dependencies and generate Prisma client 
 
 ```bash
 cd ml-service
-python -m src.stage7_smoke
+python -m src.legacy_integration_smoke
 ```
 
 This starts the actual FastAPI service on loopback, drives the actual Node/Express HTTP endpoints, substitutes an in-memory Prisma fixture, checks model probability/economic decision/audit consistency, verifies simulated outcome transitions and fail-closed behavior, then stops its local servers. No database, real credentials or external APIs are required. It is not a real PostgreSQL integration test.
@@ -219,11 +219,11 @@ cd ml-service
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
-The backend defaults to that local address and 2500 ms inference deadline. It verifies version, artifact hash, action economics, complete action set and valid probabilities. See `ml-service/README.md` Stage 6 for API and constraints. For optional development DB setup, review `prisma/stage6/prediction_snapshot.sql` against a disposable local DB before any schema change; migration was not executed here. The dashboard requires a local admin secret for mutating simulation actions, and displays ML provenance or unavailable/legacy probability. Do not supply live payment credentials. Legacy heuristic remains only as explicit offline comparison, not failover.
+The backend defaults to that local address and 2500 ms inference deadline. It verifies version, artifact hash, action economics, complete action set and valid probabilities. See `ml-service/README.md` Stage 6 for API and constraints. For optional development DB setup, review `prisma/manual/prediction_snapshot.sql` against a disposable local DB before any schema change; migration was not executed here. The dashboard requires a local admin secret for mutating simulation actions, and displays ML provenance or unavailable/legacy probability. Do not supply live payment credentials. Legacy heuristic remains only as explicit offline comparison, not failover.
 
 ## Final evaluation and evidence
 
-All seven stages are complete within the **offline simulation scope**. Read [the final report](reports/PHASE_1_FINAL_REPORT.md) and [the stage history](reports/PHASE_1_PROGRESS.md).
+All seven stages are complete within the **offline simulation scope**. Read [the final report](reports/ML_MODEL_TRAINING_REPORT.md) and [the stage history](reports/ML_MODEL_DEVELOPMENT_HISTORY.md).
 
 - Frozen XGBoost + Platt: ROC-AUC 0.7045, log loss 0.5242, Brier 0.1739 on 7,440 synthetic unseen-customer test rows.
 - 50,000 fresh synthetic policy events across five scenarios: standard capped expected net value +34.22% vs guarded retry and +13.38% vs legacy heuristic. These are model-based expectations, not actual recovered revenue. Reduced discount response yields a paired simulated difference interval vs retry spanning zero.
@@ -233,9 +233,9 @@ All seven stages are complete within the **offline simulation scope**. Read [the
 From ml-service with the Python virtual environment activated:
 
 ```bash
-python -m src.stage7_policy_benchmark
-python -m src.stage7_latency
-python -m src.build_stage7_notebooks --in-process
+python -m src.benchmark_recovery_policy
+python -m src.benchmark_inference_latency
+python -m src.build_benchmark_notebooks --in-process
 ```
 
 These scripts generate or display the recorded policy and latency evidence. The historic Monte Carlo script below is superseded by this benchmark. No live database migration was performed; budget cap is estimated within one batch, not a cross-instance atomic reservation. No exactly-once external operations or production safety claims.

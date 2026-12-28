@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 import nbformat
 from nbclient import NotebookClient
-from .build_stage2_notebook import execute_in_process
+from .build_data_generation_notebook import execute_in_process
 
 ROOT=Path(__file__).resolve().parents[1]
 M=nbformat.v4.new_markdown_cell

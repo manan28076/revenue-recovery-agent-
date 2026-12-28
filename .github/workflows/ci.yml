@@ -98,4 +98,4 @@ jobs:
           cache-dependency-path: ml-service/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python -m src.phase2_stage7_model_verify --portable
+      - run: python -m src.verify_frozen_model --portable

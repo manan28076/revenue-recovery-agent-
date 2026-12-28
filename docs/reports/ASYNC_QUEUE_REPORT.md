@@ -67,13 +67,13 @@ npm --prefix dashboard run build
 
 From ml-service with the Python environment active:
 ```bash
-python -m src.phase2_stage2_verify
+python -m src.verify_redis_queue
 ```
 The default starts an isolated Docker Redis on loopback 56379 with a random Compose project name, runs the actual queue/ML acceptance including a graceful broker restart, and removes only the disposable project. Docker is not installed in the execution workspace; native alternative used here:
 ```bash
-python -m src.phase2_stage2_verify --redis-binary /path/to/redis-server
+python -m src.verify_redis_queue --redis-binary /path/to/redis-server
 ```
-This starts a fresh native Redis on an ephemeral loopback port and scratch storage, restarts it once, and terminates it. No pre-existing database or Redis is reused. No live credentials needed. The actual test does not require PostgreSQL. Stage 1 separate actual PostgreSQL gate is `python -m src.phase2_stage1_verify --postgres`.
+This starts a fresh native Redis on an ephemeral loopback port and scratch storage, restarts it once, and terminates it. No pre-existing database or Redis is reused. No live credentials needed. The actual test does not require PostgreSQL. Stage 1 separate actual PostgreSQL gate is `python -m src.verify_postgres_persistence --postgres`.
 
 ## Local simulated application configuration
 The updated local `docker-compose.yml` includes PostgreSQL and Redis bound to loopback, with distinct data volumes. Review migrations before use; **only a new empty local simulation database** is suitable for applying the initial migration without reconciliation. Avoid touching a preexisting database. Copy the example environment configuration for local simulation (blank real credentials), choose a local admin secret and set it via the dashboard, enable `SIMULATION_QUEUE_ENABLED=true`, and run the worker and API separately; the local ML FastAPI service must also be running. Run one worker only until Stage 3. No live workflows.

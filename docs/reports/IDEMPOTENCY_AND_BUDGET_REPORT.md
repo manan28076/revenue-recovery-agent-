@@ -55,7 +55,7 @@ Raw test logs and test scripts are included under `ml-service/reports/phase2_sta
 ## Reproduce
 With locked Node dependencies installed and the ML Python environment active, from `ml-service` run:
 ```bash
-python -m src.phase2_stage3_verify --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
+python -m src.verify_idempotency_budget --postgres-bin-dir /path/to/postgresql/bin --redis-binary /path/to/redis-server
 ```
 The native runner needs a non-root PostgreSQL user and free localhost port 55432. It starts its own temporary PostgreSQL and Redis services and FastAPI, migrates isolated test databases, executes the real checks, and shuts services down. Never point this test at an existing database. For development, use the local simulation-only setup in the README; no live credentials.
 

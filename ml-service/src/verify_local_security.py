@@ -2,9 +2,9 @@
 import argparse, json, os, secrets, subprocess, sys, tempfile, time, urllib.request, urllib.error, uuid, threading
 from pathlib import Path
 try:
-    from .phase2_stage2_verify import free_port, wait_redis
+    from .verify_redis_queue import free_port, wait_redis
 except ImportError:
-    from phase2_stage2_verify import free_port, wait_redis
+    from verify_redis_queue import free_port, wait_redis
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO=ROOT.parent

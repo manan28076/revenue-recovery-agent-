@@ -18,14 +18,14 @@ describe('executionAgent', () => {
       is_subscription: false,
       is_real_razorpay_object: false,
       timestamp: new Date().toISOString()
-    } as unknown as unknown as PaymentEvent;
+    } as unknown as PaymentEvent;
 
     const decision = {
       transaction_id: 'txn_idem_1',
       action: 'nudge_with_discount',
       reasoning: 'test',
       expected_net_value: 500
-    } as unknown as unknown as StrategyDecision;
+    } as unknown as StrategyDecision;
 
     const existingLink = {
       recoveryLinkId: 'plink_existing',
@@ -41,7 +41,7 @@ describe('executionAgent', () => {
     assert.strictEqual(outcome.amount_recovered, Math.round(event.amount * 0.85));
   });
 
-  it('should properly escalate if link creation fails', async () => {
+  it('records a human escalation without initiating an external action', async () => {
     const event = {
       transaction_id: 'txn_idem_2',
       amount: 1000,
@@ -62,7 +62,7 @@ describe('executionAgent', () => {
       action: 'escalate_human',
       reasoning: 'fraud suspected',
       expected_net_value: -100
-    } as unknown as unknown as StrategyDecision;
+    } as unknown as StrategyDecision;
 
     const outcome = await executeAction(event, decision, undefined);
 

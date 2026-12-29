@@ -107,7 +107,7 @@ export function createSimulationWorker(config:QueueConfig,processor:(event:Payme
     },{
       connection,concurrency,
       // BullMQ may redeliver stalled work once. Worker reuses committed audit on replay.
-      // Full retry/backoff/circuit-breaker policy is Stage 4; persisted budgets are reserved atomically.
+      // The reliable worker owns retry, backoff and circuit breaking; budget reservations are atomic.
       maxStalledCount:1
     });
   worker.on("error",()=>{});

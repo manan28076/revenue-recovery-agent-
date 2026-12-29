@@ -44,7 +44,7 @@ export interface PaymentEvent {
   timestamp: string; // ISO
   is_subscription: boolean;
   days_overdue?: number; // for receivables
-  // New context fields for the AI
+  // Decision-time customer context
   customer_payment_history?: "high_success" | "low_success" | "new_customer";
   previous_successful_method?: string;
   previous_recovery_attempts?: number;
@@ -58,7 +58,7 @@ export interface ClassificationResult {
   reasoning: string;
   evidence?: string;
   alternative_explanation?: string;
-  frustration_score?: number; // 0.0 to 1.0 AI-generated churn risk score
+  frustration_score?: number; // 0.0 to 1.0 historical frustration score
   source?: "gemini" | "deterministic_fallback";
 }
 
@@ -132,11 +132,4 @@ export interface AuditLogEntry {
   recovery_link_id?: string;
   recovery_link_url?: string;
   ai_source?: "gemini" | "deterministic_fallback";
-}
-
-export interface RecoveryLinkResult {
-  transaction_id: string;
-  razorpay_payment_link_id: string;
-  short_url: string;
-  status: string;
 }

@@ -1,7 +1,4 @@
-import { writeFileSync, readFileSync, mkdirSync } from "fs";
-import { join } from "path";
 import {PaymentEvent,ClassificationResult,StrategyDecision,ExecutionOutcome,AuditLogEntry,} from "../types";
-import { decideBatch } from "./strategyAgent";
 import { fromStoredAudit } from "../db/auditSnapshot";
 import { MODEL_SHA256, MODEL_VERSION } from "../services/mlProbabilityClient";
 import { prisma } from "../db/prismaClient";
@@ -31,7 +28,7 @@ export async function executeAction(
     };
   }
 
-  // Phase 1 safety boundary: this is an offline simulation, not link creation.
+  // Simulation only: never create payment links.
   const active = ["retry_payment","send_nudge","nudge_with_discount","reschedule_mandate"].includes(decision.action);
   const snapshot=decision.probability_evidence;
   const candidate=snapshot?.candidates.find(c=>c.action===decision.action);
@@ -96,118 +93,4 @@ export async function executeBatch(
     });
   }
   return results;
-}
-
-interface BatchReport {
-  total_events: number;
-  total_amount_at_risk: number;
-  total_amount_actions_initiated: number;
-  total_amount_pending_confirmation: number;
-  total_amount_confirmed_recovered: number;
-  confirmed_recovery_rate: number;
-  total_amount_predicted_recovered: number;
-  outcome_breakdown: Record<string, number>;
-  root_cause_breakdown: Record<string, number>;
-  action_breakdown: Record<string, number>;
-  recovery_source_breakdown: Record<string, number>;
-  unresolved_cases: AuditLogEntry[];
-}
-
-const ACTIVE_RECOVERY_ACTIONS = new Set(["retry_payment", "send_nudge", "nudge_with_discount", "reschedule_mandate"]);
-
-export function buildReport(events: PaymentEvent[], log: AuditLogEntry[]): BatchReport {
-  const total_amount_at_risk = events.reduce((sum, e) => sum + e.amount, 0);
-  const eventAmountByTxn = new Map(events.map((e) => [e.transaction_id, e.amount]));
-
-  let total_amount_actions_initiated = 0;
-  let total_amount_pending_confirmation = 0;
-  let total_amount_confirmed_recovered = 0;
-  let total_amount_predicted_recovered = 0;
-
-  const outcome_breakdown: Record<string, number> = {};
-  const root_cause_breakdown: Record<string, number> = {};
-  const action_breakdown: Record<string, number> = {};
-  const recovery_source_breakdown: Record<string, number> = {};
-
-  for (const entry of log) {
-    outcome_breakdown[entry.outcome] = (outcome_breakdown[entry.outcome] || 0) + 1;
-    root_cause_breakdown[entry.root_cause] = (root_cause_breakdown[entry.root_cause] || 0) + 1;
-    action_breakdown[entry.action_taken] = (action_breakdown[entry.action_taken] || 0) + 1;
-
-    if (ACTIVE_RECOVERY_ACTIONS.has(entry.action_taken)) {
-      total_amount_actions_initiated += eventAmountByTxn.get(entry.transaction_id) ?? 0;
-    }
-
-    if (entry.outcome === "pending") {
-      total_amount_pending_confirmation += eventAmountByTxn.get(entry.transaction_id) ?? 0;
-      total_amount_predicted_recovered += entry.predicted_recovery_amount;
-    } else if (entry.outcome === "recovered") {
-      const source = entry.recovery_source ?? "webhook_confirmed";
-      recovery_source_breakdown[source] = (recovery_source_breakdown[source] || 0) + 1;
-      total_amount_confirmed_recovered += entry.amount_recovered;
-    }
-  }
-
-  const unresolved_cases = log.filter((l) => l.outcome === "failed" || l.outcome === "escalated");
-
-  return {
-    total_events: events.length,
-    total_amount_at_risk,
-    total_amount_actions_initiated,
-    total_amount_pending_confirmation,
-    total_amount_confirmed_recovered,
-    confirmed_recovery_rate: total_amount_at_risk > 0 ? total_amount_confirmed_recovered / total_amount_at_risk : 0,
-    total_amount_predicted_recovered,
-    outcome_breakdown,
-    root_cause_breakdown,
-    action_breakdown,
-    recovery_source_breakdown,
-    unresolved_cases,
-  };
-}
-
-export async function runFullPipeline() {
-  const dataDir = join(__dirname, "..", "..", "data");
-  const events: PaymentEvent[] = JSON.parse(
-    readFileSync(join(dataDir, "payment_events.json"), "utf-8")
-  );
-  const classifications: ClassificationResult[] = JSON.parse(
-    readFileSync(join(dataDir, "classifications.json"), "utf-8")
-  );
-
-  const decisions = await decideBatch(events, classifications);
-  const auditLog = await executeBatch(events, classifications, decisions);
-  const report = buildReport(events, auditLog);
-
-  mkdirSync(dataDir, { recursive: true });
-  writeFileSync(join(dataDir, "audit_log.json"), JSON.stringify(auditLog, null, 2));
-  writeFileSync(join(dataDir, "report.json"), JSON.stringify(report, null, 2));
-
-  const webhookConfirmed = auditLog.filter(l => l.outcome === "recovered" && l.recovery_source === "webhook_confirmed").reduce((s, l) => s + l.amount_recovered, 0);
-  const demoConfirmed = auditLog.filter(l => l.outcome === "recovered" && l.recovery_source === "demo_confirmed").reduce((s, l) => s + l.amount_recovered, 0);
-
-  console.log("\n=== Batch Report ===");
-  console.log(`Events processed: ${report.total_events}`);
-  console.log(`Amount at risk: ₹${(report.total_amount_at_risk / 100).toLocaleString("en-IN")}`);
-  console.log(`Actions initiated: ₹${(report.total_amount_actions_initiated / 100).toLocaleString("en-IN")}`);
-  console.log(`Pending confirmation: ₹${(report.total_amount_pending_confirmation / 100).toLocaleString("en-IN")}\n`);
-  
-  console.log("---");
-  console.log(`LIVE / VERIFIED`);
-  console.log(`₹${(webhookConfirmed / 100).toLocaleString("en-IN")}`);
-  console.log(`Razorpay confirmed`);
-  
-  console.log(`\nDEMO CONFIRMED`);
-  console.log(`₹${(demoConfirmed / 100).toLocaleString("en-IN")}`);
-  console.log(`Simulated webhook`);
-  
-  console.log(`\nOFFLINE EVALUATION (Predicted / Counterfactual)`);
-  console.log(`₹${(report.total_amount_predicted_recovered / 100).toLocaleString("en-IN")}`);
-  console.log(`Counterfactual simulation`);
-  console.log("---\n");
-
-  console.log(`Unresolved (failed/escalated) cases: ${report.unresolved_cases.length}`);
-  console.table(report.outcome_breakdown);
-
-  return { auditLog, report };
 }

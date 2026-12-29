@@ -14,4 +14,4 @@ These reports document completed stages at the time of their execution. Earlier 
 - [Local Security Report](LOCAL_SECURITY_REPORT.md)
 - [Model Explainability Report](MODEL_EXPLAINABILITY_REPORT.md)
 
-Frozen model inputs, benchmark files and measured test logs remain in [ml-service/reports](../../ml-service/reports/) because they are referenced by model locks, evidence endpoints and reproducibility checks.
+Frozen model inputs, structured metrics, benchmark results and figures remain in [ml-service/reports](../../ml-service/reports/). Raw execution logs, the former release manifest, obsolete prototype scripts and previous documentation remain available in the [pre-cleanup repository snapshot](https://github.com/manan28076/revenue-recovery-agent-/tree/19183f56818c55f705ba13ea12fc1ba86ae791c8). Historical report paths refer to that snapshot where a raw log or retired script is no longer present. New CI runs are recorded in GitHub Actions.

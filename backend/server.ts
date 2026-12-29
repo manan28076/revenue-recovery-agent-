@@ -56,7 +56,7 @@ app.use("/api/simulation-jobs", (_req,res,next)=>{
   if(process.env.SIMULATION_QUEUE_ENABLED!=="true")return res.status(503).json({error:"Simulation queue is disabled."});
   next();
 },process.env.SIMULATION_LEGACY_QUEUE_FIXTURE_MODE==="true"&&process.env.PHASE2_DISPOSABLE_REDIS==="yes"?createSimulationJobsRouter():createReliableJobsRouter());
-// Legacy synchronous endpoint remains for Phase 1/Stage 1 fixtures only.
+// Legacy synchronous endpoint retained for integration fixtures.
 // When queue mode is enabled it cannot bypass background processing.
 app.post("/api/simulate-failure", async (req, res) => {
   if(process.env.SIMULATION_QUEUE_ENABLED==="true" || process.env.SIMULATION_LEGACY_FIXTURE_MODE!=="true")
@@ -249,7 +249,7 @@ app.get("/api/model-evidence",(_req,res)=>{
   try{return res.json(readModelEvidence());}
   catch{return res.status(503).json({error:"Frozen synthetic model evidence unavailable or inconsistent."});}
 });
-// Historical comparison endpoints are retained only for previous-stage fixtures.
+// Historical comparison endpoints are retained for compatibility fixtures.
 app.get("/api/eval-metrics", async (_req, res) => {
   try {
     const { readFileSync } = await import("fs");
@@ -258,7 +258,7 @@ app.get("/api/eval-metrics", async (_req, res) => {
     const raw = readFileSync(path, "utf-8");
     res.json(JSON.parse(raw));
   } catch (err) {
-    res.status(404).json({ error: "No eval metrics yet - run `npm run evaluate` first." });
+    res.status(404).json({ error: "Historical evaluation metrics unavailable." });
   }
 });
 
@@ -270,7 +270,7 @@ app.get("/api/baseline-report", async (_req, res) => {
     const raw = readFileSync(path, "utf-8");
     res.json(JSON.parse(raw));
   } catch (err) {
-    res.status(404).json({ error: "No baseline report yet - run `npm run eval:baseline` first." });
+    res.status(404).json({ error: "Historical baseline report unavailable." });
   }
 });
 

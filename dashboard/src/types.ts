@@ -74,21 +74,3 @@ export interface ReportData {
   confirmed_payment_count: number;
   eval_metrics?: EvalMetrics;
 }
-
-export interface PolicyResult {
-  policy: "no_action" | "blind_retry" | "agent";
-  label: string;
-  total_amount_at_risk: number;
-  total_amount_recovered: number;
-  bad_retries: number;
-  escalations: number;
-  total_cost: number;
-  net_value: number;
-}
-
-export interface BaselineComparison {
-  generated_at: string;
-  event_count: number;
-  disclaimer: string;
-  policies: PolicyResult[];
-}

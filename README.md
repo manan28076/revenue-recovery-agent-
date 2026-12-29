@@ -83,4 +83,4 @@ CI runs backend unit tests, TypeScript, dashboard tests/build, PostgreSQL migrat
 
 This is a **synthetic research/demo system**: no real customer data, payment execution, messaging, real funds recovered, or validated merchant uplift. Production multi-tenancy and external validation are outside scope.
 
-[Architecture & API](docs/ARCHITECTURE.md) · [Cloud deployment](docs/CLOUD_DEMO_DEPLOYMENT.md) · [Engineering reports](docs/reports/) · [Resume/interview guide](docs/RESUME_AND_INTERVIEW.md)
+[Architecture & API](docs/ARCHITECTURE.md) · [Cloud deployment](docs/CLOUD_DEMO_DEPLOYMENT.md) · [Engineering reports](docs/reports/) · [ML service](ml-service/README.md)

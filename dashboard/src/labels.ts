@@ -47,11 +47,3 @@ export function humanizeRecoverySource(value: string | null | undefined): string
   if (!value) return "-";
   return RECOVERY_SOURCE_LABELS[value] ?? value;
 }
-
-export function humanizeBreakdown(data: Record<string, number>, humanize: (v: string) => string): Record<string, number> {
-  const result: Record<string, number> = {};
-  for (const [key, value] of Object.entries(data)) {
-    result[humanize(key)] = value;
-  }
-  return result;
-}
